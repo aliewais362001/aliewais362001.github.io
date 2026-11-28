@@ -234,7 +234,6 @@ function begin(){killRec();lastAct=Date.now();
   $('err').textContent='';dg('begin');
   const r=new SR();
   try{if(window.SpeechRecognitionPhrase&&'phrases' in r){const u=[...new Set(WORDS.filter(w=>w.h!==2).map(w=>w.t))];r.phrases=u.map(t=>new SpeechRecognitionPhrase(t,6));dg('phrases:'+u.length)}}catch(e){dg('phrases-no')}
-  try{const GL=window.SpeechGrammarList||window.webkitSpeechGrammarList;if(GL){const g=new GL();const u=[...new Set(WORDS.filter(w=>w.h!==2).map(w=>norm(w.t)))];g.addFromString('#JSGF V1.0; grammar tuhfa; public <w> = '+u.join(' | ')+' ;',1);r.grammars=g}}catch(e){}
 r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
   r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();
     for(;consumed<e.results.length&&e.results[consumed].isFinal;consumed++){const rs=e.results[consumed];let pick=rs[0].transcript;
