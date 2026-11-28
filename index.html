@@ -6,6 +6,7 @@
 <style>
 :root{--ink:#1d1a17;--mute:#7a726a;--bg:#faf7f2;--card:#fff;--line:#e8e1d6;--accent:#1f6f54;--red:#c0392b}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}#hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:rgba(31,111,84,.17);pointer-events:none;opacity:0;z-index:0;transition:transform .17s ease-out,width .17s ease-out,height .17s ease-out,opacity .15s}
 html,body{overflow-anchor:none;margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Geeza Pro","Segoe UI",Tahoma,serif;-webkit-text-size-adjust:100%}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 8px}
 .row{display:flex;gap:10px;align-items:center;max-width:720px;margin:0 auto}
@@ -37,7 +38,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 60vh}
 .w.miss{color:var(--red)}
 .w.on{color:var(--ink)}
 .w.next{border-bottom-color:var(--accent)!important}
-body.listening .w.next{background:rgba(31,111,84,.17)}
+body.listening .w.next{background:transparent}
 .w{background:transparent;transition:color .15s ease,border-color .15s ease,background-color .12s ease}
 details{max-width:720px;margin:0 auto 20px;padding:0 12px}
 summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
@@ -69,7 +70,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <div class="acts" id="acts"><button class="ghost sm" id="resume" hidden></button></div>
 <div id="err"></div><div id="diag"></div>
 </div>
-<main id="stage"></main>
+<div id="hl"></div><main id="stage"></main>
 <div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
 <div id="toast" hidden></div>
 <div id="rv" hidden><div class="rvbox"><button class="ghost" id="rvx2" style="position:sticky;top:0;display:block;margin:0 0 6px auto;z-index:2">✕ إغلاق</button><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
@@ -131,8 +132,9 @@ function apply(base,tokens,partial,nSoft){
       }
       if(hit<0&&ti===0&&part.length>=4&&st.ptr>0&&st.ptr<=LIM){
         const pv=WORDS[Math.min(st.ptr,WORDS.length-1)].v;
-        for(const vv of [pv,pv-1]){if(vv<0)continue;let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
-          if(j<st.ptr-2&&j<LIM&&same(part,WORDS[j])){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
+        const cand=[];for(let vv=pv;vv>=0;vv--)cand.push(vv);
+        for(const vv of cand){let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
+          if(j<st.ptr-2&&j<LIM&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(!jumped&&!soft){
@@ -200,13 +202,20 @@ function render(){
     if(b.dataset.s!==want){b.dataset.s=want;b.className=cls}else b.classList.toggle('next',i===st.ptr);
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة'+(mc?' · '+mc+' بالأحمر':'');
-  followScroll(lastW);
+  followScroll(lastW);moveHL();
   if(listening&&!finishing&&st.ptr>=LIM){finishing=true;setTimeout(()=>stop(true),500)}
   if(peekV>=0&&cur!==peekV)peekSet(-1);
   {const n=redList().length,tx=n?'أخطاء ('+n+')':'أخطاء';if($('errs').textContent!==tx)$('errs').textContent=tx}
   saveSoon();
 }
 let target=null,raf=0,lastKey='';
+function moveHL(){const hl=$('hl');const el=els[Math.min(st.ptr,WORDS.length-1)];
+  if(!listening||!el||!el.isConnected||el.offsetParent===null||el.closest('[hidden]')){hl.style.opacity=0;hl.dataset.on='';return}
+  const r=el.getBoundingClientRect();if(!r.width){hl.style.opacity=0;hl.dataset.on='';return}
+  if(hl.dataset.on!=='1'){hl.style.transition='none';hl.dataset.on='1'}
+  hl.style.width=(r.width+4)+'px';hl.style.height=(r.height+2)+'px';hl.style.transform='translate('+(r.left+scrollX-2)+'px,'+(r.top+scrollY-1)+'px)';hl.style.opacity=1;
+  if(hl.style.transition==='none'){void hl.offsetWidth;hl.style.transition=''}}
+addEventListener('resize',()=>{try{moveHL()}catch(e){}});
 function glide(){
   if(target===null){raf=0;return}
   const d=target-scrollY;
@@ -222,7 +231,7 @@ function followScroll(lastW){
   let nt=null;
   if(r.bottom>h*0.8)nt=Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd)*0.45));
   else if(r.top<hd+6)nt=Math.max(0,scrollY+r.top-(hd+(h-hd)*0.45));
-  if(nt!==null&&Math.abs(nt-scrollY)>2){target=nt;if(!raf)raf=requestAnimationFrame(glide)}
+  if(nt!==null&&Math.abs(nt-scrollY)>2){window.scrollTo({top:nt,behavior:'smooth'})}
 }
 function commit(){const t=text;text='';live=[];if(t){base=apply(base,t.split(/\s+/));if(base.rw)hw=null}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
@@ -299,7 +308,7 @@ $('show').onclick=()=>{if(bookOpen){$('rv').hidden=true;bookOpen=false;return}co
   l.appendChild(bp);$('rv').hidden=false;bookOpen=true;const t=document.getElementById('bk'+c);if(t)t.scrollIntoView({block:'center'})};
 // eye-slash: hidden-verses mode on/off
 function setHide(on){hideOn=on;$('stage').classList.toggle('read',!on);$('pill').classList.toggle('on',on);$('hide').innerHTML=on?EYE_OFF:EYE_ON;$('hide').setAttribute('aria-pressed',on)}
-$('hide').onclick=()=>{setHide(!hideOn);render();toast(hideOn?'الأبيات المخفية: مفعل':'الأبيات ظاهرة: اضغط رقم البيت لتبدأ منه');if(!hideOn)setTimeout(()=>{const e=built[startV-1];if(e)e.scrollIntoView({block:'start'})},30)};
+$('hide').onclick=()=>{setHide(!hideOn);render();toast(hideOn?'الأبيات المخفية: مفعل':'الأبيات ظاهرة: اضغط رقم البيت لتبدأ منه');lastKey='';setTimeout(()=>{const e=els[Math.min(st.ptr,WORDS.length-1)];if(e&&e.offsetParent)e.scrollIntoView({block:'center'});moveHL()},40)};
 // ‹ : hint the next word. « : hint the rest of the current verse. Hints never change progress or turn words red.
 function hint(i){const b=els[i];if(b&&!st.rev[i]&&!st.mis[i])b.dataset.h='1'}
 let hp=-1,hn=0,hvn=0;function hs(){if(hp!==st.ptr){hp=st.ptr;hn=0;hvn=0}}
