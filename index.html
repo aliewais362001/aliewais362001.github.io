@@ -70,7 +70,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <div id="err"></div>
 </div>
 <main id="stage"></main>
-<div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="باقي البيت"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
+<div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
 <div id="toast" hidden></div>
 <div id="rv" hidden><div class="rvbox"><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
 <details><summary>لو الميكروفون لا يعمل: اكتب بصوت الكيبورد</summary>
@@ -158,13 +158,13 @@ function build(vi){
   }
   return d;
 }
-const built={};
+const built={};let hintV=-1;
 function render(){
   compute();
   let last=-1,lastW=-1,rc=0,mc=0;
   for(let i=0;i<WORDS.length;i++){if(st.rev[i]){rc++;last=WORDS[i].v;lastW=i}else if(st.mis[i])mc++}
   const cur=WORDS[Math.min(st.ptr,LIM-1)].v;
-  const upto=Math.min(endV-1,Math.max(last,cur-0)+(last>=0?1:0));
+  const upto=Math.min(endV-1,Math.max(Math.max(last,cur-0)+(last>=0?1:0),hintV));
   const lo=startV-1;
   for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx)}
   for(const k in built)if(+k>upto||+k<lo){built[k].remove();delete built[k]}
@@ -263,11 +263,11 @@ $('hide').onclick=()=>{hideOn=!hideOn;$('stage').classList.toggle('read',!hideOn
 // ‹ : hint the next word. « : hint the rest of the current verse. Hints never change progress or turn words red.
 function hint(i){const b=els[i];if(b&&!st.rev[i]&&!st.mis[i])b.dataset.h='1'}
 $('nx1').onclick=()=>{if(st.ptr<LIM)hint(st.ptr)};
-$('nx2').onclick=()=>{if(st.ptr>=LIM)return;const v=WORDS[st.ptr].v;for(let i=st.ptr;i<LIM&&WORDS[i].v===v;i++)hint(i)};
+$('nx2').onclick=()=>{if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;if(VS[v]===undefined||VS[v]>=LIM)return;hintV=v;render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
 $('mic').onclick=()=>{if(listening)stop(true);else{finishing=false;$('rv').hidden=true;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
-$('reset').onclick=()=>{hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}finishing=false;stop();window.scrollTo(0,0);$('typed').value='';live=[];base=fresh(startV-1);for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;render();updActs()};
-function rng(){if(listening){sel.value=startV;sel2.value=endV;return}startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
+$('reset').onclick=()=>{hintV=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}finishing=false;stop();window.scrollTo(0,0);$('typed').value='';live=[];base=fresh(startV-1);for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;render();updActs()};
+function rng(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
 $('typed').oninput=()=>render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
