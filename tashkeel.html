@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة فحص التشكيل</title>
+<style>
+:root{--bg:#faf7f2;--ink:#161616;--mute:#7b7468;--acc:#1f6f54;--red:#c0321f;--line:#e3dccf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Naskh Arabic","Segoe UI",sans-serif;padding:14px 14px 80px;max-width:720px;margin-inline:auto}
+h1{font-size:22px;margin:6px 0 10px}
+.warn{background:#fff4d6;border:1px solid #e8c766;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.8;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+button{font:inherit;font-size:17px;border:0;border-radius:14px;padding:12px 18px;background:var(--acc);color:#fff;cursor:pointer}
+button.gh{background:#efe9de;color:var(--ink)}button:disabled{opacity:.45}
+select{font:inherit;font-size:17px;padding:8px;border-radius:10px;border:1px solid var(--line)}
+.verse{font-size:26px;line-height:2.1;text-align:center}
+.st{color:var(--mute);font-size:14px;line-height:1.8;margin-top:8px;white-space:pre-line}
+.w{display:inline-block;padding:0 6px;margin:2px;border-radius:8px;font-size:26px}
+.ok{color:var(--acc);border-bottom:3px solid var(--acc)}.bad{color:var(--red);border-bottom:3px solid var(--red)}
+.heard{font-size:28px;line-height:2.1;text-align:center;direction:rtl}
+.lbl{font-size:13px;color:var(--mute);margin:8px 0 2px}
+</style></head><body>
+<h1>تجربة فحص التشكيل</h1>
+<div class="warn"><b>تجربة فقط.</b> النموذج يخمّن التشكيل من الصوت، وهو مدرّب على تلاوة القرآن بقرّاء محترفين، وليس على المتون ولا على صوتك. النتيجة <b>احتمالية</b> وليست حكمًا تجويديًا، وقد تخطئ. لا يوجد فحص للتجويد هنا. الصوت لا يغادر جهازك.</div>
+<div class="card"><div class="lbl">1) تحميل النموذج (حوالي 105 ميغابايت، مرة واحدة ثم يُحفظ في المتصفح، يفضّل واي فاي)</div>
+<button id="load">حمّل النموذج</button><div class="st" id="ls"></div></div>
+<div class="card"><div class="lbl">2) اختر البيت</div><select id="v"></select><div class="verse" id="vt"></div></div>
+<div class="card"><div class="lbl">3) سمّع البيت ثم أوقف التسجيل</div>
+<button id="rec" disabled>ابدأ التسجيل</button> <button class="gh" id="file" disabled>أو اختر ملفًا صوتيًا</button><input type="file" id="f" accept="audio/*" hidden>
+<div class="st" id="rs"></div></div>
+<div class="card" id="res" hidden><div class="lbl">ما سمعه النموذج (بالتشكيل)</div><div class="heard" id="heard"></div>
+<div class="lbl">مقارنة الحروف مع البيت في الكتاب (الأخضر مطابق، الأحمر مختلف أو ناقص)</div><div class="heard" id="cmp"></div><div class="st" id="info"></div></div>
+<script>
+const VERSES=[["يقول راجي رحمة الغفور", "دوما سليمان هو الجمزوري"], ["الحمد لله مصليا على", "محمد وآله ومن تلا"], ["وبعد هذا النظم للمريد", "في النون والتنوين والمدود"], ["سميته بتحفة الأطفال", "عن شيخنا الميهي ذي الكمال"], ["أرجو به أن ينفع الطلابا", "والأجر والقبول والثوابا"], ["للنون إن تسكن وللتنوين", "أربع أحكام فخذ تبييني"], ["فالأول الإظهار قبل أحرف", "للحلق ست رتبت فلتعرف"], ["همز فهاء ثم عين حاء", "مهملتان ثم غين خاء"], ["والثان إدغام بستة أتت", "في يرملون عندهم قد ثبتت"], ["لكنها قسمان قسم يدغما", "فيه بغنة بينمو علما"], ["إلا إذا كانا بكلمة فلا", "تدغم كدنيا ثم صنوان تلا"], ["والثاني إدغام بغير غنة", "في اللام والرا ثم كررنه"], ["والثالث الإقلاب عند الباء", "ميما بغنة مع الإخفاء"], ["والرابع الإخفاء عند الفاضل", "من الحروف واجب للفاضل"], ["في خمسة من بعد عشر رمزها", "في كلم هذا البيت قد ضمنتها"], ["صف ذا ثنا كم جاد شخص قد سما", "دم طيبا زد في تقى ضع ظالما"], ["وغن ميما ثم نونا شددا", "وسم كلا حرف غنة بدا"], ["والميم إن تسكن تجي قبل الهجا", "لا ألف لينة لذي الحجا"], ["أحكامها ثلاثة لمن ضبط", "إخفاء ادغام وإظهار فقط"], ["فالأول الإخفاء عند الباء", "وسمه الشفوي للقراء"], ["والثاني إدغام بمثلها أتى", "وسمه إدغاما صغيرا يا فتى"], ["والثالث الإظهار في البقية", "من أحرف وسمها شفوية"], ["واحذر لدى واو وفا أن تختفي", "لقربها والاتحاد فاعرف"], ["للام أل حالان قبل الأحرف", "أولاهما إظهارها فلتعرف"], ["قبل أربع مع عشرة خذ علمه", "من ابغ حجك وخف عقيمه"], ["ثانيهما إدغامها في أربع", "وعشرة أيضا ورمزها فع"], ["طب ثم صل رحما تفز ضف ذا نعم", "دع سوء ظن زر شريفا للكرم"], ["واللام الأولى سمها قمرية", "واللام الأخرى سمها شمسية"], ["وأظهرن لام فعل مطلقا", "في نحو قل نعم وقلنا والتقى"], ["إن في الصفات والمخارج اتفقا", "حرفان فالمثلان فيهما أحق"], ["وإن يكونا مخرجا تقاربا", "وفي الصفات اختلفا يلقبا"], ["متقاربين أو يكونا اتفقا", "في مخرج دون الصفات حققا"], ["بالمتجانسين ثم إن سكن", "أول كل فالصغير سمين"], ["أو حرك الحرفان في كل فقل", "كل كبير وافهمنه بالمثل"], ["والمد أصلي وفرعي له", "وسم أولا طبيعيا وهو"], ["ما لا توقف له على سبب", "ولا بدونه الحروف تجتلب"], ["بل أي حرف غير همز أو سكون", "جا بعد مد فالطبيعي يكون"], ["والآخر الفرعي موقوف على", "سبب كهمز أو سكون مسجلا"], ["حروفه ثلاثة فعيها", "من لفظ واي وهي في نوحيها"], ["والكسر قبل الياء وقبل الواو ضم", "شرط وفتح قبل ألف يلتزم"], ["واللين منها الياء وواو سكنا", "إن انفتاح قبل كل أعلنا"], ["للمد أحكام ثلاثة تدوم", "وهي الوجوب والجواز واللزوم"], ["فواجب إن جاء همز بعد مد", "في كلمة وذا بمتصل يعد"], ["وجائز مد وقصر إن فصل", "كل بكلمة وهذا المنفصل"], ["ومثل ذا إن عرض السكون", "وقفا كتعلمون نستعين"], ["أو قدم الهمز على المد وذا", "بدل كآمنوا وإيمانا خذا"], ["ولازم إن السكون أصلا", "وصلا ووقفا بعد مد طولا"], ["أقسام لازم لديهم أربعة", "وتلك كلمي وحرفي معه"], ["كلاهما مخفف مثقل", "فهذه أربعة تفصل"], ["فإن بكلمة سكون اجتمع", "مع حرف مد فهو كلمي وقع"], ["أو في ثلاثي الحروف وجدا", "والمد وسطه فحرفي بدا"], ["كلاهما مثقل إن أدغما", "مخفف كل إذا لم يدغما"], ["واللازم الحرفي أول السور", "وجوده وفي ثمان انحصر"], ["ويجمعها حروف كم عسل نقص", "وعين ذو وجهين والطول أخص"], ["وما سوى الحرف الثلاثي لا ألف", "فمده مدا طبيعيا ألف"], ["وذاك أيضا في فواتح السور", "في لفظ حي طاهر قد انحصر"], ["ويجمع الفواتح الأربع عشر", "صله سحيرا من قطعك ذا اشتهر"], ["وتم ذا النظم بحمد الله", "على تمامه بلا تناهي"], ["أبياته ند بدا لذي النهى", "تاريخها بشرى لمن يتقنها"], ["ثم الصلاة والسلام أبدا", "على ختام الأنبياء أحمدا"], ["والآل والصحب وكل تابع", "وكل قارئ وكل سامع"]];
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim();
+VERSES.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent='بيت '+(i+1);$('v').appendChild(o)});
+const vt=()=>{$('vt').textContent=VERSES[+$('v').value].join(' ... ')};$('v').onchange=vt;vt();
+let asr=null;
+$('load').onclick=async()=>{
+  $('load').disabled=true;$('ls').textContent='جارٍ تحميل المكتبة...';
+  try{
+    const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+    let last=0;const t0=performance.now();
+    asr=await pipeline('automatic-speech-recognition','nael239/tasme3-whisper-base-ar-quran-web',{device:'wasm',dtype:{encoder_model:'q8',decoder_model_merged:'q8'},
+      progress_callback:p=>{if(p.status==='progress'&&performance.now()-last>700){last=performance.now();$('ls').textContent='تحميل '+p.file.split('/').pop()+': '+Math.round(p.progress)+'%'}}});
+    $('ls').textContent='النموذج جاهز (استغرق '+Math.round((performance.now()-t0)/1000)+' ثانية)';$('rec').disabled=false;$('file').disabled=false;
+  }catch(e){$('ls').textContent='تعذر تحميل النموذج: '+e;$('load').disabled=false}
+};
+async function to16k(buf){const ac=new (window.AudioContext||window.webkitAudioContext)();const d=await ac.decodeAudioData(buf);const off=new OfflineAudioContext(1,Math.ceil(d.duration*16000),16000);const s=off.createBufferSource();s.buffer=d;s.connect(off.destination);s.start();const r=await off.startRendering();return {data:r.getChannelData(0),dur:d.duration}}
+function lcs(a,b){const n=a.length,m=b.length,t=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);const ok=new Set();let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok.add(i);i++;j++}else if(t[i+1][j]>=t[i][j+1])i++;else j++}return ok}
+async function run(buf){
+  $('rs').textContent='جارٍ التحليل...';const t0=performance.now();
+  try{
+    const {data,dur}=await to16k(buf);
+    if(dur<0.5){$('rs').textContent='التسجيل قصير جدًا';return}
+    const out=await asr(data,{language:'arabic',task:'transcribe'});
+    const text=(out.text||'').trim();
+    $('res').hidden=false;$('heard').textContent=text||'(لم يُسمع شيء)';
+    const ref=VERSES[+$('v').value].join(' ');const rw=ref.split(' ').map(norm),hw=text.split(/\s+/).map(norm);
+    const ok=lcs(rw,hw);$('cmp').innerHTML='';
+    ref.split(' ').forEach((w,i)=>{const s=document.createElement('span');s.className='w '+(ok.has(i)?'ok':'bad');s.textContent=w;$('cmp').appendChild(s)});
+    $('info').textContent='مدة التسجيل '+dur.toFixed(1)+' ث، زمن التحليل '+((performance.now()-t0)/1000).toFixed(1)+' ث.\nالتشكيل الظاهر أعلاه هو تخمين النموذج. لا يوجد في الكتاب نص مشكّل هنا للمقارنة، فاقرأه بنفسك وتأكد: لا تعتمد عليه وحده.';
+    $('rs').textContent='تم';
+  }catch(e){$('rs').textContent='خطأ: '+e}
+}
+let mr=null,chunks=[];
+$('rec').onclick=async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);
+    mr.ondataavailable=e=>chunks.push(e.data);
+    mr.onstop=async()=>{s.getTracks().forEach(t=>t.stop());$('rec').textContent='ابدأ التسجيل';await run(await new Blob(chunks).arrayBuffer())};
+    mr.start();$('rec').textContent='إيقاف التسجيل';$('rs').textContent='جارٍ التسجيل... سمّع البيت ثم اضغط إيقاف';
+  }catch(e){$('rs').textContent='تعذر فتح الميكروفون: '+(e&&e.name||e)}
+};
+$('file').onclick=()=>$('f').click();$('f').onchange=async()=>{const f=$('f').files[0];if(f)await run(await f.arrayBuffer())};
+</script></body></html>
