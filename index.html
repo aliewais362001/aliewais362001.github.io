@@ -33,7 +33,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 60vh}
 .title .w{font-weight:800}
 .title .w.on{color:var(--accent)}
 .w{all:unset;cursor:pointer;position:relative;display:inline-block;text-align:center;border-radius:8px;padding:0 3px;font-weight:600;border-bottom:3px solid transparent;transition:color .15s ease,border-color .15s ease}
-.w.gap{color:transparent;user-select:none;border-bottom-color:#e3dccf}
+.w.gap.pas{color:#9a9184!important;border-bottom-color:transparent}.w.gap{color:transparent;user-select:none;border-bottom-color:#e3dccf}
 .w.miss{color:var(--red)}
 .w.on{color:var(--ink)}
 .w.next{border-bottom-color:var(--accent)!important}
@@ -194,9 +194,9 @@ function render(){
   for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx)}
   for(const k in built){if(+k>(hideOn?endV-1:VERSES.length-1)||+k<lo){built[k].remove();delete built[k]}else{const hd=+k>upto;if(built[k].hidden!==hd)built[k].hidden=hd;built[k].classList.toggle('st0',!hideOn&&+k===startV-1)}}
   for(const k in built){const v=+k;for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){
-    const b=els[i];const want=st.rev[i]?'w on':st.mis[i]?'w miss':'w gap';
+    const b=els[i];const want=st.rev[i]?'w on':st.mis[i]?'w miss':(i<st.ptr&&i>=VS[startV-1]?'w gap pas':'w gap');
     const cls=want+((i===st.ptr)?' next':'');
-    if(b.dataset.h&&want!=='w gap')delete b.dataset.h;
+    if(b.dataset.h&&want.indexOf('gap')<0)delete b.dataset.h;
     if(b.dataset.s!==want){b.dataset.s=want;b.className=cls}else b.classList.toggle('next',i===st.ptr);
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة'+(mc?' · '+mc+' بالأحمر':'');
@@ -211,8 +211,7 @@ function glide(){
   if(target===null){raf=0;return}
   const d=target-scrollY;
   if(Math.abs(d)<1){window.scrollTo(0,target);target=null;raf=0;return}
-  if(d<=0){target=null;raf=0;return}
-  const step=Math.min(d,Math.max(0.6,d*0.09));
+  const ad=Math.abs(d);const step=Math.sign(d)*Math.min(ad,Math.max(0.6,ad*0.09));
   window.scrollTo(0,scrollY+step);raf=requestAnimationFrame(glide);
 }
 function followScroll(lastW){
@@ -220,10 +219,10 @@ function followScroll(lastW){
   const el=els[idx]||els[lastW];if(!el)return;
   const key=String(idx);if(key===lastKey)return;lastKey=key;
   const r=el.getBoundingClientRect(),h=innerHeight,hd=document.querySelector('.top').offsetHeight;
-  if(r.bottom>h*0.66){
-    const nt=Math.max(scrollY,Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd)*0.3)));
-    if(nt>scrollY+2&&(target===null||nt>target+30)){target=nt;if(!raf)raf=requestAnimationFrame(glide)}
-  }
+  let nt=null;
+  if(r.bottom>h*0.8)nt=Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd)*0.45));
+  else if(r.top<hd+6)nt=Math.max(0,scrollY+r.top-(hd+(h-hd)*0.45));
+  if(nt!==null&&Math.abs(nt-scrollY)>2){target=nt;if(!raf)raf=requestAnimationFrame(glide)}
 }
 function commit(){const t=text;text='';live=[];if(t){base=apply(base,t.split(/\s+/));if(base.rw)hw=null}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
@@ -233,13 +232,16 @@ function begin(){killRec();lastAct=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
   if(/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Telegram/i.test(navigator.userAgent))dg('in-app-browser?');
   $('err').textContent='';dg('begin');
-  const r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
+  const r=new SR();
+  try{if(window.SpeechRecognitionPhrase&&'phrases' in r){const u=[...new Set(WORDS.filter(w=>w.h!==2).map(w=>w.t))];r.phrases=u.map(t=>new SpeechRecognitionPhrase(t,6));dg('phrases:'+u.length)}}catch(e){dg('phrases-no')}
+  try{const GL=window.SpeechGrammarList||window.webkitSpeechGrammarList;if(GL){const g=new GL();const u=[...new Set(WORDS.filter(w=>w.h!==2).map(w=>norm(w.t)))];g.addFromString('#JSGF V1.0; grammar tuhfa; public <w> = '+u.join(' | ')+' ;',1);r.grammars=g}}catch(e){}
+r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
   r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();
     for(;consumed<e.results.length&&e.results[consumed].isFinal;consumed++){const rs=e.results[consumed];let pick=rs[0].transcript;
       if(rs.length>1){let bn=-1;for(let a=0;a<rs.length;a++){const n=apply(base,rs[a].transcript.trim().split(/\s+/)).rev.reduce((x,y)=>x+(y?1:0),0);if(n>bn){bn=n;pick=rs[a].transcript}}}
       base=apply(base,pick.trim().split(/\s+/));if(base.rw)hw=null}
     let s2='';for(let i=consumed;i<e.results.length;i++)s2+=e.results[i][0].transcript+' ';
-    text=s2.trim();live=text?text.split(/\s+/):[];if(e.results.length){wdClear();const lr=e.results[e.results.length-1][0].transcript.trim();if(lr)stat('سمعت: '+lr.split(/\s+/).slice(-6).join(' '))}render();return;
+    text=s2.trim();live=text?text.split(/\s+/):[];if(e.results.length){wdClear()}render();return;
     let s='';
     for(let i=0;i<e.results.length;i++){
       const res=e.results[i];let pick=res[0].transcript;
@@ -261,7 +263,8 @@ function begin(){killRec();lastAct=Date.now();
   try{r.start();listening=true}catch(x){$('err').textContent='تعذر تشغيل الميكروفون';want=false;listening=false}
   setBtn();
 }
-function stop(review){wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}killRec();commit();listening=false;setBtn();render();save();if(review===true)openReview(true);updActs()}
+function freshStart(){hintV=-1;hp=-1;hw=null;peekV=-1;live=[];text='';$('typed').value='';base=fresh(startV-1);$('rv').hidden=true;bookOpen=false;$('err').textContent='';statMode=false;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render()}
+function stop(review){wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}killRec();commit();listening=false;setBtn();render();save();if(review===true){const n=redList().length;toast(n?n+' كلمات حمراء، اضغط على الحالة أعلاه للمراجعة':'أحسنت، لا كلمات حمراء')}updActs()}
 let svT=0;function saveSoon(){if(svT)return;svT=setTimeout(()=>{svT=0;save()},3000)}
 function save(){try{const r=[],m=[];for(let i=0;i<WORDS.length;i++){if(st.rev[i])r.push(i);else if(st.mis[i])m.push(i)}localStorage.setItem('tuhfa7',JSON.stringify({s:startV,e:endV,p:st.ptr,r,m}))}catch(x){}}
 function loadSaved(){try{const o=JSON.parse(localStorage.getItem('tuhfa7')||'null');return o&&o.p>(VS[o.s-1]||0)&&o.p<(VS[o.e]??WORDS.length)?o:null}catch(x){return null}}
@@ -271,6 +274,7 @@ function openReview(auto){bookOpen=false;const a=redList(),l=$('rvl');l.innerHTM
   const any=st.rev.some(x=>x);$('rvt').textContent=a.length?'كلمات للمراجعة ('+a.length+')':(any?'لا توجد كلمات حمراء، ممتاز 👏':'لم يُسمَّع شيء بعد. اضغط الميكروفون وابدأ التسميع');
   a.forEach(i=>{const c=document.createElement('div');c.className='chip';c.textContent=WORDS[i].t;const s=document.createElement('small');s.textContent='بيت '+(WORDS[i].v+1);c.appendChild(s);l.appendChild(c)});
   $('rv').hidden=false}
+$('status').style.cursor='pointer';$('status').onclick=()=>{if(!listening)openReview(false)};
 $('rvx').onclick=$('rvx2').onclick=()=>{$('rv').hidden=true;bookOpen=false};
 function updActs(){if(listening){$('acts').classList.add('dim');return}$('acts').classList.remove('dim');const sv=loadSaved(),fresh0=!listening&&!st.rev.some(x=>x)&&!st.mis.some(x=>x);
   const rb=$('resume');
@@ -303,7 +307,7 @@ let hp=-1,hn=0,hvn=0;function hs(){if(hp!==st.ptr){hp=st.ptr;hn=0;hvn=0}}
 $('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=0,i=st.ptr;while(i<LIM&&WORDS[i].v===cv){if(WORDS[i].h!==2){if(c===hn){hint(i);hn++;return}c++}i++}toast('انتهى البيت')};
 $('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
-$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();finishing=false;$('rv').hidden=true;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
+$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();freshStart();finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
 $('reset').onclick=()=>{finishing=false;stop();hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
 function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
