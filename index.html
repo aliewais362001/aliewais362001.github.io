@@ -6,7 +6,7 @@
 <style>
 :root{--ink:#1d1a17;--mute:#7a726a;--bg:#faf7f2;--card:#fff;--line:#e8e1d6;--accent:#1f6f54;--red:#c0392b}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}#hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:rgba(31,111,84,.17);pointer-events:none;opacity:0;z-index:0;transition:transform .17s ease-out,width .17s ease-out,height .17s ease-out,opacity .15s}
+#topline,#endline{text-align:center;font-weight:800;color:var(--accent);font-size:clamp(22px,6.4vw,30px);line-height:1.8;padding:4px 0 16px}#endline{padding:6px 0 24px}#endline[hidden]{display:none}#diag{display:none!important}body.dbg #diag{display:block!important}#hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:rgba(31,111,84,.17);pointer-events:none;opacity:0;z-index:0;transition:transform .17s ease-out,width .17s ease-out,height .17s ease-out,opacity .15s}
 html,body{overflow-anchor:none;margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Geeza Pro","Segoe UI",Tahoma,serif;-webkit-text-size-adjust:100%}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 8px}
 .row{display:flex;gap:10px;align-items:center;max-width:720px;margin:0 auto}
@@ -56,7 +56,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom));z-index:40;background:#161616;color:#fff;padding:12px 20px;border-radius:14px;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}#toast[hidden]{display:none}
 .w[data-h].gap{color:#9a9184}main.read .w.gap{color:#9a9184}
 .verse.peek .w.gap{color:#9a9184}
-.acts{max-width:720px;margin:6px auto 0;display:flex;gap:8px;flex-wrap:wrap}.acts:not(.on){display:none}
+.acts{position:absolute;top:100%;left:0;right:0;max-width:720px;margin:0 auto;padding:8px 14px 0;display:flex;gap:8px;flex-wrap:wrap}.acts:not(.on){display:none}
 .sm{min-height:40px;padding:0 14px;font-size:15px;border-radius:12px}.acts.dim button{visibility:hidden}
 #rv{position:fixed;inset:0 0 100px 0;z-index:20;background:rgba(250,247,242,.97);overflow:auto;padding:20px 14px}#rv[hidden]{display:none}
 .rvbox{max-width:720px;margin:0 auto;text-align:center}.rvbox h2{font-size:22px;margin:8px 0 14px}
@@ -70,7 +70,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <div class="acts" id="acts"><button class="ghost sm" id="resume" hidden></button></div>
 <div id="err"></div><div id="diag"></div>
 </div>
-<div id="hl"></div><main id="stage"></main>
+<div id="hl"></div><main id="stage"><div id="topline">بسم الله نبدأ تحفة الأطفال</div><div id="endline" hidden>تم بحمد الله</div></main>
 <div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
 <div id="toast" hidden></div>
 <div id="rv" hidden><div class="rvbox"><button class="ghost" id="rvx2" style="position:sticky;top:0;display:block;margin:0 0 6px auto;z-index:2">✕ إغلاق</button><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
@@ -160,7 +160,7 @@ let consumed=0,base=fresh(0),live=[],listening=false,want=false,rec=null,text=''
 const sel=$('start');VERSES.forEach((_,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=i+1;sel.appendChild(o)});
 const stage=$('stage');const sel2=$('end');VERSES.forEach((_,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=i+1;sel2.appendChild(o)});sel2.value=endV;
 function syncRange(){if(!listening&&(+sel.value!==startV||+sel2.value!==endV))rng()}
-function rng(){rng0();hp=-1;window.scrollTo(0,0);lastKey='';target=null;toast('البداية من بيت '+startV)}
+function rng(){rng0();hp=-1;cancelAnimationFrame(raf);raf=0;window.scrollTo(0,0);lastKey='';target=null;toast('البداية من بيت '+startV)}
 function goVerse(v){if(listening)return;sel.value=v+1;if(endV<v+1){endV=VERSES.length;sel2.value=endV}rng()}
 function setLim(){LIM=VS[endV]??WORDS.length}
 function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[]}
@@ -193,7 +193,7 @@ function render(){
   const cur=WORDS[Math.min(st.ptr,LIM-1)].v;
   const upto=hideOn?Math.min(endV-1,Math.max(Math.max(last,cur-0)+(last>=0?1:0),hintV)):VERSES.length-1;
   const lo=hideOn?startV-1:0;
-  for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx)}
+  for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx||$('endline'))}
   for(const k in built){if(+k>(hideOn?endV-1:VERSES.length-1)||+k<lo){built[k].remove();delete built[k]}else{const hd=+k>upto;if(built[k].hidden!==hd)built[k].hidden=hd;built[k].classList.toggle('st0',!hideOn&&+k===startV-1)}}
   for(const k in built){const v=+k;for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){
     const b=els[i];const want=st.rev[i]?'w on':st.mis[i]?'w miss':(i<st.ptr&&i>=VS[startV-1]?'w gap pas':'w gap');
@@ -202,6 +202,7 @@ function render(){
     if(b.dataset.s!==want){b.dataset.s=want;b.className=cls}else b.classList.toggle('next',i===st.ptr);
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة'+(mc?' · '+mc+' بالأحمر':'');
+  {const lv=built[hideOn?endV-1:VERSES.length-1];const sh=!!lv&&!lv.hidden;if($('endline').hidden===sh)$('endline').hidden=!sh}
   followScroll(lastW);moveHL();
   if(listening&&!finishing&&st.ptr>=LIM){finishing=true;setTimeout(()=>stop(true),500)}
   if(peekV>=0&&cur!==peekV)peekSet(-1);
@@ -216,22 +217,17 @@ function moveHL(){const hl=$('hl');const el=els[Math.min(st.ptr,WORDS.length-1)]
   hl.style.width=(r.width+4)+'px';hl.style.height=(r.height+2)+'px';hl.style.transform='translate('+(r.left+scrollX-2)+'px,'+(r.top+scrollY-1)+'px)';hl.style.opacity=1;
   if(hl.style.transition==='none'){void hl.offsetWidth;hl.style.transition=''}}
 addEventListener('resize',()=>{try{moveHL()}catch(e){}});
-function glide(){
-  if(target===null){raf=0;return}
-  const d=target-scrollY;
-  if(Math.abs(d)<1){window.scrollTo(0,target);target=null;raf=0;return}
-  const ad=Math.abs(d);const step=Math.sign(d)*Math.min(ad,Math.max(0.6,ad*0.09));
-  window.scrollTo(0,scrollY+step);raf=requestAnimationFrame(glide);
-}
+function smoothTo(y,dur){cancelAnimationFrame(raf);const y0=scrollY,t0=performance.now();
+  const tick=now=>{const k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;window.scrollTo(0,y0+(y-y0)*e);moveHL();if(k<1)raf=requestAnimationFrame(tick);else{raf=0;lastKey='';try{followScroll(0)}catch(e){}}};raf=requestAnimationFrame(tick)}
+['touchstart','wheel','mousedown'].forEach(ev=>addEventListener(ev,()=>{cancelAnimationFrame(raf);raf=0},{passive:true}));
 function followScroll(lastW){
   const idx=lastW>=0?Math.min(st.ptr,WORDS.length-1):st.ptr;
   const el=els[idx]||els[lastW];if(!el)return;
-  const key=String(idx);if(key===lastKey)return;lastKey=key;
+  if(raf)return;const key=String(idx);if(key===lastKey)return;lastKey=key;
   const r=el.getBoundingClientRect(),h=innerHeight,hd=document.querySelector('.top').offsetHeight;
-  let nt=null;
-  if(r.bottom>h*0.8)nt=Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd)*0.45));
-  else if(r.top<hd+6)nt=Math.max(0,scrollY+r.top-(hd+(h-hd)*0.45));
-  if(nt!==null&&Math.abs(nt-scrollY)>2){window.scrollTo({top:nt,behavior:'smooth'})}
+  if(r.top>h-120||r.bottom<hd){
+    const nt=Math.max(0,Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd-120)*0.35)));
+    if(Math.abs(nt-scrollY)>2)smoothTo(nt,1100)}
 }
 function commit(){const t=text;text='';live=[];if(t){base=apply(base,t.split(/\s+/));if(base.rw)hw=null}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
@@ -271,7 +267,7 @@ r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
   try{r.start();listening=true}catch(x){$('err').textContent='تعذر تشغيل الميكروفون';want=false;listening=false}
   setBtn();
 }
-function freshStart(){hintV=-1;hp=-1;hw=null;peekV=-1;live=[];text='';$('typed').value='';base=fresh(startV-1);$('rv').hidden=true;bookOpen=false;$('err').textContent='';statMode=false;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render()}
+function freshStart(){hintV=-1;hp=-1;hw=null;peekV=-1;live=[];text='';$('typed').value='';base=fresh(startV-1);$('rv').hidden=true;bookOpen=false;$('err').textContent='';statMode=false;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;cancelAnimationFrame(raf);raf=0;window.scrollTo(0,0);render()}
 function stop(review){wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}killRec();commit();listening=false;setBtn();render();save();if(review===true){const n=redList().length;toast(n?n+' كلمات حمراء، اضغط على الحالة أعلاه للمراجعة':'أحسنت، لا كلمات حمراء')}updActs()}
 let svT=0;function saveSoon(){if(svT)return;svT=setTimeout(()=>{svT=0;save()},3000)}
 function save(){try{const r=[],m=[];for(let i=0;i<WORDS.length;i++){if(st.rev[i])r.push(i);else if(st.mis[i])m.push(i)}localStorage.setItem('tuhfa7',JSON.stringify({s:startV,e:endV,p:st.ptr,r,m}))}catch(x){}}
@@ -315,12 +311,12 @@ let hp=-1,hn=0,hvn=0;function hs(){if(hp!==st.ptr){hp=st.ptr;hn=0;hvn=0}}
 $('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=0,i=st.ptr;while(i<LIM&&WORDS[i].v===cv){if(WORDS[i].h!==2){if(c===hn){hint(i);hn++;return}c++}i++}toast('انتهى البيت')};
 $('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
-$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();freshStart();finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
+$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();setHide(true);freshStart();finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
 $('reset').onclick=()=>{finishing=false;stop();hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
 function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
 $('typed').oninput=()=>render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-setBtn();render();updActs();dg('SR='+(SR?'yes':'NO')+' https='+isSecureContext+' '+((navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)||['?'])[0])+(/; wv\)/.test(navigator.userAgent)?' WEBVIEW':''));
+if(/debug/.test(location.search))document.body.classList.add('dbg');setBtn();render();updActs();dg('SR='+(SR?'yes':'NO')+' https='+isSecureContext+' '+((navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)||['?'])[0])+(/; wv\)/.test(navigator.userAgent)?' WEBVIEW':''));
 window.__t={apply,fresh,WORDS,VS,render,setLive:(a)=>{live=a;render()}};
 </script></body></html>
