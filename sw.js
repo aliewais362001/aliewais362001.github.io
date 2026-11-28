@@ -1,6 +1,12 @@
-const C='tuhfa-v8';
-const FILES=['/','/index.html','/manifest.webmanifest'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+const C='tuhfa-v9';
+const FILES=['/','/index.html','/tashkeel.html','/manifest.webmanifest','/4-icon-192.png','/5-icon-512.png'];
+const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
- e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('/'))))});
+self.addEventListener('fetch',e=>{
+  const rq=e.request;if(rq.method!=='GET')return;const u=new URL(rq.url);if(!OK(u))return;
+  const net=fetch(rq).then(r=>{if(r&&(r.ok||r.type==='opaque')){const cp=r.clone();caches.open(C).then(c=>c.put(rq,cp)).catch(()=>{})}return r});
+  const cached=()=>caches.match(rq,{ignoreSearch:true}).then(m=>m||(rq.mode==='navigate'?caches.match('/index.html'):undefined));
+  const timeout=new Promise(res=>setTimeout(()=>res(null),3000));
+  e.respondWith(Promise.race([net.catch(()=>null),timeout]).then(r=>r||cached().then(m=>m||net)).then(r=>r||cached()))
+});
