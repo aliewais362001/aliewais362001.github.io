@@ -20,11 +20,12 @@ select{font:inherit;font-size:17px;padding:8px;border-radius:10px;border:1px sol
 <h1>تجربة فحص التشكيل</h1>
 <div class="warn"><b>تجربة فقط.</b> النموذج يخمّن التشكيل من الصوت، وهو مدرّب على تلاوة القرآن بقرّاء محترفين، وليس على المتون ولا على صوتك. النتيجة <b>احتمالية</b> وليست حكمًا تجويديًا، وقد تخطئ. لا يوجد فحص للتجويد هنا. الصوت لا يغادر جهازك.</div>
 <div class="card"><div class="lbl">1) تحميل النموذج (حوالي 105 ميغابايت، مرة واحدة ثم يُحفظ في المتصفح، يفضّل واي فاي)</div>
-<button id="load">حمّل النموذج</button><div class="st" id="ls"></div></div>
+<select id="mdl"></select> <button id="load">حمّل النموذج</button><div class="st" id="ls"></div></div>
 <div class="card"><div class="lbl">2) اختر البيت</div><select id="v"></select><div class="verse" id="vt"></div></div>
 <div class="card"><div class="lbl">3) سمّع البيت ثم أوقف التسجيل</div>
-<button id="rec" disabled>ابدأ التسجيل</button> <button class="gh" id="file" disabled>أو اختر ملفًا صوتيًا</button><input type="file" id="f" accept="audio/*" hidden>
-<div class="st" id="rs"></div></div>
+<button id="rec">ابدأ التسجيل</button> <button class="gh" id="file">أو اختر ملفًا صوتيًا</button><input type="file" id="f" accept="audio/*" hidden>
+<div class="st" id="rs">اضغط «حمّل النموذج» أولًا، ثم يعمل التسجيل.</div></div>
+<div class="card"><div class="lbl">سجل التشخيص (أرسله لنا إن حصلت مشكلة)</div><div class="st" id="dbg" dir="ltr" style="text-align:left;font-size:12px"></div></div>
 <div class="card" id="res" hidden><div class="lbl">ما سمعه النموذج (بالتشكيل)</div><div class="heard" id="heard"></div>
 <div class="lbl">مقارنة الحروف مع البيت في الكتاب (الأخضر مطابق، الأحمر مختلف أو ناقص)</div><div class="heard" id="cmp"></div><div class="st" id="info"></div></div>
 <script>
@@ -33,16 +34,34 @@ const $=id=>document.getElementById(id);
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim();
 VERSES.forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent='بيت '+(i+1);$('v').appendChild(o)});
 const vt=()=>{$('vt').textContent=VERSES[+$('v').value].join(' ... ')};$('v').onchange=vt;vt();
-let asr=null;
-$('load').onclick=async()=>{
-  $('load').disabled=true;$('ls').textContent='جارٍ تحميل المكتبة...';
+let asr=null,loading=false;
+const LOG=[];function lg(m){LOG.push(((performance.now()/1000)|0)+'s '+m);$('dbg').textContent=LOG.slice(-8).join('\n')}
+addEventListener('error',e=>lg('JS: '+e.message));addEventListener('unhandledrejection',e=>lg('REJ: '+(e.reason&&e.reason.message||e.reason)));
+const MODELS=[['nael239/tasme3-whisper-base-ar-quran-web','الدقيق (حوالي 105 ميغا)'],['Sharjeelbaig/whisper-tiny-ar-quran-onnx','الخفيف (حوالي 65 ميغا)']];
+MODELS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m[1];$('mdl').appendChild(o)});
+$('mdl').value=1;lg('متصفح: '+(navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)||['?'])[0]+' | ذاكرة '+(navigator.deviceMemory||'?')+'GB | أنوية '+(navigator.hardwareConcurrency||'?')+' | mic '+(navigator.mediaDevices?'ok':'NO')+' | MediaRecorder '+(window.MediaRecorder?'ok':'NO'));
+async function loadModel(i,tr){
+  const prog={};let last=0,lastMove=performance.now();
+  const id=MODELS[i][0];$('ls').textContent='جارٍ تحميل المكتبة...';lg('import lib');
+  env_set(tr);
+  const wd=setInterval(()=>{if(performance.now()-lastMove>60000){$('ls').textContent='التحميل متوقف منذ دقيقة، تحقق من الإنترنت ثم أعد المحاولة. (إذا استمر، جرّب النموذج الخفيف)'}},5000);
   try{
-    const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
-    let last=0;const t0=performance.now();
-    asr=await pipeline('automatic-speech-recognition','nael239/tasme3-whisper-base-ar-quran-web',{device:'wasm',dtype:{encoder_model:'q8',decoder_model_merged:'q8'},
-      progress_callback:p=>{if(p.status==='progress'&&performance.now()-last>700){last=performance.now();$('ls').textContent='تحميل '+p.file.split('/').pop()+': '+Math.round(p.progress)+'%'}}});
-    $('ls').textContent='النموذج جاهز (استغرق '+Math.round((performance.now()-t0)/1000)+' ثانية)';$('rec').disabled=false;$('file').disabled=false;
-  }catch(e){$('ls').textContent='تعذر تحميل النموذج: '+e;$('load').disabled=false}
+    const pl=await tr.pipeline('automatic-speech-recognition',id,{device:'wasm',dtype:id.indexOf('tiny')>=0?{encoder_model:'fp32',decoder_model_merged:'q8'}:{encoder_model:'q8',decoder_model_merged:'q8'},
+      progress_callback:p=>{lastMove=performance.now();if(p.status==='progress'){prog[p.file]=[p.loaded,p.total];if(performance.now()-last>500){last=performance.now();let l=0,t=0;for(const k in prog){l+=prog[k][0]||0;t+=prog[k][1]||0}$('ls').textContent='تحميل النموذج: '+(l/1048576).toFixed(0)+' من '+(t/1048576).toFixed(0)+' ميغا ('+Math.round(100*l/Math.max(t,1))+'%)'}}else if(p.status==='ready'){$('ls').textContent='يجهّز النموذج...'}}});
+    return pl;
+  }finally{clearInterval(wd)}
+}
+function env_set(tr){try{tr.env.backends.onnx.wasm.numThreads=1;tr.env.useBrowserCache=true}catch(e){lg('env '+e)}}
+$('load').onclick=async()=>{
+  if(loading)return;loading=true;$('load').disabled=true;$('mdl').disabled=true;asr=null;$('rec').disabled=true;$('file').disabled=true;
+  const t0=performance.now();let want=+$('mdl').value;
+  try{
+    const tr=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');lg('lib ok');
+    try{asr=await loadModel(want,tr)}
+    catch(e1){lg('فشل '+MODELS[want][1]+': '+e1);if(want===0){$('ls').textContent='تعذّر النموذج الدقيق ('+e1+'). أجرّب الخفيف...';asr=await loadModel(1,tr);want=1}else throw e1}
+    $('ls').textContent='النموذج جاهز: '+MODELS[want][1]+' (استغرق '+Math.round((performance.now()-t0)/1000)+' ثانية)';$('rec').disabled=false;$('file').disabled=false;lg('model ready');
+  }catch(e){$('ls').textContent='تعذر تحميل النموذج: '+(e&&e.message||e)+'\nقد يكون السبب ذاكرة الجهاز أو الإنترنت. جرّب النموذج الخفيف ثم اضغط تحميل.';lg('FAIL '+e)}
+  loading=false;$('load').disabled=false;$('mdl').disabled=false;$('load').textContent=asr?'أعد التحميل':'حمّل النموذج';
 };
 async function to16k(buf){const ac=new (window.AudioContext||window.webkitAudioContext)();const d=await ac.decodeAudioData(buf);const off=new OfflineAudioContext(1,Math.ceil(d.duration*16000),16000);const s=off.createBufferSource();s.buffer=d;s.connect(off.destination);s.start();const r=await off.startRendering();return {data:r.getChannelData(0),dur:d.duration}}
 function lcs(a,b){const n=a.length,m=b.length,t=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);const ok=new Set();let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok.add(i);i++;j++}else if(t[i+1][j]>=t[i][j+1])i++;else j++}return ok}
@@ -51,24 +70,25 @@ async function run(buf){
   try{
     const {data,dur}=await to16k(buf);
     if(dur<0.5){$('rs').textContent='التسجيل قصير جدًا';return}
-    const out=await asr(data,{language:'arabic',task:'transcribe'});
+    $('rs').textContent='جارٍ التحليل... (قد يستغرق عدة ثوانٍ على الجوال)';lg('asr start '+dur.toFixed(1)+'s');const out=await asr(data,{language:'arabic',task:'transcribe'});
     const text=(out.text||'').trim();
     $('res').hidden=false;$('heard').textContent=text||'(لم يُسمع شيء)';
     const ref=VERSES[+$('v').value].join(' ');const rw=ref.split(' ').map(norm),hw=text.split(/\s+/).map(norm);
     const ok=lcs(rw,hw);$('cmp').innerHTML='';
     ref.split(' ').forEach((w,i)=>{const s=document.createElement('span');s.className='w '+(ok.has(i)?'ok':'bad');s.textContent=w;$('cmp').appendChild(s)});
     $('info').textContent='مدة التسجيل '+dur.toFixed(1)+' ث، زمن التحليل '+((performance.now()-t0)/1000).toFixed(1)+' ث.\nالتشكيل الظاهر أعلاه هو تخمين النموذج. لا يوجد في الكتاب نص مشكّل هنا للمقارنة، فاقرأه بنفسك وتأكد: لا تعتمد عليه وحده.';
-    $('rs').textContent='تم';
+    $('rs').textContent='تم';lg('asr done')
   }catch(e){$('rs').textContent='خطأ: '+e}
 }
 let mr=null,chunks=[];
 $('rec').onclick=async()=>{
+  if(!asr){$('rs').textContent=loading?'النموذج لا يزال يُحمَّل، انتظر حتى يظهر «جاهز».':'حمّل النموذج أولًا (الزر في الخطوة 1).';return}
   if(mr&&mr.state==='recording'){mr.stop();return}
-  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));mr=mt?new MediaRecorder(s,{mimeType:mt}):new MediaRecorder(s);lg('rec '+(mr.mimeType||'default'));
     mr.ondataavailable=e=>chunks.push(e.data);
-    mr.onstop=async()=>{s.getTracks().forEach(t=>t.stop());$('rec').textContent='ابدأ التسجيل';await run(await new Blob(chunks).arrayBuffer())};
+    mr.onstop=async()=>{s.getTracks().forEach(t=>t.stop());$('rec').textContent='ابدأ التسجيل';await run(await new Blob(chunks,{type:mr.mimeType}).arrayBuffer())};
     mr.start();$('rec').textContent='إيقاف التسجيل';$('rs').textContent='جارٍ التسجيل... سمّع البيت ثم اضغط إيقاف';
   }catch(e){$('rs').textContent='تعذر فتح الميكروفون: '+(e&&e.name||e)}
 };
-$('file').onclick=()=>$('f').click();$('f').onchange=async()=>{const f=$('f').files[0];if(f)await run(await f.arrayBuffer())};
+$('file').onclick=()=>{if(!asr){$('rs').textContent=loading?'النموذج لا يزال يُحمَّل، انتظر حتى يظهر «جاهز».':'حمّل النموذج أولًا (الزر في الخطوة 1).';return}$('f').click()};$('f').onchange=async()=>{const f=$('f').files[0];if(f)await run(await f.arrayBuffer())};
 </script></body></html>
