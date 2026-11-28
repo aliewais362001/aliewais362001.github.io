@@ -19,7 +19,7 @@ h1{font-size:20px;margin:0 0 8px;max-width:720px;margin-inline:auto}
 .meta{max-width:720px;margin:8px auto 0;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
 .meta select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 #err:empty{display:none}
-#err{max-width:720px;margin:8px auto 0;color:var(--red);font-size:15px}
+#err{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:35;max-width:92vw;background:#161616;color:#fff;padding:9px 16px;border-radius:14px;font-size:15px;line-height:1.6;text-align:center;pointer-events:none}.bkv{flex:1 1 100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:24px;line-height:2;color:#8a8478}.bkv.cur{color:#111;border-color:var(--accent);box-shadow:0 0 0 2px rgba(31,111,84,.18);font-weight:600}.bkv small{display:block;font-size:12px;color:var(--mute);line-height:1.4}.bkv b{display:block;font-size:20px;color:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:14px 12px 60vh}
 .empty{text-align:center;color:var(--mute);margin:48px 12px;font-size:18px;line-height:1.9}
 .verse{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 12px;margin:0 0 14px;animation:in .35s ease-out}
@@ -158,13 +158,13 @@ function build(vi){
   }
   return d;
 }
-const built={};let hintV=-1;
+const built={};let hintV=-1,hideOn=true,statMode=false,wd=0;function stat(m){statMode=true;$('err').textContent=m}function wdClear(){clearTimeout(wd);wd=0}
 function render(){
   compute();
   let last=-1,lastW=-1,rc=0,mc=0;
   for(let i=0;i<WORDS.length;i++){if(st.rev[i]){rc++;last=WORDS[i].v;lastW=i}else if(st.mis[i])mc++}
   const cur=WORDS[Math.min(st.ptr,LIM-1)].v;
-  const upto=Math.min(endV-1,Math.max(Math.max(last,cur-0)+(last>=0?1:0),hintV));
+  const upto=hideOn?Math.min(endV-1,Math.max(Math.max(last,cur-0)+(last>=0?1:0),hintV)):endV-1;
   const lo=startV-1;
   for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx)}
   for(const k in built)if(+k>upto||+k<lo){built[k].remove();delete built[k]}
@@ -210,7 +210,7 @@ function begin(){
       if(rs.length>1){let bn=-1;for(let a=0;a<rs.length;a++){const n=apply(base,rs[a].transcript.trim().split(/\s+/)).rev.reduce((x,y)=>x+(y?1:0),0);if(n>bn){bn=n;pick=rs[a].transcript}}}
       base=apply(base,pick.trim().split(/\s+/));}
     let s2='';for(let i=consumed;i<e.results.length;i++)s2+=e.results[i][0].transcript+' ';
-    text=s2.trim();live=text?text.split(/\s+/):[];render();return;
+    text=s2.trim();live=text?text.split(/\s+/):[];if(e.results.length){wdClear();const lr=e.results[e.results.length-1][0].transcript.trim();if(lr)stat('سمعت: '+lr.split(/\s+/).slice(-6).join(' '))}render();return;
     let s='';
     for(let i=0;i<e.results.length;i++){
       const res=e.results[i];let pick=res[0].transcript;
@@ -221,7 +221,9 @@ function begin(){
     }
     text=s.trim();live=text.split(/\s+/);render();
   };
-  r.onerror=e=>{
+  r.onstart=()=>{stat('الميكروفون يعمل، تكلّم الآن');wdClear();wd=setTimeout(()=>{if(listening&&want)stat('لا أسمع شيئاً. تأكد أن الميكروفون مسموح لكروم من القفل بجانب العنوان ثم الأذونات')},9000)};
+  r.onaudiostart=()=>{wdClear()};r.onspeechstart=()=>{wdClear();stat('سمعت صوتاً...')};
+  r.onerror=e=>{wdClear();
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;listening=false;setBtn();$('err').textContent='الميكروفون غير مسموح. اسمح به من إعدادات المتصفح ثم جرّب.'}
     else if(e.error!=='no-speech'&&e.error!=='aborted')$('err').textContent='خطأ في التعرف على الصوت: '+e.error;
   };
@@ -230,14 +232,14 @@ function begin(){
   try{r.start();listening=true}catch(x){$('err').textContent='تعذر تشغيل الميكروفون';want=false;listening=false}
   setBtn();
 }
-function stop(review){want=false;try{rec&&rec.stop()}catch(x){}commit();listening=false;setBtn();render();save();if(review===true)openReview(true);updActs()}
+function stop(review){wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}commit();listening=false;setBtn();render();save();if(review===true)openReview(true);updActs()}
 let svT=0;function saveSoon(){if(svT)return;svT=setTimeout(()=>{svT=0;save()},3000)}
 function save(){try{const r=[],m=[];for(let i=0;i<WORDS.length;i++){if(st.rev[i])r.push(i);else if(st.mis[i])m.push(i)}localStorage.setItem('tuhfa7',JSON.stringify({s:startV,e:endV,p:st.ptr,r,m}))}catch(x){}}
 function loadSaved(){try{const o=JSON.parse(localStorage.getItem('tuhfa7')||'null');return o&&o.p>(VS[o.s-1]||0)&&o.p<(VS[o.e]??WORDS.length)?o:null}catch(x){return null}}
 function redList(){const a=[];for(let i=VS[startV-1];i<LIM;i++)if(st.mis[i]&&!st.rev[i])a.push(i);return a}
 function openReview(auto){const a=redList(),l=$('rvl');l.innerHTML='';
   if(auto&&!a.length&&!st.ptr)return;
-  $('rvt').textContent=a.length?'كلمات للمراجعة ('+a.length+')':'لا توجد كلمات حمراء، ممتاز 👏';
+  const any=st.rev.some(x=>x);$('rvt').textContent=a.length?'كلمات للمراجعة ('+a.length+')':(any?'لا توجد كلمات حمراء، ممتاز 👏':'لم يُسمَّع شيء بعد. اضغط الميكروفون وابدأ التسميع');
   a.forEach(i=>{const c=document.createElement('div');c.className='chip';c.textContent=WORDS[i].t;const s=document.createElement('small');s.textContent='بيت '+(WORDS[i].v+1);c.appendChild(s);l.appendChild(c)});
   $('rv').hidden=false}
 $('rvx').onclick=()=>{$('rv').hidden=true};
@@ -251,15 +253,18 @@ addEventListener('pagehide',save);document.addEventListener('visibilitychange',(
 const MIC='<svg viewBox="0 0 24 24" width="40" height="40" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>',STOP='<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
 function setBtn(){document.body.classList.toggle('listening',listening);const b=$('mic');b.className=listening?'live':'';b.innerHTML=listening?STOP:MIC}
 // show / hide the text of the current verse (does not touch progress)
-let peekV=-1,hideOn=true,tT=0;
+let peekV=-1,tT=0;
 function peekSet(v){if(built[peekV])built[peekV].classList.remove('peek');peekV=v;if(built[v])built[v].classList.add('peek')}
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{e.hidden=true},1600)}
 const EYE_OFF=$('hide').innerHTML,EYE_ON='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function curV(){return WORDS[Math.min(st.ptr,LIM-1)].v}
 // book: toggle the text of the current verse (hint only, progress is untouched)
-$('show').onclick=()=>{const v=curV();if(!built[v])return;peekSet(peekV===v?-1:v)};
+$('show').onclick=()=>{const c=curV(),l=$('rvl');l.innerHTML='';$('rvt').textContent='المصحف: الأبيات حول موضعك';
+  for(let v=Math.max(startV-1,c-1);v<=Math.min(endV-1,c+1);v++){const d=document.createElement('div');d.className='bkv'+(v===c?' cur':'');let h='',t=[];for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){if(WORDS[i].h===2)h+=(h?' ':'')+WORDS[i].t;else t.push(WORDS[i].t)}
+    if(h){const b=document.createElement('b');b.textContent=h;d.appendChild(b)}d.appendChild(document.createTextNode(t.join(' ')));const sm=document.createElement('small');sm.textContent='بيت '+(v+1)+(v===c?' (الحالي)':v<c?' (السابق)':' (التالي)');d.appendChild(sm);l.appendChild(d)}
+  $('rv').hidden=false};
 // eye-slash: hidden-verses mode on/off
-$('hide').onclick=()=>{hideOn=!hideOn;$('stage').classList.toggle('read',!hideOn);$('pill').classList.toggle('on',hideOn);$('hide').innerHTML=hideOn?EYE_OFF:EYE_ON;$('hide').setAttribute('aria-pressed',hideOn);toast('الأبيات المخفية: '+(hideOn?'مفعل':'معطل'))};
+$('hide').onclick=()=>{hideOn=!hideOn;render();$('stage').classList.toggle('read',!hideOn);$('pill').classList.toggle('on',hideOn);$('hide').innerHTML=hideOn?EYE_OFF:EYE_ON;$('hide').setAttribute('aria-pressed',hideOn);toast(hideOn?'الأبيات المخفية: مفعل':'الأبيات ظاهرة: كل الأبيات معروضة')};
 // ‹ : hint the next word. « : hint the rest of the current verse. Hints never change progress or turn words red.
 function hint(i){const b=els[i];if(b&&!st.rev[i]&&!st.mis[i])b.dataset.h='1'}
 $('nx1').onclick=()=>{if(st.ptr<LIM)hint(st.ptr)};
