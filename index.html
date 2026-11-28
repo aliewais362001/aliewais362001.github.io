@@ -72,7 +72,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <main id="stage"></main>
 <div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
 <div id="toast" hidden></div>
-<div id="rv" hidden><div class="rvbox"><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
+<div id="rv" hidden><div class="rvbox"><button class="ghost" id="rvx2" style="position:sticky;top:0;display:block;margin:0 0 6px auto;z-index:2">✕ إغلاق</button><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
 <details><summary>لو الميكروفون لا يعمل: اكتب بصوت الكيبورد</summary>
 <textarea id="typed" dir="rtl" lang="ar" rows="3" placeholder="اضغط هنا، ثم ميكروفون الكيبورد وسمّع"></textarea></details>
 <p class="foot">الأبيات من كتابك. الخط الأحمر تحت الكلمة يعني أنها فاتتك أو لم تُسمع. الكلمة الحمراء فاتتك أو نُطقت خطأ. الميكروفون يلتقط الحروف والكلمات فقط ولا يميّز التشكيل. لو كانت الكلمة صحيحة اضغط عليها لتصير سوداء.</p>
@@ -124,7 +124,15 @@ function apply(base,tokens,partial,nSoft){
       if(hit<0&&prev){
         let best=-1;
         for(let j=1;j<LIM;j++)if(same(part,WORDS[j])&&same(prev,WORDS[j-1])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
-        if(best>=0){hit=best;jumped=true;for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m]))reveal(st,best-m)}}
+        if(best>=0){hit=best;jumped=true;const old=st.ptr;let low=best;const mm=[];
+          for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m])){mm.push(best-m);low=Math.min(low,best-m)}}
+          if(best<old-2&&(prev.length+part.length)>=6){for(let k=low;k<old;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true}
+          mm.forEach(k=>reveal(st,k))}
+      }
+      if(hit<0&&ti===0&&part.length>=4&&st.ptr>0&&st.ptr<=LIM){
+        const pv=WORDS[Math.min(st.ptr,WORDS.length-1)].v;
+        for(const vv of [pv,pv-1]){if(vv<0)continue;let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
+          if(j<st.ptr-2&&j<LIM&&same(part,WORDS[j])){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(!jumped&&!soft){
@@ -136,7 +144,7 @@ function apply(base,tokens,partial,nSoft){
             else st.mis[k]=1}
         }
         for(let k=0;k<span;k++)reveal(st,hit+k);
-        st.ptr=Math.max(st.ptr,hit+span);pend='';unm=0;
+        st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;
       }else{pend=part;unm++}
       hist.push(part);
     }
@@ -157,7 +165,9 @@ function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[
 let st=base;
 let hw=null;
 function compute(){const ty=typedTokens();const s=apply(base,[...live,...ty],!ty.length&&listening,live.length);
+  if(s.rw)hw=null;
   if(hw){for(let i=0;i<s.rev.length;i++){if(hw.rev[i]&&!s.rev[i]){s.rev[i]=1;s.mis[i]=0}else if(hw.mis[i]&&!s.rev[i])s.mis[i]=1}if(hw.ptr>s.ptr)s.ptr=hw.ptr}
+  if(!live.length&&!ty.length&&s.ptr>0){const a=WORDS[Math.min(s.ptr,WORDS.length-1)].v,b=WORDS[s.ptr-1].v;for(let i=VS[Math.min(a,b)];i<s.ptr;i++)if(!s.rev[i]&&!s.mis[i]){s.rev[i]=1}}
   hw=copy(s);st=s}
 const els=[];
 function build(vi){
@@ -215,7 +225,7 @@ function followScroll(lastW){
     if(nt>scrollY+2&&(target===null||nt>target+30)){target=nt;if(!raf)raf=requestAnimationFrame(glide)}
   }
 }
-function commit(){const t=text;text='';live=[];if(t){base=apply(base,t.split(/\s+/));}else base=copy(st)}
+function commit(){const t=text;text='';live=[];if(t){base=apply(base,t.split(/\s+/));if(base.rw)hw=null}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
 function killRec(){if(rec){const o=rec;rec=null;o.onresult=o.onend=o.onerror=o.onstart=o.onaudiostart=o.onspeechstart=null;try{o.abort()}catch(e){}}}
 setInterval(()=>{if(listening&&want&&Date.now()-lastAct>20000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
@@ -227,7 +237,7 @@ function begin(){killRec();lastAct=Date.now();
   r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();
     for(;consumed<e.results.length&&e.results[consumed].isFinal;consumed++){const rs=e.results[consumed];let pick=rs[0].transcript;
       if(rs.length>1){let bn=-1;for(let a=0;a<rs.length;a++){const n=apply(base,rs[a].transcript.trim().split(/\s+/)).rev.reduce((x,y)=>x+(y?1:0),0);if(n>bn){bn=n;pick=rs[a].transcript}}}
-      base=apply(base,pick.trim().split(/\s+/));}
+      base=apply(base,pick.trim().split(/\s+/));if(base.rw)hw=null}
     let s2='';for(let i=consumed;i<e.results.length;i++)s2+=e.results[i][0].transcript+' ';
     text=s2.trim();live=text?text.split(/\s+/):[];if(e.results.length){wdClear();const lr=e.results[e.results.length-1][0].transcript.trim();if(lr)stat('سمعت: '+lr.split(/\s+/).slice(-6).join(' '))}render();return;
     let s='';
@@ -256,12 +266,12 @@ let svT=0;function saveSoon(){if(svT)return;svT=setTimeout(()=>{svT=0;save()},30
 function save(){try{const r=[],m=[];for(let i=0;i<WORDS.length;i++){if(st.rev[i])r.push(i);else if(st.mis[i])m.push(i)}localStorage.setItem('tuhfa7',JSON.stringify({s:startV,e:endV,p:st.ptr,r,m}))}catch(x){}}
 function loadSaved(){try{const o=JSON.parse(localStorage.getItem('tuhfa7')||'null');return o&&o.p>(VS[o.s-1]||0)&&o.p<(VS[o.e]??WORDS.length)?o:null}catch(x){return null}}
 function redList(){const a=[];for(let i=VS[startV-1];i<LIM;i++)if(st.mis[i]&&!st.rev[i])a.push(i);return a}
-function openReview(auto){const a=redList(),l=$('rvl');l.innerHTML='';
+function openReview(auto){bookOpen=false;const a=redList(),l=$('rvl');l.innerHTML='';
   if(auto&&!a.length&&!st.ptr)return;
   const any=st.rev.some(x=>x);$('rvt').textContent=a.length?'كلمات للمراجعة ('+a.length+')':(any?'لا توجد كلمات حمراء، ممتاز 👏':'لم يُسمَّع شيء بعد. اضغط الميكروفون وابدأ التسميع');
   a.forEach(i=>{const c=document.createElement('div');c.className='chip';c.textContent=WORDS[i].t;const s=document.createElement('small');s.textContent='بيت '+(WORDS[i].v+1);c.appendChild(s);l.appendChild(c)});
   $('rv').hidden=false}
-$('rvx').onclick=()=>{$('rv').hidden=true};
+$('rvx').onclick=$('rvx2').onclick=()=>{$('rv').hidden=true;bookOpen=false};
 function updActs(){if(listening){$('acts').classList.add('dim');return}$('acts').classList.remove('dim');const sv=loadSaved(),fresh0=!listening&&!st.rev.some(x=>x)&&!st.mis.some(x=>x);
   const rb=$('resume');
   const showRes=!!sv&&fresh0;rb.hidden=!showRes;if(showRes)rb.textContent='كمّل من حيث وقفت (بيت '+(WORDS[Math.min(sv.p,WORDS.length-1)].v+1)+')';
@@ -272,18 +282,18 @@ addEventListener('pagehide',save);document.addEventListener('visibilitychange',(
 const MIC='<svg viewBox="0 0 24 24" width="40" height="40" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>',STOP='<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
 function setBtn(){document.body.classList.toggle('listening',listening);const b=$('mic');b.className=listening?'live':'';b.innerHTML=listening?STOP:MIC}
 // show / hide the text of the current verse (does not touch progress)
-let peekV=-1,tT=0;
+let peekV=-1,tT=0,bookOpen=false;
 function peekSet(v){if(built[peekV])built[peekV].classList.remove('peek');peekV=v;if(built[v])built[v].classList.add('peek')}
 function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{e.hidden=true},1600)}
 const EYE_OFF=$('hide').innerHTML,EYE_ON='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function curV(){return WORDS[Math.min(st.ptr,LIM-1)].v}
 // book: toggle the text of the current verse (hint only, progress is untouched)
-$('show').onclick=()=>{const c=curV(),l=$('rvl');$('rvt').textContent='الأبيات حول موضعك';l.innerHTML='';const bp=document.createElement('div');bp.className='bkp';
+$('show').onclick=()=>{if(bookOpen){$('rv').hidden=true;bookOpen=false;return}const c=curV(),l=$('rvl');$('rvt').textContent='الأبيات حول موضعك';l.innerHTML='';const bp=document.createElement('div');bp.className='bkp';
   for(let v=startV-1;v<=endV-1;v++){let h='',a=[[],[]];for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){if(WORDS[i].h===2)h+=(h?' ':'')+WORDS[i].t;else a[WORDS[i].h===1?1:0].push(WORDS[i].t)}
     if(h){const e=document.createElement('div');e.className='bkh';e.textContent=h;bp.appendChild(e)}
-    const d=document.createElement('div');d.className='bkl'+(v===c?' cur':'');d.id='bk'+v;d.onclick=()=>{if(listening)return;$('rv').hidden=true;goVerse(v)};d.style.cursor='pointer';const n=document.createElement('i');n.textContent=v+1;d.appendChild(n);
+    const d=document.createElement('div');d.className='bkl'+(v===c?' cur':'');d.id='bk'+v;d.onclick=()=>{if(listening)return;$('rv').hidden=true;bookOpen=false;goVerse(v)};d.style.cursor='pointer';const n=document.createElement('i');n.textContent=v+1;d.appendChild(n);
     a.forEach(x=>{const sp=document.createElement('span');sp.textContent=x.join(' ');d.appendChild(sp)});bp.appendChild(d)}
-  l.appendChild(bp);$('rv').hidden=false;const t=document.getElementById('bk'+c);if(t)t.scrollIntoView({block:'center'})};
+  l.appendChild(bp);$('rv').hidden=false;bookOpen=true;const t=document.getElementById('bk'+c);if(t)t.scrollIntoView({block:'center'})};
 // eye-slash: hidden-verses mode on/off
 function setHide(on){hideOn=on;$('stage').classList.toggle('read',!on);$('pill').classList.toggle('on',on);$('hide').innerHTML=on?EYE_OFF:EYE_ON;$('hide').setAttribute('aria-pressed',on)}
 $('hide').onclick=()=>{setHide(!hideOn);render();toast(hideOn?'الأبيات المخفية: مفعل':'الأبيات ظاهرة: اضغط رقم البيت لتبدأ منه');if(!hideOn)setTimeout(()=>{const e=built[startV-1];if(e)e.scrollIntoView({block:'start'})},30)};
