@@ -18,14 +18,14 @@ h1{font-size:20px;margin:0 0 8px;max-width:720px;margin-inline:auto}
 .meta span#status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .meta{max-width:720px;margin:8px auto 0;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
 .meta select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-#err:empty{display:none}
+#err:empty{display:none}.verse[hidden]{display:none!important}#errs{display:none!important}#diag{max-width:720px;margin:4px auto 0;padding:0 12px;font-size:11px;color:var(--mute);direction:ltr;text-align:left;word-break:break-all}#diag:empty{display:none}.bkp{display:flex;flex-direction:column;gap:6px;width:100%;max-height:calc(100vh - 230px);overflow:auto;text-align:center}.bkl{display:flex;justify-content:center;align-items:baseline;gap:18px;flex-wrap:wrap;padding:8px 6px;border-radius:12px;font-size:23px;line-height:1.9;color:#222}.bkl.cur{background:rgba(31,111,84,.13)}.bkl i{font-style:normal;font-size:12px;color:var(--mute);min-width:22px}.bkh{font-size:26px;font-weight:700;color:var(--accent);margin-top:8px}
 #err{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:35;max-width:92vw;background:#161616;color:#fff;padding:9px 16px;border-radius:14px;font-size:15px;line-height:1.6;text-align:center;pointer-events:none}.bkv{flex:1 1 100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:24px;line-height:2;color:#8a8478}.bkv.cur{color:#111;border-color:var(--accent);box-shadow:0 0 0 2px rgba(31,111,84,.18);font-weight:600}.bkv small{display:block;font-size:12px;color:var(--mute);line-height:1.4}.bkv b{display:block;font-size:20px;color:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:14px 12px 60vh}
 .empty{text-align:center;color:var(--mute);margin:48px 12px;font-size:18px;line-height:1.9}
 .verse{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 12px;margin:0 0 14px;animation:in .35s ease-out}
 .verse.hd{border-top:0}
 @keyframes in{from{opacity:0}to{opacity:1}}
-.num{display:inline-block;min-width:30px;padding:1px 10px;border-radius:99px;background:#efe9de;color:var(--mute);font-size:14px;text-align:center;margin-bottom:4px}
+.verse{scroll-margin-top:140px}.verse.st0{border-color:var(--accent);box-shadow:0 0 0 2px rgba(31,111,84,.25)}main.read .num{background:var(--accent);color:#fff}.num{cursor:pointer;display:inline-block;min-width:30px;padding:1px 10px;border-radius:99px;background:#efe9de;color:var(--mute);font-size:14px;text-align:center;margin-bottom:4px}
 .half{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;line-height:2.1;font-size:clamp(19px,5.4vw,26px);padding:2px 0}
 .half+.half{border-top:1px dashed var(--line);margin-top:2px;padding-top:4px}
 
@@ -67,7 +67,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <div class="row"><button class="ghost sm" id="reset">إعادة</button></div>
 <div class="meta"><span id="status">متوقف</span><span><label>من <select id="start"></select></label> <label>إلى <select id="end"></select></label></span></div>
 <div class="acts" id="acts"><button class="ghost sm" id="resume" hidden></button></div>
-<div id="err"></div>
+<div id="err"></div><div id="diag"></div>
 </div>
 <main id="stage"></main>
 <div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
@@ -93,8 +93,11 @@ function same(h,w){ // h heard norm, w word obj
   if(L<3)return false;
   if(h.length>=4&&/^[وفبل]/.test(h)&&h.slice(1)===w.k)return true;
   if(w.k.length>=4&&/^[وفبل]/.test(w.k)&&w.k.slice(1)===h)return true;
+  const sa=x=>x.length>4&&x.startsWith('ال')?x.slice(2):x;
+  if(sa(hf)===sa(wf))return true;
   const d=lev(hf,wf);
-  if(L>=7)return d<=2;
+  if(L>=9)return d<=3;
+  if(L>=6)return d<=2;
   if(L===3)return d<=1&&hf[0]===wf[0];
   if(L>=4)return d<=1;
   return false;
@@ -103,9 +106,10 @@ const WIN=8;let LIM=WORDS.length;
 function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0}}
 function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr}}
 function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
-function apply(base,tokens,partial){
-  const st=copy(base),hist=[];let pend='';
-  for(let ti=0;ti<tokens.length;ti++){const raw=tokens[ti];
+function apply(base,tokens,partial,nSoft){
+  nSoft=nSoft||0;
+  const st=copy(base),hist=[];let pend='',unm=0;
+  for(let ti=0;ti<tokens.length;ti++){const raw=tokens[ti];const soft=ti<nSoft;
     const t=norm(raw);if(!t)continue;
     for(const part of t.split(' ')){
       let hit=-1,span=1,jumped=false;
@@ -123,10 +127,17 @@ function apply(base,tokens,partial){
         if(best>=0){hit=best;jumped=true;for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m]))reveal(st,best-m)}}
       }
       if(hit>=0){
-        if(!jumped)for(let k=st.ptr;k<hit;k++)if(!st.rev[k])st.mis[k]=1;
+        if(!jumped&&!soft){
+          // skipped words: red only when clearly omitted. Headings, short words and words the engine garbled get the benefit of the doubt.
+          let u=unm;
+          for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];
+            if(w.h===2||w.f.length<=3){st.rev[k]=1;st.mis[k]=0}
+            else if(u>0){st.rev[k]=1;st.mis[k]=0;u--}
+            else st.mis[k]=1}
+        }
         for(let k=0;k<span;k++)reveal(st,hit+k);
-        st.ptr=hit+span;pend='';
-      }else pend=part;
+        st.ptr=Math.max(st.ptr,hit+span);pend='';unm=0;
+      }else{pend=part;unm++}
       hist.push(part);
     }
   }
@@ -138,11 +149,14 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let consumed=0,base=fresh(0),live=[],listening=false,want=false,rec=null,text='',startV=1,endV=VERSES.length,shownUpTo=-1,finishing=false;
 const sel=$('start');VERSES.forEach((_,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=i+1;sel.appendChild(o)});
 const stage=$('stage');const sel2=$('end');VERSES.forEach((_,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=i+1;sel2.appendChild(o)});sel2.value=endV;
+function syncRange(){if(!listening&&(+sel.value!==startV||+sel2.value!==endV))rng()}
+function rng(){rng0();hp=-1;window.scrollTo(0,0);lastKey='';target=null;toast('البداية من بيت '+startV)}
+function goVerse(v){if(listening)return;sel.value=v+1;if(endV<v+1){endV=VERSES.length;sel2.value=endV}rng()}
 function setLim(){LIM=VS[endV]??WORDS.length}
 function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[]}
 let st=base;
 let hw=null;
-function compute(){const ty=typedTokens();const s=apply(base,[...live,...ty],!ty.length&&listening);
+function compute(){const ty=typedTokens();const s=apply(base,[...live,...ty],!ty.length&&listening,live.length);
   if(hw){for(let i=0;i<s.rev.length;i++){if(hw.rev[i]&&!s.rev[i]){s.rev[i]=1;s.mis[i]=0}else if(hw.mis[i]&&!s.rev[i])s.mis[i]=1}if(hw.ptr>s.ptr)s.ptr=hw.ptr}
   hw=copy(s);st=s}
 const els=[];
@@ -150,7 +164,7 @@ function build(vi){
   const d=document.createElement('div');d.className='verse';d.id='v'+(vi+1);
   const halves=[document.createElement('div'),document.createElement('div')];halves.forEach(h=>{h.className='half'});
   const ttl=document.createElement('div');ttl.className='title';
-  if(HEADS[vi])d.appendChild(ttl);{const n=document.createElement('span');n.className='num';n.textContent=vi+1;d.appendChild(n)}halves.forEach(h=>d.appendChild(h));
+  if(HEADS[vi])d.appendChild(ttl);{const n=document.createElement('span');n.className='num';n.textContent=vi+1;n.onclick=()=>goVerse(vi);d.appendChild(n)}halves.forEach(h=>d.appendChild(h));
   for(let i=VS[vi];i<(VS[vi+1]??WORDS.length);i++){
     const b=document.createElement('button');b.type='button';b.className='w gap';b.textContent=WORDS[i].t;b.dataset.i=i;
     b.onclick=()=>{hw=null;base=copy(st);base.rev[i]=base.rev[i]===2?1:base.rev[i]?0:1;base.mis[i]=0;$('typed').value='';live=[];render()};
@@ -158,16 +172,17 @@ function build(vi){
   }
   return d;
 }
+const dgl=[];function dg(m){dgl.push(m);if(dgl.length>8)dgl.shift();$('diag').textContent='تشخيص: '+dgl.join(' > ')}
 const built={};let hintV=-1,hideOn=true,statMode=false,wd=0;function stat(m){statMode=true;$('err').textContent=m}function wdClear(){clearTimeout(wd);wd=0}
 function render(){
   compute();
   let last=-1,lastW=-1,rc=0,mc=0;
   for(let i=0;i<WORDS.length;i++){if(st.rev[i]){rc++;last=WORDS[i].v;lastW=i}else if(st.mis[i])mc++}
   const cur=WORDS[Math.min(st.ptr,LIM-1)].v;
-  const upto=hideOn?Math.min(endV-1,Math.max(Math.max(last,cur-0)+(last>=0?1:0),hintV)):endV-1;
-  const lo=startV-1;
+  const upto=hideOn?Math.min(endV-1,Math.max(Math.max(last,cur-0)+(last>=0?1:0),hintV)):VERSES.length-1;
+  const lo=hideOn?startV-1:0;
   for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx)}
-  for(const k in built)if(+k>upto||+k<lo){built[k].remove();delete built[k]}
+  for(const k in built){if(+k>(hideOn?endV-1:VERSES.length-1)||+k<lo){built[k].remove();delete built[k]}else{const hd=+k>upto;if(built[k].hidden!==hd)built[k].hidden=hd;built[k].classList.toggle('st0',!hideOn&&+k===startV-1)}}
   for(const k in built){const v=+k;for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){
     const b=els[i];const want=st.rev[i]?'w on':st.mis[i]?'w miss':'w gap';
     const cls=want+((i===st.ptr)?' next':'');
@@ -201,11 +216,15 @@ function followScroll(lastW){
   }
 }
 function commit(){const t=text;text='';live=[];if(t){base=apply(base,t.split(/\s+/));}else base=copy(st)}
-function begin(){
-  if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';return}
-  $('err').textContent='';
+let lastAct=Date.now(),rs2=[];
+function killRec(){if(rec){const o=rec;rec=null;o.onresult=o.onend=o.onerror=o.onstart=o.onaudiostart=o.onspeechstart=null;try{o.abort()}catch(e){}}}
+setInterval(()=>{if(listening&&want&&Date.now()-lastAct>20000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
+function begin(){killRec();lastAct=Date.now();
+  if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
+  if(/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Telegram/i.test(navigator.userAgent))dg('in-app-browser?');
+  $('err').textContent='';dg('begin');
   const r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
-  r.onresult=e=>{
+  r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();
     for(;consumed<e.results.length&&e.results[consumed].isFinal;consumed++){const rs=e.results[consumed];let pick=rs[0].transcript;
       if(rs.length>1){let bn=-1;for(let a=0;a<rs.length;a++){const n=apply(base,rs[a].transcript.trim().split(/\s+/)).rev.reduce((x,y)=>x+(y?1:0),0);if(n>bn){bn=n;pick=rs[a].transcript}}}
       base=apply(base,pick.trim().split(/\s+/));}
@@ -221,18 +240,18 @@ function begin(){
     }
     text=s.trim();live=text.split(/\s+/);render();
   };
-  r.onstart=()=>{stat('الميكروفون يعمل، تكلّم الآن');wdClear();wd=setTimeout(()=>{if(listening&&want)stat('لا أسمع شيئاً. تأكد أن الميكروفون مسموح لكروم من القفل بجانب العنوان ثم الأذونات')},9000)};
-  r.onaudiostart=()=>{wdClear()};r.onspeechstart=()=>{wdClear();stat('سمعت صوتاً...')};
-  r.onerror=e=>{wdClear();
+  r.onstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('start');stat('الميكروفون يعمل، تكلّم الآن');wdClear();wd=setTimeout(()=>{if(listening&&want){stat('لا أسمع شيئاً. تأكد أن الميكروفون مسموح لكروم من القفل بجانب العنوان ثم الأذونات. بديل: اكتب بميكروفون لوحة المفاتيح في خانة الكتابة أسفل الصفحة');dg('silent9s');try{navigator.mediaDevices.getUserMedia({audio:true}).then(m=>{m.getTracks().forEach(t=>t.stop());dg('mic-permission-ok')}).catch(e=>dg('mic-'+(e&&e.name)))}catch(x){dg('no-getUserMedia')}}},9000)};
+  r.onaudiostart=()=>{if(r!==rec)return;lastAct=Date.now();dg('audio');wdClear()};r.onspeechstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('speech');wdClear();stat('سمعت صوتاً...')};
+  r.onerror=e=>{if(r!==rec)return;lastAct=Date.now();wdClear();dg('error:'+e.error);if(e.error==='network')stat('التعرف على الصوت يحتاج إنترنت');if(e.error==='audio-capture')stat('لا يوجد ميكروفون متاح');if(e.error==='language-not-supported')stat('اللغة العربية غير مدعومة في هذا المتصفح');
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;listening=false;setBtn();$('err').textContent='الميكروفون غير مسموح. اسمح به من إعدادات المتصفح ثم جرّب.'}
     else if(e.error!=='no-speech'&&e.error!=='aborted')$('err').textContent='خطأ في التعرف على الصوت: '+e.error;
   };
-  r.onend=()=>{commit();render();if(want){try{begin()}catch(x){listening=false;setBtn()}}else{listening=false;setBtn()}};
+  r.onend=()=>{if(r!==rec)return;lastAct=Date.now();dg('end');commit();render();if(want){const n=Date.now();rs2=rs2.filter(t=>n-t<8000);rs2.push(n);if(rs2.length>8){want=false;listening=false;setBtn();stat('الميكروفون يتوقف باستمرار. أعد المحاولة أو افتح الصفحة في كروم');return}setTimeout(()=>{if(want&&r===rec){try{begin()}catch(x){listening=false;setBtn()}}},120)}else{listening=false;setBtn()}};
   rec=r;want=true;consumed=0;hw=null;
   try{r.start();listening=true}catch(x){$('err').textContent='تعذر تشغيل الميكروفون';want=false;listening=false}
   setBtn();
 }
-function stop(review){wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}commit();listening=false;setBtn();render();save();if(review===true)openReview(true);updActs()}
+function stop(review){wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}killRec();commit();listening=false;setBtn();render();save();if(review===true)openReview(true);updActs()}
 let svT=0;function saveSoon(){if(svT)return;svT=setTimeout(()=>{svT=0;save()},3000)}
 function save(){try{const r=[],m=[];for(let i=0;i<WORDS.length;i++){if(st.rev[i])r.push(i);else if(st.mis[i])m.push(i)}localStorage.setItem('tuhfa7',JSON.stringify({s:startV,e:endV,p:st.ptr,r,m}))}catch(x){}}
 function loadSaved(){try{const o=JSON.parse(localStorage.getItem('tuhfa7')||'null');return o&&o.p>(VS[o.s-1]||0)&&o.p<(VS[o.e]??WORDS.length)?o:null}catch(x){return null}}
@@ -259,23 +278,27 @@ function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout
 const EYE_OFF=$('hide').innerHTML,EYE_ON='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function curV(){return WORDS[Math.min(st.ptr,LIM-1)].v}
 // book: toggle the text of the current verse (hint only, progress is untouched)
-$('show').onclick=()=>{const c=curV(),l=$('rvl');l.innerHTML='';$('rvt').textContent='المصحف: الأبيات حول موضعك';
-  for(let v=Math.max(startV-1,c-1);v<=Math.min(endV-1,c+1);v++){const d=document.createElement('div');d.className='bkv'+(v===c?' cur':'');let h='',t=[];for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){if(WORDS[i].h===2)h+=(h?' ':'')+WORDS[i].t;else t.push(WORDS[i].t)}
-    if(h){const b=document.createElement('b');b.textContent=h;d.appendChild(b)}d.appendChild(document.createTextNode(t.join(' ')));const sm=document.createElement('small');sm.textContent='بيت '+(v+1)+(v===c?' (الحالي)':v<c?' (السابق)':' (التالي)');d.appendChild(sm);l.appendChild(d)}
-  $('rv').hidden=false};
+$('show').onclick=()=>{const c=curV(),l=$('rvl');$('rvt').textContent='الأبيات حول موضعك';l.innerHTML='';const bp=document.createElement('div');bp.className='bkp';
+  for(let v=startV-1;v<=endV-1;v++){let h='',a=[[],[]];for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){if(WORDS[i].h===2)h+=(h?' ':'')+WORDS[i].t;else a[WORDS[i].h===1?1:0].push(WORDS[i].t)}
+    if(h){const e=document.createElement('div');e.className='bkh';e.textContent=h;bp.appendChild(e)}
+    const d=document.createElement('div');d.className='bkl'+(v===c?' cur':'');d.id='bk'+v;d.onclick=()=>{if(listening)return;$('rv').hidden=true;goVerse(v)};d.style.cursor='pointer';const n=document.createElement('i');n.textContent=v+1;d.appendChild(n);
+    a.forEach(x=>{const sp=document.createElement('span');sp.textContent=x.join(' ');d.appendChild(sp)});bp.appendChild(d)}
+  l.appendChild(bp);$('rv').hidden=false;const t=document.getElementById('bk'+c);if(t)t.scrollIntoView({block:'center'})};
 // eye-slash: hidden-verses mode on/off
-$('hide').onclick=()=>{hideOn=!hideOn;render();$('stage').classList.toggle('read',!hideOn);$('pill').classList.toggle('on',hideOn);$('hide').innerHTML=hideOn?EYE_OFF:EYE_ON;$('hide').setAttribute('aria-pressed',hideOn);toast(hideOn?'الأبيات المخفية: مفعل':'الأبيات ظاهرة: كل الأبيات معروضة')};
+function setHide(on){hideOn=on;$('stage').classList.toggle('read',!on);$('pill').classList.toggle('on',on);$('hide').innerHTML=on?EYE_OFF:EYE_ON;$('hide').setAttribute('aria-pressed',on)}
+$('hide').onclick=()=>{setHide(!hideOn);render();toast(hideOn?'الأبيات المخفية: مفعل':'الأبيات ظاهرة: اضغط رقم البيت لتبدأ منه');if(!hideOn)setTimeout(()=>{const e=built[startV-1];if(e)e.scrollIntoView({block:'start'})},30)};
 // ‹ : hint the next word. « : hint the rest of the current verse. Hints never change progress or turn words red.
 function hint(i){const b=els[i];if(b&&!st.rev[i]&&!st.mis[i])b.dataset.h='1'}
-$('nx1').onclick=()=>{if(st.ptr<LIM)hint(st.ptr)};
-$('nx2').onclick=()=>{if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;if(VS[v]===undefined||VS[v]>=LIM)return;hintV=v;render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
+let hp=-1,hn=0,hvn=0;function hs(){if(hp!==st.ptr){hp=st.ptr;hn=0;hvn=0}}
+$('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=0,i=st.ptr;while(i<LIM&&WORDS[i].v===cv){if(WORDS[i].h!==2){if(c===hn){hint(i);hn++;return}c++}i++}toast('انتهى البيت')};
+$('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
-$('mic').onclick=()=>{if(listening)stop(true);else{finishing=false;$('rv').hidden=true;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
-$('reset').onclick=()=>{hintV=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}finishing=false;stop();window.scrollTo(0,0);$('typed').value='';live=[];base=fresh(startV-1);for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;render();updActs()};
-function rng(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
+$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();finishing=false;$('rv').hidden=true;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
+$('reset').onclick=()=>{finishing=false;stop();hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
+function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
 $('typed').oninput=()=>render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-setBtn();render();updActs();
+setBtn();render();updActs();dg('SR='+(SR?'yes':'NO')+' https='+isSecureContext+' '+((navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)||['?'])[0])+(/; wv\)/.test(navigator.userAgent)?' WEBVIEW':''));
 window.__t={apply,fresh,WORDS,VS,render,setLive:(a)=>{live=a;render()}};
 </script></body></html>
