@@ -493,4 +493,5 @@ function setDark(on,sv){document.documentElement.classList.toggle('dark',on);$('
 $('dk').onclick=()=>setDark(!document.documentElement.classList.contains('dark'),true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ghost,.rb,.cv'))vib(6)},true);
 updWk();refreshNums();
+setTimeout(()=>{rDis=true;updActs()},5000);
 </script></body></html>
