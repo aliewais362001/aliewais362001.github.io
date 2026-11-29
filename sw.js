@@ -1,5 +1,5 @@
-const C='tuhfa-v9';
-const FILES=['/','/index.html','/tashkeel.html','/manifest.webmanifest','/4-icon-192.png','/5-icon-512.png'];
+const C='tuhfa-v10';
+const FILES=['/','/index.html','/tashkeel.html','/manifest.webmanifest','/1-logo-192.png','/2-logo-512.png'];
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
