@@ -183,6 +183,8 @@ function apply(base,tokens,partial,nSoft,final){
         if(wk<k0&&same(part,WORDS[wk])&&(hn>0||(nx&&same(nx,WORDS[wk+1])))){
           st.hn=hn+1;if(st.ptr+st.hn>=k0){for(let k=st.ptr;k<k0;k++)reveal(st,k);st.ptr=k0;st.hn=0}
           hist.push(part);pend='';unm=0;hits++;continue}
+        if(hn>0&&part.length>=3){let o=1;while(o<=2&&wk+o<k0&&!same(part,WORDS[wk+o]))o++;if(o<=2&&wk+o<k0){st.hn=hn+o+1;if(st.ptr+st.hn>=k0){for(let k=st.ptr;k<k0;k++)reveal(st,k);st.ptr=k0;st.hn=0}hist.push(part);pend='';unm=0;hits++;continue}}
+        if(hn>=2&&k0-st.ptr>=4){hist.push(part);continue}
         if(hn>0)st.hn=0;
       }
       let hit=-1,span=1,jumped=false,cnt=0,conf=false,join=false,force=false,anchor=false;
@@ -211,6 +213,7 @@ function apply(base,tokens,partial,nSoft,final){
           if(j<LIM&&same(part,WORDS[j])&&(nx?same(nx,WORDS[j+1]):unm>=2)){hit=j;force=true}}
         if(hit<0&&unm>=2&&part.length>=4){let c=0;for(let j=k0;j<LIM&&c<12;j++){if(WORDS[j].h===2)continue;c++;if(same(part,WORDS[j])){const n2=nxw(j);const cf2=!!nx&&n2<LIM&&same(nx,WORDS[n2]);if((unm>=2&&cf2)||(unm>=3&&part.length>=5)){hit=j;force=true}break}}}
       }
+      if(hit>=0&&st.ptr<LIM&&WORDS[st.ptr].h===2){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(hit===k0){let amb=false;if(part!==WORDS[k0].k)for(let q=st.ptr;q<k0;q++)if(part===WORDS[q].k)amb=true;if(amb&&!(nx&&k0+1<LIM&&same(nx,WORDS[k0+1])))hit=-1}}
       if(hit>=0&&frs){ // nothing recited yet: only the first word, or two matching words in a row, may start the recitation
         let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;const n2=nxw(hit);
         if(!(hit===k0||(nx&&n2<LIM&&same(nx,WORDS[n2]))))hit=-1}
@@ -263,8 +266,8 @@ function apply(base,tokens,partial,nSoft,final){
       }else{pend=part;unm++}
       hist.push(part);
   }
-  if(unm>=2&&hits>0&&prog&&st.ptr<LIM){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){st.mis[k]=1;logH(k,parts.length-1)}}
-  if(final&&hits>0&&unm>0){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.mis[k]=1;logH(k,parts.length-1)}}st.ptr=k+1;if(w.h!==2)n--}}
+  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){st.mis[k]=1;logH(k,parts.length-1)}}
+  if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.mis[k]=1;logH(k,parts.length-1)}}st.ptr=k+1;if(w.h!==2)n--}}
   return st;
 }
 // ---- UI
