@@ -118,24 +118,34 @@ function same(h,w){ // h heard norm, w word obj
   return false;
 }
 const LOOK=2,CATCH=6;let LIM=WORDS.length;
-function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0}}
-function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr}}
+function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0,hn:0}}
+function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr,hn:s.hn||0}}
 function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
 function soft0(p){return false}
 function apply(base,tokens,partial,nSoft,final){
   nSoft=nSoft||0;
-  const st=copy(base),hist=[];let pend='',unm=0,hits=0;
+  const st=copy(base),hist=[];let pend='',unm=0,hits=0;const lo0=VS[startV-1]||0;let anyRev=false;for(let i=lo0;i<LIM;i++)if(base.rev[i]){anyRev=true;break}let prog=false;
   const parts=[];tokens.forEach((raw,ti)=>{const t=norm(numw(raw));if(!t)return;for(const p of t.split(' '))parts.push({p,soft:ti<nSoft})});
   let skipNext=false;
   const logH=(k,pi)=>{if(LOGH)hMap[k]=parts.slice(Math.max(0,pi-3),pi+1).map(x=>x.p).join(' ')};
   for(let pi=0;pi<parts.length;pi++){
       const part=parts[pi].p,soft=parts[pi].soft,nx=pi+1<parts.length?parts[pi+1].p:'';
       if(skipNext){skipNext=false;hist.push(part);continue}
-      let hit=-1,span=1,jumped=false,cnt=0,conf=false,join=false,force=false;
-      {let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>st.ptr&&k0<LIM&&same(part,WORDS[k0])){const hm=same(part,WORDS[st.ptr])&&(st.ptr>VS[WORDS[st.ptr].v]||(!!nx&&same(nx,WORDS[st.ptr+1])));if(!hm)hit=k0}}
+      const frs=!anyRev&&!prog;
+      if(st.ptr<LIM&&WORDS[st.ptr].h===2){ // a heading is revealed only after the whole heading is said
+        let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;
+        const hn=st.hn||0,wk=st.ptr+hn;
+        if(wk<k0&&same(part,WORDS[wk])&&(hn>0||(nx&&same(nx,WORDS[wk+1])))){
+          st.hn=hn+1;if(st.ptr+st.hn>=k0){for(let k=st.ptr;k<k0;k++)reveal(st,k);st.ptr=k0;st.hn=0}
+          hist.push(part);pend='';unm=0;hits++;continue}
+        if(hn>0)st.hn=0;
+      }
+      let hit=-1,span=1,jumped=false,cnt=0,conf=false,join=false,force=false,anchor=false;
+      {let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>st.ptr&&k0<LIM&&same(part,WORDS[k0]))hit=k0}
       if(hit<0&&nx&&part.length>=2&&nx.length>=2&&!(st.ptr<LIM&&same(part,WORDS[st.ptr]))){let c3=0;for(let j=st.ptr;j<LIM&&c3<=LOOK;j++){const nh=WORDS[j].h!==2;if(nh)c3++;if(nh&&(part+nx).length>=5&&same(part+nx,WORDS[j])){hit=j;join=true;break}}}
       for(let j=st.ptr;j<LIM&&hit<0;j++){
         const nh=WORDS[j].h!==2;
+        if(!nh)continue;
         if(nh&&cnt>LOOK)break;
         const cf=!!nx&&j+1<LIM&&same(nx,WORDS[j+1]);
         const ok=cnt===0||!nh||part.length>=3||cf;
@@ -147,13 +157,31 @@ function apply(base,tokens,partial,nSoft,final){
       if(hit<0&&partial&&pi===parts.length-1&&part.length>=4&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
       if(hit<0&&nx&&part.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&same(part,WORDS[j])&&same(nx,WORDS[j+1])){hit=j;conf=true;break}}}
       if(hit<0){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0<LIM&&loose(part,WORDS[k0]))hit=k0}
-      if(hit<0&&part.length>=3&&st.ptr<LIM){ // hard fallback: a stuck word must never block the poem
+      const nxw=j=>{let n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;return n2};
+      if(hit<0&&!frs&&part.length>=3&&st.ptr<LIM){ // hard fallback: a stuck word must never block the poem
         let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;
         const cv=k0<LIM?WORDS[k0].v:-1;
         if(cv>=0&&cv+1<VERSES.length&&part.length>=4){let j=VS[cv+1];while(j<LIM&&WORDS[j].h===2)j++;
           if(j<LIM&&same(part,WORDS[j])&&(nx?same(nx,WORDS[j+1]):unm>=1)){hit=j;force=true}}
-        if(hit<0&&unm>=2&&part.length>=4){let c=0;for(let j=k0;j<LIM&&c<12;j++){if(WORDS[j].h===2)continue;c++;if(same(part,WORDS[j])){hit=j;force=true;break}}}
+        if(hit<0&&unm>=2&&part.length>=4){let c=0;for(let j=k0;j<LIM&&c<12;j++){if(WORDS[j].h===2)continue;c++;if(same(part,WORDS[j])){const n2=nxw(j);const cf2=!!nx&&n2<LIM&&same(nx,WORDS[n2]);if((unm>=2&&cf2)||(unm>=3&&part.length>=5)){hit=j;force=true}break}}}
       }
+      if(hit>=0&&frs){ // nothing recited yet: only the first word, or two matching words in a row, may start the recitation
+        let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;const n2=nxw(hit);
+        if(!(hit===k0||(nx&&n2<LIM&&same(nx,WORDS[n2]))))hit=-1}
+      const anchorAt=()=>{ // best place in the range where the next heard words match the poem in a row
+        let best=-1,bc=0,bd=1e9;
+        for(let j=lo0;j<LIM;j++){if(WORDS[j].h===2)continue;let c=0,wi=j,sl=0;
+          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(same(parts[q].p,WORDS[wi])){c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
+          if(!(c>=3||(c===2&&sl>=(frs?7:10))))continue;
+          const d=j>=st.ptr?j-st.ptr:st.ptr-j+50;
+          if(c>bc||(c===bc&&d<bd)){bc=c;bd=d;best=j}}
+        return best};
+      if(hit<0&&frs&&part.length>=3){let b=anchorAt();
+        if(b<0&&part.length>=6){let n=0,l=-1;for(let j=lo0;j<LIM;j++)if(WORDS[j].h!==2&&WORDS[j].k===part){n++;l=j}if(n===1)b=l}
+        if(b>=0){hit=b;anchor=true}}
+      if(hit<0&&!frs&&part.length>=3){let b=anchorAt();
+        if(b>=0&&Math.abs(b-st.ptr)>LOOK+4){hit=b;anchor=true;
+          if(b<st.ptr){for(let k=b;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;jumped=true}}}
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
@@ -171,7 +199,8 @@ function apply(base,tokens,partial,nSoft,final){
           if(j<st.ptr-2&&j<LIM&&(two||(part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
-        if(!jumped&&!soft){
+        if(WORDS[hit].h!==2)prog=true;
+        if(!jumped&&!soft&&!anchor){
           // skipped words: red only when clearly omitted. Headings, short words and words the engine garbled get the benefit of the doubt.
           let u=unm;let nsk=0;for(let k=st.ptr;k<hit;k++)if(!st.rev[k]&&WORDS[k].h!==2)nsk++;
           for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];
@@ -179,13 +208,14 @@ function apply(base,tokens,partial,nSoft,final){
             else if(!force&&(nsk<=1||(w.f.length<=3&&nsk<=2))){st.rev[k]=1;st.mis[k]=0}
             else{st.mis[k]=1;logH(k,pi)}}
         }
+        if(anchor){let q=pi-1,wi=hit-1;while(q>=0&&wi>=lo0){if(WORDS[wi].h===2){wi--;continue}if(same(parts[q].p,WORDS[wi])){reveal(st,wi);q--;wi--}else break}}
         if(join)skipNext=true;
         for(let k=0;k<span;k++)reveal(st,hit+k);
         st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;hits++;
       }else{pend=part;unm++}
       hist.push(part);
   }
-  if(unm>=2&&st.ptr<LIM&&!soft0(parts)){let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(k<LIM&&!st.rev[k]){st.mis[k]=1;logH(k,parts.length-1)}}
+  if(unm>=2&&hits>0&&prog&&st.ptr<LIM){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){st.mis[k]=1;logH(k,parts.length-1)}}
   if(final&&hits>0&&unm>0){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.mis[k]=1;logH(k,parts.length-1)}}st.ptr=k+1;if(w.h!==2)n--}}
   return st;
 }
@@ -215,7 +245,6 @@ function build(vi){
   if(HEADS[vi])d.appendChild(ttl);{const n=document.createElement('span');n.className='num';n.textContent=vi+1;n.onclick=()=>goVerse(vi);d.appendChild(n)}halves.forEach(h=>d.appendChild(h));
   for(let i=VS[vi];i<(VS[vi+1]??WORDS.length);i++){
     const b=document.createElement('button');b.type='button';b.className='w gap';b.textContent=WORDS[i].t;b.dataset.i=i;
-    b.onclick=()=>{hw=null;base=copy(st);base.rev[i]=base.rev[i]===2?1:base.rev[i]?0:1;base.mis[i]=0;$('typed').value='';live=[];render()};
     els[i]=b;(WORDS[i].h===2?ttl:halves[WORDS[i].h]).appendChild(b);
   }
   return d;
@@ -355,7 +384,7 @@ $('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=
 $('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
 $('mis').onclick=()=>{if(!$('rv').hidden&&$('rvt').dataset.k==='m'){$('rv').hidden=true;return}openReview(false)};
-$('mic').onclick=()=>{const y0=scrollY;gY=y0;tapT=Date.now();gUntil=tapT+4000;noScroll=Infinity;document.body.style.minHeight=document.documentElement.scrollHeight+'px';cancelAnimationFrame(raf);raf=0;const keep=()=>{if(Math.abs(scrollY-y0)>1)window.scrollTo(0,y0)};[0,60,200,500,1000].forEach(t=>setTimeout(keep,t));if(listening){stop(true);setHide(true);render()}else{rs2=[];hMap={};rawLog=[];syncRange();if(concealAll||st.ptr>=LIM){concealAll=false;setHide(true);freshStart(true)}else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
+$('mic').onclick=()=>{const y0=scrollY;gY=y0;tapT=Date.now();gUntil=tapT+4000;noScroll=Infinity;document.body.style.minHeight=document.documentElement.scrollHeight+'px';cancelAnimationFrame(raf);raf=0;const keep=()=>{if(Math.abs(scrollY-y0)>1)window.scrollTo(0,y0)};[0,60,200,500,1000].forEach(t=>setTimeout(keep,t));if(listening){stop(true);setHide(true);render()}else{rs2=[];hMap={};rawLog=[];syncRange();if(concealAll||st.ptr>=LIM){concealAll=false;setHide(true);freshStart(true)}else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}render();updActs()}};
 $('reset').onclick=()=>{finishing=false;stop();hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
 function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
