@@ -690,4 +690,46 @@ openWeak=function(){
 };
 })();
 </script>
+<style id="f-sec-css">
+.secl{flex-basis:100%;width:100%;display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.secr{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;cursor:pointer;text-align:right;width:100%}
+.secr b{font-size:16px}
+.secr small{color:var(--mute);font-size:13px;white-space:nowrap}
+.secr.cur{border:2px solid var(--accent)}
+</style>
+<script id="f-sec">
+(function(){
+var KEY='tuhfa_secv';
+function secs(){
+ var N=VERSES.length,ks=Object.keys(HEADS).map(Number).sort(function(a,b){return a-b}),out=[];
+ var starts=[0].concat(ks.filter(function(k){return k>0&&k<N}));
+ starts.forEach(function(s,i){out.push({n:HEADS[s]||'المقدمة',a:s+1,b:(i+1<starts.length?starts[i+1]:N)})});
+ return out;
+}
+function rowOf(l){var r=l.querySelector('.fx-row');if(r)return r;r=document.createElement('div');r.className='pact fx-row';var p=l.querySelector('.pact');if(p&&p.nextSibling)l.insertBefore(r,p.nextSibling);else l.insertBefore(r,l.firstChild);return r}
+function last(){var x=-1;try{var q=localStorage.getItem(KEY);if(q!==null&&q!==''){x=+q;if(isNaN(x))x=-1}}catch(e){}return x}
+function go(S,i){
+ if(listening){toast('أوقف التسميع أولاً');return}
+ try{localStorage.setItem(KEY,String(i))}catch(e){}
+ $('rv').hidden=true;sel.value=S[i].a;sel2.value=S[i].b;rng();
+}
+function openSec(){
+ var S=secs(),l=openPanel('d','راجع اليوم'),cur=last(),nx=(cur+1)%S.length;
+ var h=document.createElement('div');h.className='scs';h.style.flexBasis='100%';h.style.textAlign='center';h.style.fontSize='14px';
+ h.textContent='اختر قسماً من الأقسام ليفتح أبياته، أو اضغط التالي';l.appendChild(h);
+ var nb=document.createElement('button');nb.className='ghost sm';nb.textContent='افتح التالي: '+S[nx].n+' (أبيات '+S[nx].a+'–'+S[nx].b+')';
+ nb.onclick=function(){go(S,nx)};var w=document.createElement('div');w.className='pact';w.appendChild(nb);l.appendChild(w);
+ var g=document.createElement('div');g.className='secl';
+ S.forEach(function(s,i){var b=document.createElement('button');b.className='secr'+(i===cur?' cur':'');
+  var t=document.createElement('b');t.textContent=s.n;var m=document.createElement('small');m.textContent=(s.a===s.b?'بيت '+s.a:'أبيات '+s.a+'–'+s.b);
+  b.appendChild(t);b.appendChild(m);b.onclick=function(){go(S,i)};g.appendChild(b)});
+ l.appendChild(g);
+}
+var _ow=openWeak;
+openWeak=function(){
+ _ow.apply(this,arguments);
+ try{var r=rowOf($('rvl')),b=document.createElement('button');b.className='ghost sm';b.textContent='راجع اليوم';b.onclick=openSec;r.appendChild(b)}catch(e){}
+};
+})();
+</script>
 </body></html>
