@@ -623,4 +623,28 @@ updWk();refreshNums();
 setTimeout(()=>{rDis=true;updActs()},5000);
 </script><script>(function(){var sp=document.getElementById('splash');if(!sp)return;var w=document.createElement('div');w.id='spw';while(sp.firstChild)w.appendChild(sp.firstChild);sp.appendChild(w);
 function fit(){try{w.style.transform='none';var cs=getComputedStyle(sp);var av=sp.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);var h=w.offsetHeight;var f=h>0?Math.min(1,av/h):1;w.style.transform=f<1?'scale('+f+')':'none';w.style.transformOrigin='top center';w.style.marginBottom=f<1?(-(h*(1-f)))+'px':'0'}catch(e){}}
-fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,400)})();</script></body></html>
+fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,400)})();</script><script id="f-weakwalk">
+(function(){
+var wi=0;
+function weakList(){return Object.keys(LV).map(Number).filter(function(v){return LV[v]&&LV[v].l>=1&&LV[v].l<3}).sort(function(a,b){return LV[a].l-LV[b].l||a-b})}
+function rowOf(l){var r=l.querySelector('.fx-row');if(r)return r;r=document.createElement('div');r.className='pact fx-row';var p=l.querySelector('.pact');if(p&&p.nextSibling)l.insertBefore(r,p.nextSibling);else l.insertBefore(r,l.firstChild);return r}
+var _ow=openWeak;
+openWeak=function(){
+ _ow.apply(this,arguments);
+ try{
+  var l=$('rvl'),w=weakList();if(!w.length)return;
+  var r=rowOf(l),b=document.createElement('button');b.className='ghost sm';
+  if(wi>=w.length)wi=0;
+  b.textContent='راجع الضعيف ('+(wi+1)+' من '+w.length+') · بيت '+(w[wi]+1);
+  b.onclick=function(){
+   if(listening){toast('أوقف التسميع أولاً');return}
+   var ww=weakList();if(!ww.length)return;if(wi>=ww.length)wi=0;
+   var v=ww[wi];wi=(wi+1)%ww.length;
+   $('rv').hidden=true;sel.value=v+1;sel2.value=v+1;rng();
+  };
+  r.appendChild(b);
+ }catch(e){}
+};
+})();
+</script>
+</body></html>
