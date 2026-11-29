@@ -95,6 +95,8 @@ function same(h,w){ // h heard norm, w word obj
   if(h===w.k)return true;
   const hf=fold(h),wf=w.f,L=Math.min(hf.length,wf.length);
   if(hf===wf)return true;
+  const se=x=>x.length>3?x.replace(/[اه]$/,''):x;
+  if(se(hf)===se(wf))return true;
   if(L<3)return false;
   if(h.length>=4&&/^[وفبل]/.test(h)&&h.slice(1)===w.k)return true;
   if(w.k.length>=4&&/^[وفبل]/.test(w.k)&&w.k.slice(1)===h)return true;
@@ -103,6 +105,7 @@ function same(h,w){ // h heard norm, w word obj
   const d=lev(hf,wf);
   if(L>=9)return d<=3;
   if(L>=6)return d<=2;
+  if(L===5&&d<=2&&hf[0]===wf[0]&&hf[hf.length-1]===wf[wf.length-1])return true;
   if(L===3)return d<=1&&hf[0]===wf[0];
   if(L>=4)return d<=1;
   return false;
@@ -114,20 +117,21 @@ function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
 function apply(base,tokens,partial,nSoft){
   nSoft=nSoft||0;
   const st=copy(base),hist=[];let pend='',unm=0;
-  for(let ti=0;ti<tokens.length;ti++){const raw=tokens[ti];const soft=ti<nSoft;
-    const t=norm(raw);if(!t)continue;
-    for(const part of t.split(' ')){
-      let hit=-1,span=1,jumped=false,cnt=0;
+  const parts=[];tokens.forEach((raw,ti)=>{const t=norm(raw);if(!t)return;for(const p of t.split(' '))parts.push({p,soft:ti<nSoft})});
+  for(let pi=0;pi<parts.length;pi++){
+      const part=parts[pi].p,soft=parts[pi].soft,nx=pi+1<parts.length?parts[pi+1].p:'';
+      let hit=-1,span=1,jumped=false,cnt=0,conf=false;
       for(let j=st.ptr;j<LIM&&hit<0;j++){
         const nh=WORDS[j].h!==2;
         if(nh&&cnt>LOOK)break;
-        const ok=cnt===0||!nh||part.length>=3;
-        if(ok&&same(part,WORDS[j]))hit=j;
-        else if(ok&&j+1<LIM&&part.length>=6&&same(part,{k:WORDS[j].k+WORDS[j+1].k,f:WORDS[j].f+WORDS[j+1].f})){hit=j;span=2}
+        const cf=!!nx&&j+1<LIM&&same(nx,WORDS[j+1]);
+        const ok=cnt===0||!nh||part.length>=3||cf;
+        if(ok&&same(part,WORDS[j])){hit=j;conf=cnt>0&&nh&&cf}
+        else if(ok&&j+1<LIM&&part.length>=5&&same(part,{k:WORDS[j].k+WORDS[j+1].k,f:WORDS[j].f+WORDS[j+1].f})){hit=j;span=2}
         else if(pend&&same(pend+part,WORDS[j])){hit=j}
         if(nh)cnt++;
       }
-      if(hit<0&&partial&&ti===tokens.length-1&&part.length>=3&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
+      if(hit<0&&partial&&pi===parts.length-1&&part.length>=3&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
@@ -137,19 +141,19 @@ function apply(base,tokens,partial,nSoft){
           if(best<old-2&&(prev.length+part.length)>=6){for(let k=low;k<old;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true}
           mm.forEach(k=>reveal(st,k))}
       }
-      if(hit<0&&ti===0&&part.length>=4&&st.ptr>0&&st.ptr<=LIM){
+      if(hit<0&&pi===0&&part.length>=4&&st.ptr>0&&st.ptr<=LIM){
         const pv=WORDS[Math.min(st.ptr,WORDS.length-1)].v;
         const cand=[];for(let vv=pv;vv>=0;vv--)cand.push(vv);
         for(const vv of cand){let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
-          const nx=norm(tokens[ti+1]||'').split(' ')[0];const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
+          const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
           if(j<st.ptr-2&&j<LIM&&(two||(part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(!jumped&&!soft){
           // skipped words: red only when clearly omitted. Headings, short words and words the engine garbled get the benefit of the doubt.
-          let u=unm;
+          let u=unm;let nsk=0;for(let k=st.ptr;k<hit;k++)if(!st.rev[k]&&WORDS[k].h!==2)nsk++;
           for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];
-            if(w.h===2||w.f.length<=3){st.rev[k]=1;st.mis[k]=0}
+            if(w.h===2||w.f.length<=3||conf||nsk<=1){st.rev[k]=1;st.mis[k]=0}
             else if(u>0){st.rev[k]=1;st.mis[k]=0;u--}
             else st.mis[k]=1}
         }
@@ -157,7 +161,6 @@ function apply(base,tokens,partial,nSoft){
         st.ptr=st.rw&&jumped?hit+span:Math.max(st.ptr,hit+span);pend='';unm=0;
       }else{pend=part;unm++}
       hist.push(part);
-    }
   }
   return st;
 }
@@ -319,7 +322,7 @@ let hp=-1,hn=0,hvn=0;function hs(){if(hp!==st.ptr){hp=st.ptr;hn=0;hvn=0}}
 $('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=0,i=st.ptr;while(i<LIM&&WORDS[i].v===cv){if(WORDS[i].h!==2){if(c===hn){hint(i);hn++;return}c++}i++}toast('انتهى البيت')};
 $('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
-$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();setHide(true);freshStart();finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
+$('mic').onclick=()=>{if(listening)stop(true);else{rs2=[];syncRange();setHide(true);if(st.ptr>=LIM)freshStart();else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;lastKey='';target=null;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
 $('reset').onclick=()=>{finishing=false;stop();hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
 function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
