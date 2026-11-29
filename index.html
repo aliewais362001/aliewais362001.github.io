@@ -898,7 +898,7 @@ openListen=function(){
    var tb=document.createElement('button');tb.className='ghost sm';tb.style.flexBasis='100%';tb.type='button';tb.textContent='اسمع شرح الأبيات كلها';var tOn=false;
    function tbReset(){tOn=false;tb.textContent='اسمع شرح الأبيات كلها'}
    tb.onclick=function(){if(tOn){tbReset();cancel();return}try{sStop()}catch(e){}tOn=true;tb.textContent='■ إيقاف';var k=0;(function nx(){if(!tOn)return;if(k>=SHR.length){tbReset();return}var v=k++;say(v,function(){setTimeout(nx,600)})})()};
-   var vv=document.createElement('div');vv.textContent='v73';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
+   var vv=document.createElement('div');vv.textContent='v74';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
    if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
   }
  }catch(e){}
@@ -1011,6 +1011,21 @@ function tailClear(){if(tailT){clearTimeout(tailT);tailT=0}}
 function tailArm(){tailClear();tailT=setTimeout(function(){tailT=0;try{if(!listening||!want)return;var s=tailFix(base);if(s){base=s;render()}}catch(e){}},1600)}
 </script>
 <style id="gcss">.gw{display:flex;flex-direction:column;align-items:center;gap:10px}#gdo{background:none;border:0;color:#f1d98c;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;cursor:pointer}#gvm{position:fixed;inset:0;z-index:300;background:rgba(5,25,18,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px}#gvm.on{display:flex}#gvm video{max-width:100%;max-height:calc(100% - 70px);border-radius:14px;background:#000}#gvx{background:#f1d98c;color:#0a3a2b;border:0;border-radius:20px;font:inherit;font-weight:700;font-size:16px;padding:8px 22px}#gvn{color:#f1d98c;font-size:13px;text-align:center}</style><script id="f-guide">(function(){var m=document.createElement('div');m.id='gvm';m.innerHTML='<video id="gv" controls playsinline preload="none"></video><div id="gvn"></div><button id="gvx" type="button">إغلاق ✕</button>';document.body.appendChild(m);var v=document.getElementById('gv'),n=document.getElementById('gvn');
-document.getElementById('gdo').onclick=function(){n.textContent=navigator.onLine?'':'الشرح يحتاج إنترنت';v.src='1-guide.mp4';m.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){})};
+document.getElementById('gdo').onclick=function(){n.textContent='';v.src='1-guide.mp4';m.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){})};
 function c(){try{v.pause()}catch(e){}v.removeAttribute('src');v.load();m.classList.remove('on')}
-document.getElementById('gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();</script><style id="nopull">html,body{overscroll-behavior-y:none;overscroll-behavior-x:none}#rv,.rvbox,#gvm{overscroll-behavior:contain}</style></body></html>
+document.getElementById('gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();</script><style id="nopull">html,body{overscroll-behavior-y:none;overscroll-behavior-x:none}#rv,.rvbox,#gvm{overscroll-behavior:contain}</style><style id="v74css">.v74n{max-width:720px;margin:6px auto;padding:6px 12px;font-size:13px;color:#7a726a;text-align:center;line-height:1.7}.v74n.warn{color:#8a6a12;font-weight:700}</style>
+<script id="f-v74">(function(){var K='tuhfa_lastbk';
+if(typeof openWeak!=='function')return;var _o4=openWeak;
+openWeak=function(){_o4.apply(this,arguments);
+ try{var l=$('rvl');if(!l)return;var bs=l.querySelectorAll('button'),b1=null;
+  for(var i=0;i<bs.length;i++)if(bs[i].textContent.indexOf('نسخة احتياطية للتقدم')===0){b1=bs[i];break}
+  if(b1){b1.addEventListener('click',function(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}});
+   var last=0;try{last=+localStorage.getItem(K)||0}catch(e){}
+   var d=last?Math.floor((Date.now()-last)/864e5):-1,n=document.createElement('div');
+   n.className='v74n'+((d<0||d>=7)?' warn':'');
+   n.textContent=d<0?'لم تحفظ نسخة احتياطية بعد. يُنصح بنسخة كل أسبوع.':(d>=7?'مرّ '+d+' يوم على آخر نسخة احتياطية. يُنصح بنسخة كل أسبوع.':(d===0?'آخر نسخة احتياطية: اليوم.':'آخر نسخة احتياطية: منذ '+d+' يوم.'));
+   b1.parentNode.parentNode.insertBefore(n,b1.parentNode)}
+  var g=document.createElement('div');g.className='pact';var gb=document.createElement('button');gb.className='ghost sm';gb.type='button';gb.textContent='▶ شرح التطبيق من الألف للياء';
+  gb.onclick=function(){var x=document.getElementById('gdo');if(x)x.click()};g.appendChild(gb);
+  var cp=l.querySelector('.v71c');if(cp)l.insertBefore(g,cp);else l.appendChild(g)}catch(e){}
+};})();</script></body></html>
