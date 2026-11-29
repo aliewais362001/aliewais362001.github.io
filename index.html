@@ -780,4 +780,68 @@ b.onclick=function(){var i=G.indexOf(g);g=G[(i+1)%G.length];try{localStorage.set
 upd();setInterval(upd,3000);
 })();
 </script>
+<script id="f-say">
+(function(){
+var KEY='tuhfa_say',on=false,tok=0,held=0,doneK={},wasCont=false,ss=window.speechSynthesis;
+try{on=localStorage.getItem(KEY)==='1'}catch(e){}
+function voice(){try{var v=ss.getVoices()||[];for(var i=0;i<v.length;i++)if(/^ar/i.test(v[i].lang))return v[i]}catch(e){}return null}
+function clean(t){return String(t||'').replace(/ﷺ/g,'صلى الله عليه وسلم')}
+function cancel(){tok++;held=0;try{ss&&ss.cancel()}catch(e){}}
+function say(vi,after){
+ var e=SHR[vi],v=voice();if(!e||!e.ex||!v||!ss){after&&after();return}
+ var my=++tok,parts=clean(e.ex).split(/(?<=[.؟!])\s+/).filter(function(x){return x.trim()}),i=0,fin=false;
+ function end(){if(fin)return;fin=true;if(my===tok&&after)after()}
+ setTimeout(end,e.ex.length*110+5000);
+ function next(){
+  if(my!==tok)return;if(i>=parts.length){end();return}
+  var u=new SpeechSynthesisUtterance(parts[i++]);u.voice=v;u.lang=v.lang;u.rate=0.95;u.onend=next;u.onerror=function(){end()};
+  try{ss.speak(u)}catch(x){end()}
+ }
+ try{ss.cancel()}catch(x){}
+ setTimeout(next,60);
+}
+// single verse: after it finishes naturally
+var _ss=sStop;
+sStop=function(){
+ var nat=false,k=sPlay;
+ try{if(on&&k>=0&&sAud&&!sCont&&sAud.currentTime>=SPR[k][1]-0.15)nat=true}catch(e){}
+ cancel();
+ var r=_ss.apply(this,arguments);
+ if(nat)say(k);
+ return r;
+};
+// continuous play: pause at the end of each verse, read, then go on
+setInterval(function(){
+ try{
+  if(typeof listening!=='undefined'&&listening&&ss&&ss.speaking){cancel();return}
+  if(sCont!==wasCont){wasCont=sCont;doneK={};held=0}
+  if(!on||!sCont||!sAud||held||sAud.paused)return;
+  var t=sAud.currentTime;
+  for(var k=0;k<SPR.length;k++){
+   if(!doneK[k]&&t>=SPR[k][1]-0.03&&t<SPR[k][1]+1.5){
+    doneK[k]=1;held=1;try{sAud.pause()}catch(e){}
+    (function(k){var my=tok+1;say(k,function(){held=0;if(sCont&&sAud&&tok>=my){try{var p=sAud.play();if(p&&p.catch)p.catch(function(){sStop()})}catch(e){sStop()}}});})(k);
+    break;
+   }
+  }
+ }catch(e){}
+},100);
+// switch inside the استماع panel
+var _ol=openListen;
+openListen=function(){
+ var r=_ol.apply(this,arguments);
+ try{
+  var l=$('rvl'),pa=$('pall');
+  if(voice()){
+   var b=document.createElement('button');b.className='ghost sm';b.style.flexBasis='100%';b.type='button';
+   function t(){b.textContent='اقرأ الشرح بعد البيت: '+(on?'تشغيل':'إيقاف')}
+   t();b.onclick=function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)cancel();t()};
+   if(pa&&pa.parentNode===l)l.insertBefore(b,pa.nextSibling);else l.insertBefore(b,l.firstChild);
+  }
+ }catch(e){}
+ return r;
+};
+try{ss&&ss.addEventListener&&ss.addEventListener('voiceschanged',function(){})}catch(e){}
+})();
+</script>
 </body></html>
