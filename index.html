@@ -788,7 +788,9 @@ var KEY='tuhfa_say',on=false,tok=0,held=0,doneK={},wasCont=false,ss=window.speec
 try{on=localStorage.getItem(KEY)==='1'}catch(e){}
 function voice(){try{if(!ss)return null;var v=ss.getVoices()||[];for(var i=0;i<v.length;i++)if(/^ar/i.test(String(v[i].lang||'').replace('_','-')))return v[i];for(var j=0;j<v.length;j++)if(/arab|عرب/i.test(String(v[j].name||'')))return v[j];return{lang:'ar-SA',fb:1}}catch(e){}return null}
 function clean(t){return String(t||'').replace(/ﷺ/g,'صلى الله عليه وسلم')}
-function cancel(){tok++;held=0;try{ss&&ss.cancel()}catch(e){}}
+var curA=null;
+function stopA(){if(curA){var o=curA;curA=null;o.onended=o.onerror=null;try{o.pause()}catch(e){}}}
+function cancel(){tok++;held=0;stopA();try{ss&&ss.cancel()}catch(e){}}
 function say(vi,after){
  var e=SHR[vi],v=voice();if(!e||!e.ex||!v||!ss){after&&after();return}
  var my=++tok,parts=clean(e.ex).split(/(?<=[.؟!])\s+/).filter(function(x){return x.trim()}),i=0,fin=false;
@@ -802,6 +804,22 @@ function say(vi,after){
  try{ss.cancel()}catch(x){}
  setTimeout(next,60);
 }
+var _sayTTS=say;
+say=function(vi,after){
+ var e=SHR[vi];if(!e||!e.ex){after&&after();return}
+ stopA();try{ss&&ss.cancel()}catch(x){}
+ var my=++tok,fb=false,fin=false,a=null,tm=null,st=null;
+ function clr(){clearTimeout(tm);clearTimeout(st)}
+ function end(){if(fin)return;fin=true;clr();if(my===tok){if(curA===a)curA=null;if(after)after()}}
+ function fall(){if(fb||fin||my!==tok)return;fb=true;clr();if(a){if(curA===a)curA=null;a.onended=a.onerror=null;try{a.pause()}catch(x){}}tok--;_sayTTS(vi,after)}
+ try{
+  a=new Audio('sharhaudio/'+(vi+1)+'-'+(vi<9?'0':'')+(vi+1)+'.m4a');curA=a;a.preload='auto';
+  a.onended=end;a.onerror=fall;
+  st=setTimeout(fall,5000);
+  a.onplaying=function(){clearTimeout(st);clearTimeout(tm);tm=setTimeout(end,(isFinite(a.duration)?a.duration*1000:60000)+5000)};
+  var p=a.play();if(p&&p.catch)p.catch(fall);
+ }catch(x){fall()}
+};
 // single verse: after it finishes naturally
 var _ss=sStop;
 sStop=function(){
@@ -837,10 +855,10 @@ openListen=function(){
   {
    var b=document.createElement('button');b.className='ghost sm';b.style.flexBasis='100%';b.type='button';
    var nt=document.createElement('div');nt.style.cssText='flex-basis:100%;font-size:13px;color:var(--mute);text-align:center';
-   function t(){var has=!!voice();b.disabled=!has;b.style.opacity=has?'':'.5';b.textContent='اقرأ الشرح بعد البيت: '+(on&&has?'تشغيل':'إيقاف');nt.textContent=has?'':'صوت عربي مش متاح على تليفونك';nt.hidden=has}
-   t();b.onclick=function(){if(!voice())return;on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)cancel();t()};
+   function t(){var has=true;b.disabled=!has;b.style.opacity=has?'':'.5';b.textContent='اقرأ الشرح بعد البيت: '+(on&&has?'تشغيل':'إيقاف');nt.textContent=has?'':'صوت عربي مش متاح على تليفونك';nt.hidden=has}
+   t();b.onclick=function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)cancel();t()};
    try{ss.addEventListener('voiceschanged',t)}catch(e){}
-   var vv=document.createElement('div');vv.textContent='v64';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
+   var vv=document.createElement('div');vv.textContent='v65';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
    if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
   }
  }catch(e){}
