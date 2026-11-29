@@ -368,7 +368,7 @@ function curMis(){return listening?redList():misLog}
 function redList(){const a=[];for(let i=VS[startV-1];i<LIM;i++)if(st.mis[i]&&!st.rev[i])a.push(i);return a}
 function openReview(auto){bookOpen=false;const a=curMis(),l=$('rvl');l.innerHTML='';
   $('rvt').dataset.k='m';$('rvt').textContent=a.length?'الأخطاء ('+a.length+')':'لا توجد أخطاء 👏';
-  a.forEach(i=>{const c=document.createElement('div');c.className='chip';c.textContent=WORDS[i].t;const s=document.createElement('small');s.textContent='بيت '+(WORDS[i].v+1);c.appendChild(s);if(hMap[i]){const h=document.createElement('small');h.className='hr';h.textContent='سمعت: '+hMap[i];c.appendChild(h)}l.appendChild(c)});
+  a.forEach(i=>{const c=document.createElement('div');c.className='chip';c.textContent=WORDS[i].d||WORDS[i].t;const s=document.createElement('small');s.textContent='بيت '+(WORDS[i].v+1);c.appendChild(s);if(hMap[i]){const h=document.createElement('small');h.className='hr';h.textContent='سمعت: '+hMap[i];c.appendChild(h)}l.appendChild(c)});
   if(rawLog.length){const bx=document.createElement('div');bx.className='rawbox';const t=document.createElement('b');t.textContent='ما سمعه المتصفح (حسب الترتيب):';bx.appendChild(t);rawLog.slice(-14).forEach(x=>{const d=document.createElement('div');d.textContent=x;bx.appendChild(d)});l.appendChild(bx)}
   $('rv').hidden=false}
 $('status').style.cursor='pointer';$('status').onclick=()=>{if(!listening)openReview(false)};
@@ -391,7 +391,7 @@ const EYE_OFF=$('hide').innerHTML,EYE_ON='<svg viewBox="0 0 24 24" width="24" he
 function curV(){return WORDS[Math.min(st.ptr,LIM-1)].v}
 // book: toggle the text of the current verse (hint only, progress is untouched)
 $('show').onclick=()=>{if(bookOpen){$('rv').hidden=true;bookOpen=false;return}const c=curV(),l=$('rvl');$('rvt').dataset.k='b';$('rvt').textContent='الأبيات حول موضعك';l.innerHTML='';const bp=document.createElement('div');bp.className='bkp';
-  for(let v=startV-1;v<=endV-1;v++){let h='',a=[[],[]];for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){if(WORDS[i].h===2)h+=(h?' ':'')+WORDS[i].t;else a[WORDS[i].h===1?1:0].push(WORDS[i].t)}
+  for(let v=startV-1;v<=endV-1;v++){let h='',a=[[],[]];for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){if(WORDS[i].h===2)h+=(h?' ':'')+WORDS[i].t;else a[WORDS[i].h===1?1:0].push(WORDS[i].d||WORDS[i].t)}
     if(h){const e=document.createElement('div');e.className='bkh';e.textContent=h;bp.appendChild(e)}
     const d=document.createElement('div');d.className='bkl'+(v===c?' cur':'');d.id='bk'+v;d.onclick=()=>{if(listening)return;$('rv').hidden=true;bookOpen=false;goVerse(v)};d.style.cursor='pointer';const n=document.createElement('i');n.textContent=v+1;d.appendChild(n);
     a.forEach(x=>{const sp=document.createElement('span');sp.textContent=x.join(' ');d.appendChild(sp)});bp.appendChild(d)}
