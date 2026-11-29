@@ -148,7 +148,7 @@ main.read .w.gap{color:#9a9184}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ توفيق بلحاج.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul></div><button class="go" id="spgo">ابدأ</button><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div></div>
+</ul></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button></div><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div></div>
 <div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -398,13 +398,13 @@ function begin(){killRec();lastAct=Date.now();
   const r=new SR();
   try{if(window.SpeechRecognitionPhrase&&'phrases' in r){const u=[...new Set(WORDS.filter(w=>w.h!==2).map(w=>w.t))];r.phrases=u.map(t=>new SpeechRecognitionPhrase(t,6));dg('phrases:'+u.length)}}catch(e){dg('phrases-no')}
 r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
-  r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();try{for(let q=0;q<e.results.length;q++)if(/بسم\s*(ال)?ل?ه|بسم\s*الله/.test(e.results[q][0].transcript))document.body.classList.add('started')}catch(x){}
+  r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();try{tailClear()}catch(x){}try{for(let q=0;q<e.results.length;q++)if(/بسم\s*(ال)?ل?ه|بسم\s*الله/.test(e.results[q][0].transcript))document.body.classList.add('started')}catch(x){}
     for(;consumed<e.results.length&&e.results[consumed].isFinal;consumed++){const rs=e.results[consumed];let pick=rs[0].transcript;
       if(rs.length>1){let bn=-1;for(let a=0;a<rs.length;a++){const n=apply(base,rs[a].transcript.trim().split(/\s+/)).rev.reduce((x,y)=>x+(y?1:0),0);if(n>bn){bn=n;pick=rs[a].transcript}}}
       rawLog.push(Array.from(rs).map(a=>a.transcript.trim()).join(' | '));if(rawLog.length>40)rawLog.shift();
       LOGH=true;base=apply(base,pick.trim().split(/\s+/),false,0,true);LOGH=false;if(base.rw)hw=null}
     const tr=[];for(let i=consumed;i<e.results.length;i++)tr.push(e.results[i][0].transcript.trim());const outT=[];tr.forEach(t=>{const nt=norm(t);if(!nt)return;if(outT.length){const pl=outT[outT.length-1],pn=norm(pl);if(pn===nt||pn.startsWith(nt+' '))return;if(nt.startsWith(pn+' '))outT.pop()}outT.push(t)});let s2=outT.join(' ')+' ';
-    text=s2.trim();live=text?text.split(/\s+/):[];if(e.results.length){wdClear()}if(live.length||consumed){noScroll=0;gY=null}render();return;
+    text=s2.trim();live=text?text.split(/\s+/):[];try{if(!live.length)tailArm()}catch(x){}if(e.results.length){wdClear()}if(live.length||consumed){noScroll=0;gY=null}render();return;
     let s='';
     for(let i=0;i<e.results.length;i++){
       const res=e.results[i];let pick=res[0].transcript;
@@ -484,7 +484,7 @@ let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e
 if('serviceWorker' in navigator){const hadC=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadC||rl)return;rl=true;const t=setInterval(()=>{try{if(!listening&&!want&&!finishing&&$('rv').hidden){clearInterval(t)}}catch(e){}},2500)});addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 if(/debug/.test(location.search))document.body.classList.add('dbg');setBtn();render();updActs();dg('SR='+(SR?'yes':'NO')+' https='+isSecureContext+' '+((navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)||['?'])[0])+(/; wv\)/.test(navigator.userAgent)?' WEBVIEW':''));
 try{localStorage.removeItem('tuhfa_sy')}catch(x){}try{history.scrollRestoration='manual'}catch(x){}{const top0=()=>{if(scrollY>0)window.scrollTo(0,0)};top0();[0,100,300,700,1200].forEach(t=>setTimeout(top0,t));addEventListener('pageshow',top0);addEventListener('load',top0)}
-window.__t={apply,fresh,WORDS,VS,render,setLive:(a)=>{live=a;render()}};
+window.__t={apply,fresh,WORDS,VS,render,tailFix:(b)=>tailFix(b),setLive:(a)=>{live=a;render()}};
 
 // ===== v22: levels, test mode, loop, review, dark mode, haptics, progress =====
 var hv={},hu=0,testOn=false,loopOn=false,loopN=0,lastRc=0,LV={},TS=[];
@@ -898,7 +898,7 @@ openListen=function(){
    var tb=document.createElement('button');tb.className='ghost sm';tb.style.flexBasis='100%';tb.type='button';tb.textContent='اسمع شرح الأبيات كلها';var tOn=false;
    function tbReset(){tOn=false;tb.textContent='اسمع شرح الأبيات كلها'}
    tb.onclick=function(){if(tOn){tbReset();cancel();return}try{sStop()}catch(e){}tOn=true;tb.textContent='■ إيقاف';var k=0;(function nx(){if(!tOn)return;if(k>=SHR.length){tbReset();return}var v=k++;say(v,function(){setTimeout(nx,600)})})()};
-   var vv=document.createElement('div');vv.textContent='v71';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
+   var vv=document.createElement('div');vv.textContent='v72';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
    if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
   }
  }catch(e){}
@@ -992,4 +992,25 @@ openListen=function(){
 };
 })();
 </script>
-</body></html>
+<script id="f-v72">
+// end-of-verse tolerance: if only the last word (or two in a long verse) of a verse was not heard and the reciter then stays quiet,
+// the verse is closed: those words are marked as missed (never shown as correct) and the page moves on.
+var tailT=0;
+function tailFix(b){
+ var k0=b.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>=LIM)return null;
+ var v=WORDS[k0].v,lo=VS[v],hi=Math.min(VS[v+1]===undefined?WORDS.length:VS[v+1],LIM),idx=[],i;
+ for(i=lo;i<hi;i++)if(WORDS[i].h!==2)idx.push(i);
+ var n=idx.length;if(n<4)return null;
+ var remIdx=idx.filter(function(j){return j>=k0&&!b.rev[j]}),rem=remIdx.length;
+ if(rem<1||rem>Math.max(1,Math.floor(n*0.2)))return null;
+ if(idx[n-rem]!==remIdx[0])return null;
+ var revN=0;idx.forEach(function(j){if(b.rev[j])revN++});if(revN<Math.ceil(n*0.7))return null;
+ var s=copy(b);remIdx.forEach(function(j){s.mis[j]=1});s.ptr=hi;s.hn=0;return s;
+}
+function tailClear(){if(tailT){clearTimeout(tailT);tailT=0}}
+function tailArm(){tailClear();tailT=setTimeout(function(){tailT=0;try{if(!listening||!want)return;var s=tailFix(base);if(s){base=s;render()}}catch(e){}},1600)}
+</script>
+<style id="gcss">.gw{display:flex;flex-direction:column;align-items:center;gap:10px}#gdo{background:none;border:0;color:#f1d98c;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:6px 10px;cursor:pointer}#gvm{position:fixed;inset:0;z-index:300;background:rgba(5,25,18,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px}#gvm.on{display:flex}#gvm video{max-width:100%;max-height:calc(100% - 70px);border-radius:14px;background:#000}#gvx{background:#f1d98c;color:#0a3a2b;border:0;border-radius:20px;font:inherit;font-weight:700;font-size:16px;padding:8px 22px}#gvn{color:#f1d98c;font-size:13px;text-align:center}</style><script id="f-guide">(function(){var m=document.createElement('div');m.id='gvm';m.innerHTML='<video id="gv" controls playsinline preload="none"></video><div id="gvn"></div><button id="gvx" type="button">إغلاق ✕</button>';document.body.appendChild(m);var v=document.getElementById('gv'),n=document.getElementById('gvn');
+document.getElementById('gdo').onclick=function(){n.textContent=navigator.onLine?'':'الشرح يحتاج إنترنت';v.src='guide.mp4';m.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){})};
+function c(){try{v.pause()}catch(e){}v.removeAttribute('src');v.load();m.classList.remove('on')}
+document.getElementById('gvx').onclick=c;v.onerror=function(){if(v.getAttribute('src'))n.textContent='تعذر تشغيل الشرح، تأكد من الإنترنت'}})();</script></body></html>
