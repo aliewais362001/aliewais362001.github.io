@@ -858,8 +858,10 @@ openListen=function(){
    function t(){var has=true;b.disabled=!has;b.style.opacity=has?'':'.5';b.textContent='اقرأ الشرح بعد البيت: '+(on&&has?'تشغيل':'إيقاف');nt.textContent=has?'':'صوت عربي مش متاح على تليفونك';nt.hidden=has}
    t();b.onclick=function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)cancel();t()};
    try{ss.addEventListener('voiceschanged',t)}catch(e){}
-   var vv=document.createElement('div');vv.textContent='v65';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
-   if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
+   var tb=document.createElement('button');tb.className='ghost sm';tb.style.flexBasis='100%';tb.type='button';tb.textContent='تجربة: اسمع شرح البيت الأول';var tOn=false;
+   tb.onclick=function(){if(tOn){tOn=false;cancel();tb.textContent='تجربة: اسمع شرح البيت الأول';return}try{sStop()}catch(e){}tOn=true;tb.textContent='■ إيقاف التجربة';say(0,function(){tOn=false;tb.textContent='تجربة: اسمع شرح البيت الأول'})};
+   var vv=document.createElement('div');vv.textContent='v66';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
+   if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
   }
  }catch(e){}
  return r;
