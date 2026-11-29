@@ -284,6 +284,7 @@ function compute(){const ty=typedTokens();LOGH=true;const s=apply(base,[...live,
   if(s.rw)hw=null;
   if(hw){for(let i=0;i<s.rev.length;i++){if(hw.rev[i]&&!s.rev[i]){s.rev[i]=1;s.mis[i]=0}else if(hw.mis[i]&&!s.rev[i])s.mis[i]=1}if(hw.ptr>s.ptr)s.ptr=hw.ptr}
   hw=copy(s);st=s}
+var rsLog=[];
 const els=[];
 function build(vi){
   const d=document.createElement('div');d.className='verse';d.id='v'+(vi+1);
@@ -379,7 +380,7 @@ r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;listening=false;setBtn();$('err').textContent='الميكروفون غير مسموح. اسمح به من إعدادات المتصفح ثم جرّب.'}
     else if(e.error!=='no-speech'&&e.error!=='aborted')$('err').textContent='خطأ في التعرف على الصوت: '+e.error;
   };
-  r.onend=()=>{if(r!==rec)return;lastAct=Date.now();dg('end');commit();render();if(want){const n=Date.now();rs2=rs2.filter(t=>n-t<8000);rs2.push(n);if(rs2.length>8){want=false;listening=false;setBtn();stat('الميكروفون يتوقف باستمرار. أعد المحاولة أو افتح الصفحة في كروم');return}setTimeout(()=>{if(want&&r===rec){try{begin()}catch(x){listening=false;setBtn()}}},120)}else{listening=false;setBtn()}};
+  r.onend=()=>{if(r!==rec)return;lastAct=Date.now();dg('end');commit();render();if(want){const n=Date.now();try{rsLog.push(WORDS[Math.min(st.ptr,WORDS.length-1)].v+1)}catch(x){}rs2=rs2.filter(t=>n-t<8000);rs2.push(n);if(rs2.length>8){want=false;listening=false;setBtn();stat('الميكروفون يتوقف باستمرار. أعد المحاولة أو افتح الصفحة في كروم');return}setTimeout(()=>{if(want&&r===rec){try{begin()}catch(x){listening=false;setBtn()}}},120)}else{listening=false;setBtn()}};
   rec=r;want=true;consumed=0;hw=null;
   try{r.start();listening=true;document.body.classList.remove('started')}catch(x){$('err').textContent='تعذر تشغيل الميكروفون';want=false;listening=false}
   setBtn();
@@ -394,6 +395,7 @@ function redList(){const a=[];for(let i=VS[startV-1];i<LIM;i++)if(st.mis[i]&&!st
 function openReview(auto){bookOpen=false;const a=curMis(),l=$('rvl');l.innerHTML='';
   $('rvt').dataset.k='m';$('rvt').textContent=a.length?'الأخطاء ('+a.length+')':'لا توجد أخطاء 👏';
   a.forEach(i=>{const c=document.createElement('div');c.className='chip';c.textContent=WORDS[i].d||WORDS[i].t;const s=document.createElement('small');s.textContent='بيت '+(WORDS[i].v+1);c.appendChild(s);if(hMap[i]){const h=document.createElement('small');h.className='hr';h.textContent='سمعت: '+hMap[i];c.appendChild(h)}l.appendChild(c)});
+  {const rb=document.createElement('div');rb.className='rawbox';rb.textContent='إعادة تشغيل الميكروفون: '+rsLog.length+(rsLog.length?' (عند البيت '+rsLog.join('، ')+')':'');l.appendChild(rb)}
   if(rawLog.length){const bx=document.createElement('div');bx.className='rawbox';const t=document.createElement('b');t.textContent='ما سمعه المتصفح (حسب الترتيب):';bx.appendChild(t);rawLog.slice(-14).forEach(x=>{const d=document.createElement('div');d.textContent=x;bx.appendChild(d)});l.appendChild(bx)}
   $('rv').hidden=false}
 $('status').style.cursor='pointer';$('status').onclick=()=>{if(!listening)openReview(false)};
@@ -431,7 +433,7 @@ $('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=
 $('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
 $('mis').onclick=()=>{if(!$('rv').hidden&&$('rvt').dataset.k==='m'){$('rv').hidden=true;return}openReview(false)};
-$('mic').onclick=()=>{const y0=scrollY;gY=y0;tapT=Date.now();gUntil=tapT+4000;noScroll=Infinity;document.body.style.minHeight=document.documentElement.scrollHeight+'px';cancelAnimationFrame(raf);raf=0;const keep=()=>{if(Math.abs(scrollY-y0)>1)window.scrollTo(0,y0)};[0,60,200,500,1000].forEach(t=>setTimeout(keep,t));if(listening){stop(true);setHide(true);render()}else{rs2=[];hMap={};rawLog=[];hv={};hu=0;misLog=[];syncRange();if(concealAll||st.ptr>=LIM){concealAll=false;setHide(true);freshStart(true)}else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}render();updActs()}};
+$('mic').onclick=()=>{const y0=scrollY;gY=y0;tapT=Date.now();gUntil=tapT+4000;noScroll=Infinity;document.body.style.minHeight=document.documentElement.scrollHeight+'px';cancelAnimationFrame(raf);raf=0;const keep=()=>{if(Math.abs(scrollY-y0)>1)window.scrollTo(0,y0)};[0,60,200,500,1000].forEach(t=>setTimeout(keep,t));if(listening){stop(true);setHide(true);render()}else{rs2=[];rsLog=[];hMap={};rawLog=[];hv={};hu=0;misLog=[];syncRange();if(concealAll||st.ptr>=LIM){concealAll=false;setHide(true);freshStart(true)}else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}render();updActs()}};
 $('reset').onclick=()=>{finishing=false;stop();misLog=[];hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
 function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}misLog=[];hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
