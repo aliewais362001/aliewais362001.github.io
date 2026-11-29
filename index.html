@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="علي عويس"><meta name="copyright" content="جميع الحقوق محفوظة، علي عويس">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تسميع تحفة الأطفال</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f6f54"><link rel="icon" href="3-kids-192.png"><link rel="apple-touch-icon" href="4-kids-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تحفة الأطفال"><meta name="mobile-web-app-capable" content="yes">
@@ -148,7 +148,7 @@ main.read .w.gap{color:#9a9184}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ توفيق بلحاج.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul></div><button class="go" id="spgo">ابدأ</button><div class="by">تم تصميم التطبيق بواسطة علي عويس</div></div>
+</ul></div><button class="go" id="spgo">ابدأ</button><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div></div>
 <div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -898,13 +898,98 @@ openListen=function(){
    var tb=document.createElement('button');tb.className='ghost sm';tb.style.flexBasis='100%';tb.type='button';tb.textContent='اسمع شرح الأبيات كلها';var tOn=false;
    function tbReset(){tOn=false;tb.textContent='اسمع شرح الأبيات كلها'}
    tb.onclick=function(){if(tOn){tbReset();cancel();return}try{sStop()}catch(e){}tOn=true;tb.textContent='■ إيقاف';var k=0;(function nx(){if(!tOn)return;if(k>=SHR.length){tbReset();return}var v=k++;say(v,function(){setTimeout(nx,600)})})()};
-   var vv=document.createElement('div');vv.textContent='v70';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
+   var vv=document.createElement('div');vv.textContent='v71';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
    if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
   }
  }catch(e){}
  return r;
 };
 try{ss&&ss.addEventListener&&ss.addEventListener('voiceschanged',function(){})}catch(e){}
+})();
+</script>
+<style id="f-v71-css">
+body.blank .w.gap,body.blank .w.next{border-bottom-color:transparent!important}
+body.blank .w.nw{color:#00a9c9!important}
+:root.dark body.blank .w.nw{color:#4fd8f0!important}
+#mic:not(.live){background:radial-gradient(circle at 50% 35%,#2f9a74,#124a39)!important;box-shadow:0 0 0 3px #d9ad45,0 6px 18px rgba(0,0,0,.3)!important}
+#mic.live{background:radial-gradient(circle,#ff7a66 0%,#e0301f 100%)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e0301f;animation:v71p 1.2s ease-in-out infinite}
+@keyframes v71p{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 6px #e0301f,0 0 14px 6px rgba(224,48,31,.35)}50%{box-shadow:0 0 0 3px #fff,0 0 0 6px #e0301f,0 0 30px 14px rgba(224,48,31,.6)}}
+.v71n{flex-basis:100%;width:100%;text-align:center;font-size:13px;line-height:1.8;color:var(--mute);margin:2px 0 8px}
+.v71n.off{color:var(--accent);font-weight:700}
+.v71c{flex-basis:100%;width:100%;text-align:center;font-size:12px;line-height:1.8;color:var(--mute);margin:14px 0 4px}
+.v71h{flex-basis:100%;width:100%;text-align:center;font-size:12.5px;line-height:1.8;color:var(--mute);margin:0 0 6px}
+</style>
+<script id="f-v71">
+(function(){
+var BK='tuhfa_blank',on=false;
+try{on=localStorage.getItem(BK)==='1'}catch(e){}
+var nw=null,mo=null;
+function stg(){return document.getElementById('stage')}
+function snap(silent,allow){
+ var st=stg();if(!st)return;var ws=st.querySelectorAll('button.w'),cand=null,ci=-1;
+ for(var k=0;k<ws.length;k++){var b=ws[k],o=b.classList.contains('on');
+  if(o&&!b._on&&allow){var i=+b.dataset.i;if(i>ci){ci=i;cand=b}}
+  b._on=o}
+ if(cand)nw=cand;
+ for(var j=0;j<ws.length;j++){var c=ws[j],want=(c===nw&&c.classList.contains('on'));
+  if(c.classList.contains('nw')!==want)c.classList.toggle('nw',want)}
+}
+function start(){
+ document.body.classList.add('blank');nw=null;snap(true,false);
+ var st=stg();if(!st||mo)return;
+ mo=new MutationObserver(function(rs){var a=false;for(var i=0;i<rs.length;i++)if(rs[i].type==='attributes'){a=true;break}snap(false,a)});
+ mo.observe(st,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+}
+function stop(){
+ document.body.classList.remove('blank');if(mo){mo.disconnect();mo=null}nw=null;
+ var st=stg();if(st){var x=st.querySelectorAll('button.w.nw');for(var i=0;i<x.length;i++)x[i].classList.remove('nw')}
+}
+function apply(){if(on)start();else stop()}
+apply();
+function rowOf(l){var r=l.querySelector('.fx-row');if(r)return r;r=document.createElement('div');r.className='pact fx-row';var p=l.querySelector('.pact');if(p&&p.nextSibling)l.insertBefore(r,p.nextSibling);else l.insertBefore(r,l.firstChild);return r}
+function backup(){
+ try{var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('tuhfa')===0)d[k]=localStorage.getItem(k)}
+  var o={app:'tuhfa',v:1,t:new Date().toISOString(),d:d};
+  var bl=new Blob([JSON.stringify(o)],{type:'application/json'});var a=document.createElement('a');
+  var n=new Date(),ds=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+  a.href=URL.createObjectURL(bl);a.download='tuhfa-backup-'+ds+'.json';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast('تم حفظ النسخة الاحتياطية')}
+ catch(e){toast('تعذر حفظ النسخة')}
+}
+function restore(){
+ var f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+ f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=='tuhfa'||!o.d||typeof o.d!=='object')throw 0;
+    var ks=Object.keys(o.d).filter(function(k){return k.indexOf('tuhfa')===0&&typeof o.d[k]==='string'});if(!ks.length)throw 0;
+    if(!confirm('استرجاع النسخة سيستبدل تقدمك الحالي. متابعة؟'))return;
+    ks.forEach(function(k){localStorage.setItem(k,o.d[k])});toast('تم الاسترجاع');setTimeout(function(){location.reload()},700)}
+   catch(e){toast('الملف غير صالح')}};
+  r.readAsText(fl)};
+ f.click();
+}
+var _ow=openWeak;
+openWeak=function(){
+ _ow.apply(this,arguments);
+ try{
+  var l=$('rvl'),r=rowOf(l),b=document.createElement('button');b.className='ghost sm';
+  function t(){b.textContent='الصفحة الفاضية: '+(on?'تشغيل':'إيقاف')}
+  t();b.onclick=function(){on=!on;try{localStorage.setItem(BK,on?'1':'0')}catch(e){}apply();t()};r.appendChild(b);
+  var h=document.createElement('div');h.className='v71h';h.textContent='الصفحة الفاضية: تختفي الخطوط وتظهر كل كلمة تقولها، وآخر كلمة بالأزرق.';r.parentNode.insertBefore(h,r.nextSibling);
+  var w=document.createElement('div');w.className='pact';
+  var b1=document.createElement('button');b1.className='ghost sm';b1.textContent='نسخة احتياطية للتقدم';b1.onclick=backup;
+  var b2=document.createElement('button');b2.className='ghost sm';b2.textContent='استرجاع نسخة';b2.onclick=restore;
+  w.appendChild(b1);w.appendChild(b2);l.appendChild(w);var cp=document.createElement('div');cp.className='v71c';cp.textContent='تصميم وتطوير: علي عويس، جميع الحقوق محفوظة';l.appendChild(cp);
+ }catch(e){}
+};
+var _ol2=openListen;
+openListen=function(){
+ var r=_ol2.apply(this,arguments);
+ try{var l=$('rvl'),n=document.createElement('div'),off=(typeof navigator.onLine!=='undefined'&&!navigator.onLine);
+  n.className='v71n'+(off?' off':'');
+  n.textContent=off?'أنت الآن بدون إنترنت: الاستماع والشرح يعملان، والتسميع بالميكروفون لن يعمل.':'الاستماع والشرح يعملان بدون إنترنت، لكن التسميع بالميكروفون يحتاج إنترنت.';
+  l.insertBefore(n,l.firstChild);var cp=document.createElement('div');cp.className='v71c';cp.textContent='تصميم وتطوير: علي عويس، جميع الحقوق محفوظة';l.appendChild(cp)}catch(e){}
+ return r;
+};
 })();
 </script>
 </body></html>
