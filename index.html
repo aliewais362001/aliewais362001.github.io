@@ -786,7 +786,7 @@ upd();setInterval(upd,3000);
 (function(){
 var KEY='tuhfa_say',on=false,tok=0,held=0,doneK={},wasCont=false,ss=window.speechSynthesis;
 try{on=localStorage.getItem(KEY)==='1'}catch(e){}
-function voice(){try{var v=ss.getVoices()||[];for(var i=0;i<v.length;i++)if(/^ar/i.test(v[i].lang))return v[i]}catch(e){}return null}
+function voice(){try{if(!ss)return null;var v=ss.getVoices()||[];for(var i=0;i<v.length;i++)if(/^ar/i.test(String(v[i].lang||'').replace('_','-')))return v[i];for(var j=0;j<v.length;j++)if(/arab|عرب/i.test(String(v[j].name||'')))return v[j];return{lang:'ar-SA',fb:1}}catch(e){}return null}
 function clean(t){return String(t||'').replace(/ﷺ/g,'صلى الله عليه وسلم')}
 function cancel(){tok++;held=0;try{ss&&ss.cancel()}catch(e){}}
 function say(vi,after){
@@ -796,7 +796,7 @@ function say(vi,after){
  setTimeout(end,e.ex.length*110+5000);
  function next(){
   if(my!==tok)return;if(i>=parts.length){end();return}
-  var u=new SpeechSynthesisUtterance(parts[i++]);u.voice=v;u.lang=v.lang;u.rate=0.95;u.onend=next;u.onerror=function(){end()};
+  var u=new SpeechSynthesisUtterance(parts[i++]);if(!v.fb)u.voice=v;u.lang=v.lang;u.rate=0.95;u.onend=next;u.onerror=function(){end()};
   try{ss.speak(u)}catch(x){end()}
  }
  try{ss.cancel()}catch(x){}
@@ -840,7 +840,7 @@ openListen=function(){
    function t(){var has=!!voice();b.disabled=!has;b.style.opacity=has?'':'.5';b.textContent='اقرأ الشرح بعد البيت: '+(on&&has?'تشغيل':'إيقاف');nt.textContent=has?'':'صوت عربي مش متاح على تليفونك';nt.hidden=has}
    t();b.onclick=function(){if(!voice())return;on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(!on)cancel();t()};
    try{ss.addEventListener('voiceschanged',t)}catch(e){}
-   var vv=document.createElement('div');vv.textContent='v63';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
+   var vv=document.createElement('div');vv.textContent='v64';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
    if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
   }
  }catch(e){}
