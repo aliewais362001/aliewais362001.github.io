@@ -107,7 +107,7 @@ function same(h,w){ // h heard norm, w word obj
   if(L>=4)return d<=1;
   return false;
 }
-const WIN=8;let LIM=WORDS.length;
+const LOOK=2;let LIM=WORDS.length;
 function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0}}
 function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr}}
 function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
@@ -117,18 +117,21 @@ function apply(base,tokens,partial,nSoft){
   for(let ti=0;ti<tokens.length;ti++){const raw=tokens[ti];const soft=ti<nSoft;
     const t=norm(raw);if(!t)continue;
     for(const part of t.split(' ')){
-      let hit=-1,span=1,jumped=false;
-      const end=Math.min(LIM,st.ptr+WIN+1);
-      for(let j=st.ptr;j<end&&hit<0;j++){
-        if(same(part,WORDS[j]))hit=j;
-        else if(j+1<LIM&&part.length>=6&&same(part,{k:WORDS[j].k+WORDS[j+1].k,f:WORDS[j].f+WORDS[j+1].f})){hit=j;span=2}
+      let hit=-1,span=1,jumped=false,cnt=0;
+      for(let j=st.ptr;j<LIM&&hit<0;j++){
+        const nh=WORDS[j].h!==2;
+        if(nh&&cnt>LOOK)break;
+        const ok=cnt===0||!nh||part.length>=3;
+        if(ok&&same(part,WORDS[j]))hit=j;
+        else if(ok&&j+1<LIM&&part.length>=6&&same(part,{k:WORDS[j].k+WORDS[j+1].k,f:WORDS[j].f+WORDS[j+1].f})){hit=j;span=2}
         else if(pend&&same(pend+part,WORDS[j])){hit=j}
+        if(nh)cnt++;
       }
       if(hit<0&&partial&&ti===tokens.length-1&&part.length>=3&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
-        for(let j=1;j<LIM;j++)if(same(part,WORDS[j])&&same(prev,WORDS[j-1])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
+        for(let j=1;j<LIM;j++)if(j<=st.ptr&&(st.rev[j]||st.mis[j]||j<st.ptr)&&same(part,WORDS[j])&&same(prev,WORDS[j-1])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
         if(best>=0){hit=best;jumped=true;const old=st.ptr;let low=best;const mm=[];
           for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m])){mm.push(best-m);low=Math.min(low,best-m)}}
           if(best<old-2&&(prev.length+part.length)>=6){for(let k=low;k<old;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true}
@@ -138,7 +141,8 @@ function apply(base,tokens,partial,nSoft){
         const pv=WORDS[Math.min(st.ptr,WORDS.length-1)].v;
         const cand=[];for(let vv=pv;vv>=0;vv--)cand.push(vv);
         for(const vv of cand){let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
-          if(j<st.ptr-2&&j<LIM&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
+          const nx=norm(tokens[ti+1]||'').split(' ')[0];const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
+          if(j<st.ptr-2&&j<LIM&&(two||(part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(!jumped&&!soft){
@@ -261,7 +265,7 @@ r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
     text=s.trim();live=text.split(/\s+/);render();
   };
   r.onstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('start');stat('الميكروفون يعمل، تكلّم الآن');wdClear();wd=setTimeout(()=>{if(listening&&want){stat('لا أسمع شيئاً. تأكد أن الميكروفون مسموح لكروم من القفل بجانب العنوان ثم الأذونات. بديل: اكتب بميكروفون لوحة المفاتيح في خانة الكتابة أسفل الصفحة');dg('silent9s');try{navigator.mediaDevices.getUserMedia({audio:true}).then(m=>{m.getTracks().forEach(t=>t.stop());dg('mic-permission-ok')}).catch(e=>dg('mic-'+(e&&e.name)))}catch(x){dg('no-getUserMedia')}}},9000)};
-  r.onaudiostart=()=>{if(r!==rec)return;lastAct=Date.now();dg('audio');wdClear()};r.onspeechstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('speech');wdClear();stat('سمعت صوتاً...')};
+  r.onaudiostart=()=>{if(r!==rec)return;lastAct=Date.now();dg('audio');wdClear()};r.onspeechstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('speech');wdClear();if(statMode){$('err').textContent='';statMode=false}};
   r.onerror=e=>{if(r!==rec)return;lastAct=Date.now();wdClear();dg('error:'+e.error);if(e.error==='network')stat('التعرف على الصوت يحتاج إنترنت');if(e.error==='audio-capture')stat('لا يوجد ميكروفون متاح');if(e.error==='language-not-supported')stat('اللغة العربية غير مدعومة في هذا المتصفح');
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;listening=false;setBtn();$('err').textContent='الميكروفون غير مسموح. اسمح به من إعدادات المتصفح ثم جرّب.'}
     else if(e.error!=='no-speech'&&e.error!=='aborted')$('err').textContent='خطأ في التعرف على الصوت: '+e.error;
