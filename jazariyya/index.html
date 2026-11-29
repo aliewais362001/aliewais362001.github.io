@@ -1037,7 +1037,7 @@ var GA=null;
 function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function ghCard(l){var c=document.createElement('div');c.className='ghc';c.style.cssText='flex-basis:100%;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:6px 0;background:var(--card,#fff)';
  var t=document.createElement('div');t.textContent='المقدمة الجزرية بصوت الشيخ سعد الغامدي';t.style.cssText='font-weight:700;margin-bottom:6px';c.appendChild(t);
- if(!GA){GA=new Audio('/jazariyya/ghamdi.mp3');GA.preload='metadata';window.__GA=GA}
+ if(!GA){GA=new Audio('/jazariyya/1-ghamdi.mp3');GA.preload='metadata';window.__GA=GA}
  var r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:8px;direction:ltr';
  var b=document.createElement('button');b.id='ghp';b.className='ghost qb pri';b.textContent=GA.paused?'▶':'❚❚';b.style.minWidth='48px';
  var sl=document.createElement('input');sl.type='range';sl.min=0;sl.max=1000;sl.value=0;sl.style.flex='1';
