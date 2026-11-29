@@ -6,7 +6,7 @@
 <style>
 :root{--ink:#1d1a17;--mute:#7a726a;--bg:#faf7f2;--card:#fff;--line:#e8e1d6;--accent:#1f6f54;--red:#c0392b}
 *{box-sizing:border-box}
-#topline,#endline{text-align:center;font-weight:800;color:var(--accent);font-size:clamp(22px,6.4vw,30px);line-height:1.8;padding:4px 0 16px}#endline{padding:6px 0 24px}#endline[hidden]{display:none}#diag{display:none!important}body.dbg #diag{display:block!important}#hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:rgba(31,111,84,.17);pointer-events:none;opacity:0;z-index:0;transition:transform .17s ease-out,width .17s ease-out,height .17s ease-out,opacity .15s}
+#topline,#endline{text-align:center;font-weight:800;color:var(--accent);font-size:clamp(22px,6.4vw,30px);line-height:1.8;padding:4px 0 16px}#endline{padding:6px 0 24px}#endline[hidden]{display:none}#diag{display:none!important}body.dbg #diag{display:block!important}#hl{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:rgba(31,111,84,.17);pointer-events:none;opacity:0;z-index:0;transition:transform .32s ease-out,width .32s ease-out,height .32s ease-out,opacity .2s}.w{transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s}
 html,body{overflow-anchor:none;margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Geeza Pro","Segoe UI",Tahoma,serif;-webkit-text-size-adjust:100%}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 8px}
 .row{display:flex;gap:10px;align-items:center;max-width:720px;margin:0 auto}
@@ -33,7 +33,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 60vh}
 .title{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;font-size:clamp(30px,8.6vw,42px);line-height:1.9;padding:4px 0 10px;margin-bottom:8px;border-bottom:2px solid #d9cfbd}
 .title .w{font-weight:800}
 .title .w.on{color:var(--accent)}
-.w{all:unset;cursor:pointer;position:relative;display:inline-block;text-align:center;border-radius:8px;padding:0 3px;font-weight:600;border-bottom:3px solid transparent;transition:color .15s ease,border-color .15s ease}
+.w{all:unset;cursor:pointer;position:relative;display:inline-block;text-align:center;border-radius:8px;padding:0 3px;font-weight:600;border-bottom:3px solid transparent;transition:color .3s ease,border-color .15s ease}
 .w.gap.pas{color:#9a9184!important;border-bottom-color:transparent}.w.gap{color:transparent;user-select:none;border-bottom-color:#e3dccf}
 .w.miss{color:var(--red)}
 .w.on{color:var(--ink)}
@@ -41,7 +41,7 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 60vh}
 body.listening .w.next{background:transparent}
 .w{background:transparent;transition:color .15s ease,border-color .15s ease,background-color .12s ease}
 details{max-width:720px;margin:0 auto 20px;padding:0 12px}
-summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center;font-size:13px}
 textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .foot{max-width:720px;margin:0 auto;padding:0 14px 30px;color:var(--mute);font-size:14px;line-height:1.8}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;touch-action:manipulation;display:flex;align-items:center;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(250,247,242,0));pointer-events:none}.bar button{pointer-events:auto}
@@ -80,7 +80,6 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <details><summary>لو الميكروفون لا يعمل: اكتب بصوت الكيبورد</summary>
 <textarea id="typed" dir="rtl" lang="ar" rows="3" placeholder="اضغط هنا، ثم ميكروفون الكيبورد وسمّع"></textarea></details>
 <div style="text-align:center;padding:0 14px 8px"><button class="ghost sm" id="inst" hidden>ثبّت كتطبيق على الشاشة الرئيسية</button></div>
-<p class="foot">الأبيات من كتابك. الخط الأحمر تحت الكلمة يعني أنها فاتتك أو لم تُسمع. الكلمة الحمراء فاتتك أو نُطقت خطأ. الميكروفون يلتقط الحروف والكلمات فقط ولا يميّز التشكيل. لو كانت الكلمة صحيحة اضغط عليها لتصير سوداء.</p>
 <script>
 const VERSES=[["يقول راجي رحمة الغفور","دوما سليمان هو الجمزوري"],["الحمد لله مصليا على","محمد وآله ومن تلا"],["وبعد هذا النظم للمريد","في النون والتنوين والمدود"],["سميته بتحفة الأطفال","عن شيخنا الميهي ذي الكمال"],["أرجو به أن ينفع الطلابا","والأجر والقبول والثوابا"],["للنون إن تسكن وللتنوين","أربع أحكام فخذ تبييني"],["فالأول الإظهار قبل أحرف","للحلق ست رتبت فلتعرف"],["همز فهاء ثم عين حاء","مهملتان ثم غين خاء"],["والثان إدغام بستة أتت","في يرملون عندهم قد ثبتت"],["لكنها قسمان قسم يدغما","فيه بغنة بينمو علما"],["إلا إذا كانا بكلمة فلا","تدغم كدنيا ثم صنوان تلا"],["والثاني إدغام بغير غنة","في اللام والرا ثم كررنه"],["والثالث الإقلاب عند الباء","ميما بغنة مع الإخفاء"],["والرابع الإخفاء عند الفاضل","من الحروف واجب للفاضل"],["في خمسة من بعد عشر رمزها","في كلم هذا البيت قد ضمنتها"],["صف ذا ثنا كم جاد شخص قد سما","دم طيبا زد في تقى ضع ظالما"],["وغن ميما ثم نونا شددا","وسم كلا حرف غنة بدا"],["والميم إن تسكن تجي قبل الهجا","لا ألف لينة لذي الحجا"],["أحكامها ثلاثة لمن ضبط","إخفاء ادغام وإظهار فقط"],["فالأول الإخفاء عند الباء","وسمه الشفوي للقراء"],["والثاني إدغام بمثلها أتى","وسمه إدغاما صغيرا يا فتى"],["والثالث الإظهار في البقية","من أحرف وسمها شفوية"],["واحذر لدى واو وفا أن تختفي","لقربها والاتحاد فاعرف"],["للام أل حالان قبل الأحرف","أولاهما إظهارها فلتعرف"],["قبل أربع مع عشرة خذ علمه","من ابغ حجك وخف عقيمه"],["ثانيهما إدغامها في أربع","وعشرة أيضا ورمزها فع"],["طب ثم صل رحما تفز ضف ذا نعم","دع سوء ظن زر شريفا للكرم"],["واللام الأولى سمها قمرية","واللام الأخرى سمها شمسية"],["وأظهرن لام فعل مطلقا","في نحو قل نعم وقلنا والتقى"],["إن في الصفات والمخارج اتفقا","حرفان فالمثلان فيهما أحق"],["وإن يكونا مخرجا تقاربا","وفي الصفات اختلفا يلقبا"],["متقاربين أو يكونا اتفقا","في مخرج دون الصفات حققا"],["بالمتجانسين ثم إن سكن","أول كل فالصغير سمين"],["أو حرك الحرفان في كل فقل","كل كبير وافهمنه بالمثل"],["والمد أصلي وفرعي له","وسم أولا طبيعيا وهو"],["ما لا توقف له على سبب","ولا بدونه الحروف تجتلب"],["بل أي حرف غير همز أو سكون","جا بعد مد فالطبيعي يكون"],["والآخر الفرعي موقوف على","سبب كهمز أو سكون مسجلا"],["حروفه ثلاثة فعيها","من لفظ واي وهي في نوحيها"],["والكسر قبل الياء وقبل الواو ضم","شرط وفتح قبل ألف يلتزم"],["واللين منها الياء وواو سكنا","إن انفتاح قبل كل أعلنا"],["للمد أحكام ثلاثة تدوم","وهي الوجوب والجواز واللزوم"],["فواجب إن جاء همز بعد مد","في كلمة وذا بمتصل يعد"],["وجائز مد وقصر إن فصل","كل بكلمة وهذا المنفصل"],["ومثل ذا إن عرض السكون","وقفا كتعلمون نستعين"],["أو قدم الهمز على المد وذا","بدل كآمنوا وإيمانا خذا"],["ولازم إن السكون أصلا","وصلا ووقفا بعد مد طولا"],["أقسام لازم لديهم أربعة","وتلك كلمي وحرفي معه"],["كلاهما مخفف مثقل","فهذه أربعة تفصل"],["فإن بكلمة سكون اجتمع","مع حرف مد فهو كلمي وقع"],["أو في ثلاثي الحروف وجدا","والمد وسطه فحرفي بدا"],["كلاهما مثقل إن أدغما","مخفف كل إذا لم يدغما"],["واللازم الحرفي أول السور","وجوده وفي ثمان انحصر"],["ويجمعها حروف كم عسل نقص","وعين ذو وجهين والطول أخص"],["وما سوى الحرف الثلاثي لا ألف","فمده مدا طبيعيا ألف"],["وذاك أيضا في فواتح السور","في لفظ حي طاهر قد انحصر"],["ويجمع الفواتح الأربع عشر","صله سحيرا من قطعك ذا اشتهر"],["وتم ذا النظم بحمد الله","على تمامه بلا تناهي"],["أبياته ند بدا لذي النهى","تاريخها بشرى لمن يتقنها"],["ثم الصلاة والسلام أبدا","على ختام الأنبياء أحمدا"],["والآل والصحب وكل تابع","وكل قارئ وكل سامع"]];
 function norm(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^\u0621-\u064A ]/g,' ').replace(/\s+/g,' ').trim()}
@@ -88,6 +87,7 @@ function norm(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[�
 function fold(s){return s.replace(/[ثط]/g,'ت').replace(/[ذضظز]/g,'د').replace(/ص/g,'س').replace(/ح/g,'ه').replace(/ك/g,'ق').replace(/ع/g,'ا').replace(/ي/g,'ا').replace(/و/g,'ا').replace(/ا+/g,'ا')}
 function numw(s){const N={1:'واحد',2:'اثنين',3:'ثلاث',4:'اربع',5:'خمس',6:'ست',7:'سبع',8:'ثمان',9:'تسع',10:'عشر'};return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\d+/g,m=>' '+(N[+m]||'')+' ')}
 const cc=new Uint8Array(4000);
+function loose(h,w){const a=fold(h),b=w.f,m=Math.max(a.length,b.length);return Math.min(a.length,b.length)>=6&&a[0]===b[0]&&a[a.length-1]===b[b.length-1]&&lev(a,b)<=Math.floor(m*0.34)}
 // chapter headings exactly as printed in the book, keyed by the 0-based index of the verse they precede
 const HEADS={5:'أحكام النون الساكنة والتنوين',16:'أحكام النون والميم المشددتين',17:'أحكام الميم الساكنة',23:'حكم لام أل ولام الفعل',29:'في المثلين والمتقاربين والمتجانسين',34:'أقسام المد',41:'أحكام المد',47:'أقسام المد اللازم',57:'الخاتمة'};
 const WORDS=[],VS=[];
@@ -113,7 +113,7 @@ function same(h,w){ // h heard norm, w word obj
   if(L>=4)return d<=1;
   return false;
 }
-const LOOK=2,CATCH=5;let LIM=WORDS.length;
+const LOOK=2,CATCH=6;let LIM=WORDS.length;
 function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0}}
 function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr}}
 function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
@@ -138,8 +138,9 @@ function apply(base,tokens,partial,nSoft,final){
         else if(pend&&same(pend+part,WORDS[j])){hit=j}
         if(nh)cnt++;
       }
-      if(hit<0&&partial&&pi===parts.length-1&&part.length>=3&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
-      if(hit<0&&nx&&part.length>=3&&nx.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&same(part,WORDS[j])&&same(nx,WORDS[j+1])){hit=j;conf=true;break}}}
+      if(hit<0&&partial&&pi===parts.length-1&&part.length>=4&&st.ptr<LIM&&part.length<WORDS[st.ptr].k.length&&fold(WORDS[st.ptr].k).startsWith(fold(part)))hit=st.ptr;
+      if(hit<0&&nx&&part.length>=3){let c2=0;for(let j=st.ptr;j<LIM-1&&c2<=CATCH;j++){const nh=WORDS[j].h!==2;if(nh)c2++;if(nh&&same(part,WORDS[j])&&same(nx,WORDS[j+1])){hit=j;conf=true;break}}}
+      if(hit<0){let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0<LIM&&loose(part,WORDS[k0]))hit=k0}
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
@@ -218,7 +219,7 @@ function render(){
   for(let v=lo;v<=upto;v++)if(!built[v]){const d=build(v);built[v]=d;let nx=null;for(let u=v+1;u<=upto&&!nx;u++)if(built[u])nx=built[u];stage.insertBefore(d,nx||$('endline'))}
   for(const k in built){if(+k>(hideOn?endV-1:VERSES.length-1)||+k<lo){built[k].remove();delete built[k]}else{const hd=+k>upto;if(built[k].hidden!==hd)built[k].hidden=hd;built[k].classList.toggle('st0',!hideOn&&+k===startV-1)}}
   for(const k in built){const v=+k;for(let i=VS[v];i<(VS[v+1]??WORDS.length);i++){
-    const b=els[i];const want=(i<PRE)?'w on':st.rev[i]?((hideOn&&cc[i])?'w gap pas':'w on'):st.mis[i]?'w miss':(i<st.ptr&&i>=VS[startV-1]?'w gap pas':'w gap');
+    const b=els[i];const want=(i<PRE)?'w on':st.rev[i]?((hideOn&&cc[i])?'w gap':'w on'):st.mis[i]?'w miss':(i<st.ptr&&i>=VS[startV-1]?'w gap pas':'w gap');
     const cls=want+((i===st.ptr)?' next':'');
     if(b.dataset.h&&want.indexOf('gap')<0)delete b.dataset.h;
     if(b.dataset.s!==want){b.dataset.s=want;b.className=cls}else b.classList.toggle('next',i===st.ptr);
@@ -231,21 +232,22 @@ function render(){
   {const n=redList().length,tx=n?'أخطاء ('+n+')':'أخطاء';if($('errs').textContent!==tx)$('errs').textContent=tx}
   saveSoon();
 }
-let target=null,raf=0,lastKey='';
-function moveHL(){const hl=$('hl');const el=els[Math.min(st.ptr,WORDS.length-1)];
+let target=null,raf=0,lastKey='',noScroll=0;
+let hT=0;function moveHL(){clearTimeout(hT);hT=setTimeout(moveHL0,150)}
+function moveHL0(){const hl=$('hl');const el=els[Math.min(st.ptr,WORDS.length-1)];
   if(!listening||!el||!el.isConnected||el.offsetParent===null||el.closest('[hidden]')){hl.style.opacity=0;hl.dataset.on='';return}
   const r=el.getBoundingClientRect();if(!r.width){hl.style.opacity=0;hl.dataset.on='';return}
   if(hl.dataset.on!=='1'){hl.style.transition='none';hl.dataset.on='1'}
   hl.style.width=(r.width+4)+'px';hl.style.height=(r.height+2)+'px';hl.style.transform='translate('+(r.left+scrollX-2)+'px,'+(r.top+scrollY-1)+'px)';hl.style.opacity=1;
   if(hl.style.transition==='none'){void hl.offsetWidth;hl.style.transition=''}}
-addEventListener('resize',()=>{try{moveHL()}catch(e){}});
+addEventListener('resize',()=>{try{moveHL0()}catch(e){}});
 function smoothTo(y,dur){cancelAnimationFrame(raf);const y0=scrollY,t0=performance.now();
-  const tick=now=>{const k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;window.scrollTo(0,y0+(y-y0)*e);moveHL();if(k<1)raf=requestAnimationFrame(tick);else{raf=0;lastKey='';try{followScroll(0)}catch(e){}}};raf=requestAnimationFrame(tick)}
+  const tick=now=>{const k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;window.scrollTo(0,y0+(y-y0)*e);moveHL0();if(k<1)raf=requestAnimationFrame(tick);else{raf=0;lastKey='';try{followScroll(0)}catch(e){}}};raf=requestAnimationFrame(tick)}
 ['touchstart','wheel','mousedown'].forEach(ev=>addEventListener(ev,()=>{cancelAnimationFrame(raf);raf=0},{passive:true}));
 function followScroll(lastW){
   const idx=lastW>=0?Math.min(st.ptr,WORDS.length-1):st.ptr;
   const el=els[idx]||els[lastW];if(!el)return;
-  if(raf)return;const key=String(idx);if(key===lastKey)return;lastKey=key;
+  if(raf||Date.now()<noScroll)return;const key=String(idx);if(key===lastKey)return;lastKey=key;
   const r=el.getBoundingClientRect(),h=innerHeight,hd=document.querySelector('.top').offsetHeight;
   if(r.top>h-120||r.bottom<hd){
     const nt=Math.max(0,Math.min(document.documentElement.scrollHeight-h,scrollY+r.top-(hd+(h-hd-120)*0.35)));
@@ -334,7 +336,7 @@ let hp=-1,hn=0,hvn=0;function hs(){if(hp!==st.ptr){hp=st.ptr;hn=0;hvn=0}}
 $('nx1').onclick=()=>{hs();if(st.ptr>=LIM)return;const cv=WORDS[st.ptr].v;let c=0,i=st.ptr;while(i<LIM&&WORDS[i].v===cv){if(WORDS[i].h!==2){if(c===hn){hint(i);hn++;return}c++}i++}toast('انتهى البيت')};
 $('nx2').onclick=()=>{hs();if(st.ptr>=LIM)return;let v=WORDS[st.ptr].v;if(st.ptr!==VS[v])v++;v+=hvn;if(VS[v]===undefined||VS[v]>=LIM)return;hvn++;hintV=Math.max(hintV,v);render();for(let i=VS[v];i<LIM&&WORDS[i]&&WORDS[i].v===v;i++)hint(i)};
 $('errs').onclick=()=>openReview(false);
-$('mic').onclick=()=>{if(listening){stop(true);for(let i=0;i<WORDS.length;i++)if(st.rev[i])cc[i]=1;setHide(true);lastKey='';render()}else{rs2=[];syncRange();if(st.ptr>=LIM){setHide(true);freshStart()}else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;lastKey='';target=null;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
+$('mic').onclick=()=>{const y0=scrollY;noScroll=Date.now()+3000;cancelAnimationFrame(raf);raf=0;const keep=()=>{if(Math.abs(scrollY-y0)>1)window.scrollTo(0,y0)};[0,60,200,500].forEach(t=>setTimeout(keep,t));if(listening){stop(true);for(let i=0;i<WORDS.length;i++)if(st.rev[i])cc[i]=1;setHide(true);render()}else{rs2=[];syncRange();if(st.ptr>=LIM){setHide(true);freshStart()}else{hw=null;live=[];text='';$('typed').value='';$('err').textContent='';statMode=false;render()}finishing=false;try{begin()}catch(x){$('err').textContent='تعذر تشغيل الميكروفون: '+(x&&x.message||x)}updActs()}};
 $('reset').onclick=()=>{finishing=false;stop();hintV=-1;hp=-1;hw=null;try{localStorage.removeItem('tuhfa7')}catch(x){}startV=1;endV=VERSES.length;sel.value=1;sel2.value=endV;setLim();setHide(true);peekV=-1;$('typed').value='';live=[];text='';base=fresh(0);$('err').textContent='';statMode=false;$('rv').hidden=true;for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;window.scrollTo(0,0);render();updActs();toast('تمت الإعادة')};
 function rng0(){if(listening){sel.value=startV;sel2.value=endV;return}hintV=-1;startV=+sel.value;endV=+sel2.value;if(endV<startV){endV=startV;sel2.value=endV}setLim();hw=null;base=fresh(startV-1);live=[];for(const k in built){built[k].remove();delete built[k]};render();updActs()}
 sel.onchange=rng;sel2.onchange=rng;
