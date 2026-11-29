@@ -758,4 +758,23 @@ openWeak=function(){
 };
 })();
 </script>
+<style id="f-goal-css">
+#dgoal{display:block;width:100%;height:20px;line-height:20px;margin:2px 0 4px;padding:0;border:0;background:transparent;font:inherit;font-size:13px;color:var(--mute);text-align:right;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dgoal.ok{color:var(--accent);font-weight:700}
+</style>
+<script id="f-goal">
+(function(){
+var KEY='tuhfa_goal',G=[3,5,10,15],g=5;
+try{var x=parseInt(localStorage.getItem(KEY),10);if(x>0)g=x}catch(e){}
+var top=document.querySelector('.top'),h1=top&&top.querySelector('h1');if(!top||!h1)return;
+var b=document.createElement('button');b.id='dgoal';b.type='button';
+h1.parentNode.insertBefore(b,h1.nextSibling);
+function today(){var d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function done(){var n=0,t0=today();try{for(var k in LV){var o=LV[k];if(o&&o.t>=t0&&o.m===0)n++}}catch(e){}return n}
+var last='';
+function upd(){var n=done(),t='هدف اليوم: '+n+' من '+g+' أبيات'+(n>=g?' ✓':'');if(t!==last){last=t;b.textContent=t;b.classList.toggle('ok',n>=g)}}
+b.onclick=function(){var i=G.indexOf(g);g=G[(i+1)%G.length];try{localStorage.setItem(KEY,String(g))}catch(e){}upd()};
+upd();setInterval(upd,3000);
+})();
+</script>
 </body></html>
