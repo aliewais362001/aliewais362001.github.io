@@ -391,18 +391,24 @@ function commit(){const t=text;text='';live=[];if(t){rawLog.push('(مؤقت) '+t
 let lastAct=Date.now(),rs2=[];
 function killRec(){if(rec){const o=rec;rec=null;o.onresult=o.onend=o.onerror=o.onstart=o.onaudiostart=o.onspeechstart=null;try{o.abort()}catch(e){}}}
 setInterval(()=>{if(listening&&want&&Date.now()-lastAct>20000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
-function begin(){killRec();lastAct=Date.now();
+var stSig='',stT=0,stN=0,stL=0;
+function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
+ if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
+ stN+=pick.trim().split(/\s+/).length;
+ if(stN>=4&&now-stT>=8000&&base.ptr<WORDS.length&&WORDS[base.ptr].h!==2){var k=base.ptr;base.mis[k]=1;base.rev[k]=0;base.ptr=k+1;dg('stall-skip');stSig=base.ptr+':'+(base.hn||0)+':'+rv;stT=now;stN=0}}
+var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>10000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
+function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
   if(/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Telegram/i.test(navigator.userAgent))dg('in-app-browser?');
   $('err').textContent='';dg('begin');
   const r=new SR();
   try{if(window.SpeechRecognitionPhrase&&'phrases' in r){const u=[...new Set(WORDS.filter(w=>w.h!==2).map(w=>w.t))];r.phrases=u.map(t=>new SpeechRecognitionPhrase(t,6));dg('phrases:'+u.length)}}catch(e){dg('phrases-no')}
 r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
-  r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();try{tailClear()}catch(x){}try{for(let q=0;q<e.results.length;q++)if(/بسم\s*(ال)?ل?ه|بسم\s*الله/.test(e.results[q][0].transcript))document.body.classList.add('started')}catch(x){}
+  r.onresult=e=>{if(r!==rec)return;lastAct=Date.now();lastRT=Date.now();try{tailClear()}catch(x){}try{for(let q=0;q<e.results.length;q++)if(/بسم\s*(ال)?ل?ه|بسم\s*الله/.test(e.results[q][0].transcript))document.body.classList.add('started')}catch(x){}
     for(;consumed<e.results.length&&e.results[consumed].isFinal;consumed++){const rs=e.results[consumed];let pick=rs[0].transcript;
       if(rs.length>1){let bn=-1;for(let a=0;a<rs.length;a++){const n=apply(base,rs[a].transcript.trim().split(/\s+/)).rev.reduce((x,y)=>x+(y?1:0),0);if(n>bn){bn=n;pick=rs[a].transcript}}}
       rawLog.push(Array.from(rs).map(a=>a.transcript.trim()).join(' | '));if(rawLog.length>40)rawLog.shift();
-      LOGH=true;base=apply(base,pick.trim().split(/\s+/),false,0,true);LOGH=false;if(base.rw)hw=null}
+      LOGH=true;base=apply(base,pick.trim().split(/\s+/),false,0,true);LOGH=false;if(base.rw)hw=null;try{stallChk(pick)}catch(x){}}
     const tr=[];for(let i=consumed;i<e.results.length;i++)tr.push(e.results[i][0].transcript.trim());const outT=[];tr.forEach(t=>{const nt=norm(t);if(!nt)return;if(outT.length){const pl=outT[outT.length-1],pn=norm(pl);if(pn===nt||pn.startsWith(nt+' '))return;if(nt.startsWith(pn+' '))outT.pop()}outT.push(t)});let s2=outT.join(' ')+' ';
     text=s2.trim();live=text?text.split(/\s+/):[];try{if(!live.length)tailArm()}catch(x){}if(e.results.length){wdClear()}if(live.length||consumed){noScroll=0;gY=null}render();return;
     let s='';
