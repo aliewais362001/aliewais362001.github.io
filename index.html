@@ -733,4 +733,29 @@ openWeak=function(){
 };
 })();
 </script>
+<style id="f-cue-css">
+body.cue.listening .w.gap[data-fw]{color:#9a9184;transition:none}
+</style>
+<script id="f-cue">
+(function(){
+var KEY='tuhfa_cue',on=false;
+try{on=localStorage.getItem(KEY)==='1'}catch(e){}
+function apply(){document.body.classList.toggle('cue',on)}
+function mark(v,d){try{var i=VS[v],e=VS[v+1]===undefined?WORDS.length:VS[v+1];while(i<e&&WORDS[i].h===2)i++;if(i<e&&els[i])els[i].setAttribute('data-fw','1')}catch(x){}}
+var _bd=build;
+build=function(v){var d=_bd.apply(this,arguments);mark(v,d);return d};
+for(var k in built)mark(+k);
+apply();
+function rowOf(l){var r=l.querySelector('.fx-row');if(r)return r;r=document.createElement('div');r.className='pact fx-row';var p=l.querySelector('.pact');if(p&&p.nextSibling)l.insertBefore(r,p.nextSibling);else l.insertBefore(r,l.firstChild);return r}
+var _ow=openWeak;
+openWeak=function(){
+ _ow.apply(this,arguments);
+ try{
+  var r=rowOf($('rvl')),b=document.createElement('button');b.className='ghost sm';
+  function t(){b.textContent='تلميح أول كلمة: '+(on?'تشغيل':'إيقاف')}
+  t();b.onclick=function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply();t()};r.appendChild(b);
+ }catch(e){}
+};
+})();
+</script>
 </body></html>
