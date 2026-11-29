@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f4a">
+<title>على هدي النبي ﷺ - البيت المسلم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--g:#1f5f4a;--g2:#2f8a6b;--bg:#f7f3ea;--card:#fffdf8;--ink:#23312b;--mut:#6b7a72;--gold:#b8892b;--line:#e6dfcd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px;padding-bottom:86px}
+header{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;padding:22px 18px 26px;border-radius:0 0 26px 26px}
+header h1{margin:0;font-size:25px}header p{margin:2px 0 0;opacity:.9;font-size:15px}
+main{padding:14px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0000000d}
+.tag{display:inline-block;background:#e6f2ec;color:var(--g);border-radius:20px;padding:0 12px;font-size:14px}
+.text{font-size:21px;line-height:2.1;margin:10px 0}
+.src{color:var(--gold);font-size:15px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.review{background:#fff4d6;border:1px solid #ecd48a;color:#7a5a0b;border-radius:12px;padding:6px 12px;font-size:14px;margin-top:10px}
+.ok{background:#eaf5ef;border-color:#bfe0cf;color:#1d5b45}
+h2{font-size:20px;margin:6px 0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:10px 18px;font-size:17px}
+.btn.alt{background:#e6f2ec;color:var(--g)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fffdf8;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:10px 2px 8px;color:var(--mut);font-size:13px}
+nav button b{display:block;font-size:20px}
+nav button.on{color:var(--g);font-weight:700}
+.sec{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:8px 0}
+.sec .n{background:var(--g);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sec small{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.habit{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.habit:last-child{border:0}
+.habit input{width:24px;height:24px;margin-top:6px;accent-color:var(--g)}
+.habit.done span{text-decoration:line-through;color:var(--mut)}
+.bar{height:10px;background:#e6f2ec;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g2)}
+.back{background:none;border:0;color:var(--g);font-size:16px;padding:0}
+.due{border-color:var(--gold);background:#fffaf0}
+select,input[type=time]{font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line)}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin:18px 0}
+</style>
+</head>
+<body>
+<header><h1>على هدي النبي ﷺ</h1><p>البيت المسلم كله، على هدي النبي ﷺ في بيته</p></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const SECS=[
+{id:1,t:"أساس البيت",d:"اختيار الزوج وبداية البيت على طاعة الله"},
+{id:2,t:"حقوق الزوجين",d:"معروف ورحمة"},
+{id:3,t:"تربية الأولاد",d:"قدوة ورفق"},
+{id:4,t:"عبادة البيت",d:"صلاة وقرآن وأذكار"},
+{id:5,t:"آداب البيت اليومية",d:"الدخول والخروج والأكل والنوم على السنة"},
+{id:6,t:"حل المشاكل",d:"شورى وحكمة"}];
+/* review:false = النص والمصدر مطابقان لما أعرفه ويحتاجان مراجعة عالم قبل النشر. كل الدروس تحتاج مراجعة عالم. */
+const L=[
+{s:1,title:"اختيار الزوج: الدين والخلق",nass:"«إِذَا جَاءَكُمْ مَنْ تَرْضَوْنَ دِينَهُ وَخُلُقَهُ فَزَوِّجُوهُ»",src:"حديث: رواه الترمذي (١٠٨٤). درجته: حسن عند بعض أهل العلم.",note:"الدين والخلق أول ما يُنظر إليه عند الخطبة.",chk:"درجة الحديث ورقمه: للمراجعة"},
+{s:1,title:"أول البيت: الدين",nass:"«تُنْكَحُ الْمَرْأَةُ لِأَرْبَعٍ: لِمَالِهَا وَلِحَسَبِهَا وَلِجَمَالِهَا وَلِدِينِهَا، فَاظْفَرْ بِذَاتِ الدِّينِ تَرِبَتْ يَدَاكَ»",src:"حديث متفق عليه: البخاري (٥٠٩٠)، مسلم (١٤٦٦).",note:"ابدأ بيتك بما يعينك على طاعة الله.",chk:""},
+{s:1,title:"السكن والمودة والرحمة",nass:"﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾",src:"آية: سورة الروم، الآية ٢١.",note:"البيت سكن ومودة ورحمة قبل أن يكون واجبات.",chk:"ضبط الرسم بالمصحف: للمراجعة"},
+{s:2,title:"خيركم لأهله",nass:"«خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي»",src:"حديث: رواه الترمذي (٣٨٩٥)، وابن ماجه (١٩٧٧). صححه الألباني.",note:"مقياس الخيرية في البيت.",chk:"الرقم والدرجة: للمراجعة"},
+{s:2,title:"المعاشرة بالمعروف",nass:"﴿وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ﴾",src:"آية: سورة النساء، الآية ١٩.",note:"وقال تعالى: ﴿وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ﴾ (البقرة ٢٢٨).",chk:""},
+{s:2,title:"لا يفرك مؤمن مؤمنة",nass:"«لَا يَفْرَكْ مُؤْمِنٌ مُؤْمِنَةً، إِنْ كَرِهَ مِنْهَا خُلُقًا رَضِيَ مِنْهَا آخَرَ»",src:"حديث: رواه مسلم (١٤٦٩).",note:"انظر إلى الحسنات ولا تقف عند عيب واحد.",chk:""},
+{s:3,title:"كلكم راع",nass:"«كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْؤُولٌ عَنْ رَعِيَّتِهِ»",src:"حديث متفق عليه: البخاري (٨٩٣)، مسلم (١٨٢٩).",note:"الأب والأم مسؤولان عن بيتهما.",chk:""},
+{s:3,title:"الرحمة بالأولاد",nass:"«مَنْ لَا يَرْحَمْ لَا يُرْحَمْ»",src:"حديث متفق عليه: البخاري (٥٩٩٧)، مسلم (٢٣١٨).",note:"قالها النبي ﷺ لما رأى الأقرع بن حابس يستغرب تقبيله للحسن. الحديث الكامل للمراجعة.",chk:"نص القصة كاملة: للمراجعة"},
+{s:3,title:"العدل بين الأولاد",nass:"«اتَّقُوا اللَّهَ وَاعْدِلُوا بَيْنَ أَوْلَادِكُمْ»",src:"حديث متفق عليه: البخاري (٢٥٨٧)، مسلم (١٦٢٣).",note:"العدل في العطية والمعاملة.",chk:""},
+{s:4,title:"صلاة في البيت",nass:"«اجْعَلُوا فِي بُيُوتِكُمْ مِنْ صَلَاتِكُمْ وَلَا تَتَّخِذُوهَا قُبُورًا»",src:"حديث متفق عليه: البخاري (٤٣٢)، مسلم (٧٧٧).",note:"للنافلة. الفريضة للرجال في المسجد.",chk:""},
+{s:4,title:"قرآن في البيت",nass:"«لَا تَجْعَلُوا بُيُوتَكُمْ مَقَابِرَ، إِنَّ الشَّيْطَانَ يَنْفِرُ مِنَ الْبَيْتِ الَّذِي تُقْرَأُ فِيهِ سُورَةُ الْبَقَرَةِ»",src:"حديث: رواه مسلم (٧٨٠).",note:"اجعل للبيت ورداً مشتركاً من القرآن.",chk:""},
+{s:4,title:"ذكر الله في البيت",nass:"«مَثَلُ الْبَيْتِ الَّذِي يُذْكَرُ اللَّهُ فِيهِ وَالْبَيْتِ الَّذِي لَا يُذْكَرُ اللَّهُ فِيهِ، مَثَلُ الْحَيِّ وَالْمَيِّتِ»",src:"حديث: رواه البخاري (٦٤٠٧). (لفظ مسلم يختلف قليلا).",note:"أذكار الصباح والمساء تحيي البيت.",chk:"اللفظ بين الروايتين: للمراجعة"},
+{s:4,title:"أمر الأهل بالصلاة",nass:"﴿وَأْمُرْ أَهْلَكَ بِالصَّلَاةِ وَاصْطَبِرْ عَلَيْهَا﴾",src:"آية: سورة طه، الآية ١٣٢.",note:"بالصبر والقدوة، وليس بالزجر فقط.",chk:""},
+{s:5,title:"دخول البيت",nass:"«إِذَا دَخَلَ الرَّجُلُ بَيْتَهُ فَذَكَرَ اللَّهَ عِنْدَ دُخُولِهِ وَعِنْدَ طَعَامِهِ، قَالَ الشَّيْطَانُ: لَا مَبِيتَ لَكُمْ وَلَا عَشَاءَ»",src:"حديث: رواه مسلم (٢٠١٨).",note:"سمِّ الله عند الدخول.",chk:""},
+{s:5,title:"الخروج من البيت",nass:"«بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ»",src:"دعاء: رواه أبو داود (٥٠٩٥).",note:"دعاء الخروج. درجته عند الألباني صحيح.",chk:"الدرجة: للمراجعة"},
+{s:5,title:"آداب الأكل",nass:"«يَا غُلَامُ، سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ»",src:"حديث متفق عليه: البخاري (٥٣٧٦)، مسلم (٢٠٢٢).",note:"علّم أولادك بالفعل قبل القول.",chk:""},
+{s:5,title:"آداب النوم",nass:"«إِذَا أَتَيْتَ مَضْجَعَكَ فَتَوَضَّأْ وُضُوءَكَ لِلصَّلَاةِ، ثُمَّ اضْطَجِعْ عَلَى شِقِّكَ الْأَيْمَنِ»",src:"حديث متفق عليه: البخاري (٢٤٧)، مسلم (٢٧١٠).",note:"ويقول: «بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا» (البخاري ٦٣١٢).",chk:""},
+{s:6,title:"الشورى في البيت",nass:"﴿وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ﴾",src:"آية: سورة الشورى، الآية ٣٨.",note:"وقال تعالى لنبيه: ﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾ (آل عمران ١٥٩).",chk:""},
+{s:6,title:"الغضب والحلم",nass:"«لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»",src:"حديث متفق عليه: البخاري (٦١١٤)، مسلم (٢٦٠٩).",note:"عند الخلاف: اسكت، وتوضأ، ثم تكلم.",chk:"الصياغة الدقيقة للفظ: للمراجعة"},
+{s:6,title:"الرفق",nass:"«مَا كَانَ الرِّفْقُ فِي شَيْءٍ إِلَّا زَانَهُ، وَلَا نُزِعَ مِنْ شَيْءٍ إِلَّا شَانَهُ»",src:"حديث: رواه مسلم (٢٥٩٤).",note:"الرفق يحل أكثر مما يحله الصوت العالي.",chk:""}
+];
+const H=[
+"أصلّي مع أهلي جماعة في البيت صلاة نافلة واحدة هذا الأسبوع",
+"نقرأ معا صفحة من القرآن كل يوم",
+"أقول أذكار الصباح والمساء مع أهلي",
+"أقول «بسم الله» عند دخول البيت والأكل",
+"أجلس مع زوجتي عشر دقائق بلا جوال",
+"أمدح زوجتي أو أشكرها على شيء محدد",
+"ألاعب أولادي أو أسمعهم عشر دقائق",
+"نتشاور في قرار واحد من قرارات البيت",
+"أعين أهلي في عمل من أعمال البيت (من هدي النبي ﷺ)",
+"أسلم على أهلي عند دخول البيت",
+"أتوضأ وأنام على الشق الأيمن وأقول أذكار النوم",
+"أصلح بين من اختلفوا في البيت قبل أن ينام الجميع"];
+const R=[
+{k:"am",t:"أذكار الصباح",h:6},{k:"pm",t:"أذكار المساء",h:17},{k:"qr",t:"ورد القرآن للبيت",h:20},{k:"sl",t:"أذكار النوم",h:22}];
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function weekKey(){const d=new Date();const s=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.floor((d-s)/6048e5)}
+function dayN(){return Math.floor((Date.now()+3*36e5)/864e5)}
+let tab="today",sec=null;
+function lessonCard(l,i){
+ const S=SECS[l.s-1];
+ return `<div class="card"><span class="tag">${S.t}</span><h2>${l.title}</h2><div class="text">${l.nass}</div><div class="src">${l.src}</div><p>${l.note}</p><div class="review">بانتظار مراجعة عالم قبل النشر${l.chk?` · ${l.chk}`:""}</div></div>`}
+function render(){
+ const a=$("#app");let h="";
+ if(tab==="today"){
+  const i=dayN()%L.length;
+  const done=ld("done",{});const key=new Date().toISOString().slice(0,10);
+  const doneN=Object.keys(done).length;
+  h+=`<div class="card"><b>درس اليوم</b> <span class="tag">${i+1} من ${L.length}</span></div>`+lessonCard(L[i],i);
+  h+=`<div class="row"><button class="btn" id="dn">${done[key]?"تم، جزاك الله خيرا ✓":"قرأت الدرس"}</button><button class="btn alt" id="nx">درس آخر</button></div>`;
+  h+=`<div class="card"><small>أيام أكملتها: ${doneN}</small></div>`;
+  const now=new Date().getHours();const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});
+  const due=R.filter(r=>rm[r.k]&&Math.abs(now-r.h)<=1);
+  due.forEach(r=>h+=`<div class="card due">تذكير: ${r.t}</div>`);
+ }
+ if(tab==="sections"){
+  if(sec==null){h+=`<h2>الأقسام الستة</h2>`+SECS.map(s=>`<button class="sec" data-s="${s.id}"><span class="n">${s.id}</span><span><b>${s.t}</b><small>${s.d}</small></span></button>`).join("")}
+  else{const S=SECS[sec-1];h+=`<button class="back" id="bk">‹ الأقسام</button><h2>${S.t}</h2>`+L.filter(l=>l.s===sec).map(lessonCard).join("")}
+ }
+ if(tab==="habits"){
+  const wk=weekKey();let hb=ld("habits",{});if(hb.wk!==wk)hb={wk,c:{}};
+  const n=Object.keys(hb.c).filter(k=>hb.c[k]).length;
+  h+=`<h2>عادات البيت هذا الأسبوع</h2><div class="bar"><i style="width:${n/H.length*100}%"></i></div><small>${n} من ${H.length}. تبدأ من جديد كل أسبوع.</small><div class="card">`+H.map((t,i)=>`<label class="habit ${hb.c[i]?"done":""}"><input type="checkbox" data-h="${i}" ${hb.c[i]?"checked":""}><span>${t}</span></label>`).join("")+`</div>`;
+ }
+ if(tab==="rem"){
+  const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});
+  h+=`<h2>التذكيرات</h2><div class="card">`+R.map(r=>`<label class="habit"><input type="checkbox" data-r="${r.k}" ${rm[r.k]?"checked":""}><span>${r.t}<br><small>قرابة الساعة ${r.h>12?r.h-12:r.h} ${r.h>=12?"مساء":"صباحا"}</small></span></label>`).join("")+`</div><div class="card"><small>في هذه النسخة التجريبية تظهر التذكيرات داخل صفحة «اليوم» عند فتح التطبيق في وقتها. الإشعارات خارج التطبيق تحتاج خطوة إضافية في نسخة لاحقة.</small></div>`;
+ }
+ h+=`<div class="foot">نسخة تجريبية · كل نص يحتاج مراجعة عالم قبل النشر</div>`;
+ a.innerHTML=h;
+ $("#nav").innerHTML=[["today","◉","اليوم"],["sections","▦","الأقسام"],["habits","☑","العادات"],["rem","◔","تذكيرات"]].map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?"on":""}"><b>${x[1]}</b>${x[2]}</button>`).join("");
+}
+let off=0;
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;sec=null;render();scrollTo(0,0);return}
+ const s=e.target.closest("[data-s]");if(s){sec=+s.dataset.s;render();return}
+ if(e.target.closest("#bk")){sec=null;render();return}
+ if(e.target.id==="dn"){const d=ld("done",{});d[new Date().toISOString().slice(0,10)]=1;sv("done",d);render();}
+ if(e.target.id==="nx"){off++;const i=(dayN()+off)%L.length;$("#app").querySelector(".card:nth-child(2)").outerHTML=lessonCard(L[i],i);}
+});
+document.addEventListener("change",e=>{
+ if(e.target.dataset.h!==undefined){let hb=ld("habits",{});if(hb.wk!==weekKey())hb={wk:weekKey(),c:{}};hb.c[e.target.dataset.h]=e.target.checked;sv("habits",hb);render()}
+ if(e.target.dataset.r){const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});rm[e.target.dataset.r]=e.target.checked?1:0;sv("rem",rm)}
+});
+render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
+</script>
+</body>
+</html>
