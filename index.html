@@ -214,7 +214,7 @@ function apply(base,tokens,partial,nSoft,final){
       if(hit>=0&&frs){ // nothing recited yet: only the first word, or two matching words in a row, may start the recitation
         let k0=st.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;const n2=nxw(hit);
         if(!(hit===k0||(nx&&n2<LIM&&same(nx,WORDS[n2]))))hit=-1}
-      const isVS=j=>{const v=WORDS[j].v;let k=VS[v];while(k<LIM&&WORDS[k].h===2)k++;return k===j};let aC=0;const anchorAt=()=>{ // best place in the range where the next heard words match the poem in a row
+      const isVS=j=>{const v=WORDS[j].v;let k=VS[v];while(k<LIM&&WORDS[k].h===2)k++;return k===j};let aC=0;const far=j=>!frs&&st.ptr>0&&WORDS[j].v<WORDS[Math.min(st.ptr,LIM-1)].v-3;const anchorAt=()=>{ // best place in the range where the next heard words match the poem in a row
         let best=-1,bc=0,bd=1e9;
         for(let j=lo0;j<LIM;j++){if(WORDS[j].h===2)continue;if(frs&&!isVS(j))continue;let c=0,wi=j,sl=0,ex=true;
           for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(same(parts[q].p,WORDS[wi])){if(parts[q].p!==WORDS[wi].k)ex=false;c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
@@ -227,12 +227,13 @@ function apply(base,tokens,partial,nSoft,final){
         if(b>=0){hit=b;anchor=true}}
       if(hit<0&&!frs&&part.length>=3){let b=anchorAt();
         if(b>=0){const cvv=WORDS[Math.min(st.ptr,LIM-1)].v,bv=WORDS[b].v;if(Math.abs(bv-cvv)>1){if(aC<3)b=-1}}
+        if(b>=0&&b<st.ptr&&far(b))b=-1;
         if(b>=0&&Math.abs(b-st.ptr)>LOOK+4){hit=b;anchor=true;
           if(b<st.ptr){for(let k=b;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;jumped=true}}}
       const prev=hist.length?hist[hist.length-1]:'';
       if(hit<0&&prev){
         let best=-1;
-        for(let j=1;j<LIM;j++)if(j<=st.ptr&&j>=(VS[startV-1]||0)&&(st.rev[j]||st.mis[j]||j<st.ptr)&&same(part,WORDS[j])&&same(prev,WORDS[j-1])&&hist.length>=2&&j>=2&&same(hist[hist.length-2],WORDS[j-2])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
+        for(let j=1;j<LIM;j++)if(j<=st.ptr&&!far(j)&&j>=(VS[startV-1]||0)&&(st.rev[j]||st.mis[j]||j<st.ptr)&&same(part,WORDS[j])&&same(prev,WORDS[j-1])&&hist.length>=2&&j>=2&&same(hist[hist.length-2],WORDS[j-2])&&(best<0||Math.abs(j-st.ptr)<Math.abs(best-st.ptr)))best=j;
         if(best>=0){hit=best;jumped=true;const old=st.ptr;let low=best;const mm=[];
           for(let m=1;m<=4;m++){const h=hist[hist.length-m];if(h!==undefined&&best-m>=0&&same(h,WORDS[best-m])){mm.push(best-m);low=Math.min(low,best-m)}}
           if(best<old-2&&(prev.length+part.length)>=6){for(let k=low;k<old;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true}
@@ -243,7 +244,7 @@ function apply(base,tokens,partial,nSoft,final){
         const cand=[];for(let vv=pv;vv>=Math.max(0,startV-1);vv--)cand.push(vv);
         for(const vv of cand){let j=VS[vv];while(j<LIM&&WORDS[j].h===2)j++;
           const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
-          if(j<st.ptr-1&&j<LIM&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
+          if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){for(let k=j;k<st.ptr;k++){st.rev[k]=0;st.mis[k]=0}st.rw=true;hit=j;jumped=true;break}}
       }
       if(hit>=0){
         if(WORDS[hit].h!==2)prog=true;
