@@ -70,7 +70,7 @@ textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid va
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm" id="reset">إعادة</button></div>
 <div class="meta"><span id="status">متوقف</span><span><label>من <select id="start"></select></label> <label>إلى <select id="end"></select></label></span></div>
-<div class="acts" id="acts"><button class="ghost sm" id="resume" hidden></button></div>
+<div class="acts" id="acts"><button class="ghost sm" id="resume" hidden></button><button class="ghost sm" id="rdis" hidden aria-label="إغلاق">✕</button></div>
 <div id="err"></div><div id="diag"></div>
 </div>
 <div id="hl"></div><main id="stage"><div id="topline">بسم الله نبدأ تحفة الأطفال</div><div id="endline" hidden>تم بحمد الله</div></main>
@@ -293,9 +293,10 @@ $('status').style.cursor='pointer';$('status').onclick=()=>{if(!listening)openRe
 $('rvx').onclick=$('rvx2').onclick=()=>{$('rv').hidden=true;bookOpen=false};
 function updActs(){if(listening){$('acts').classList.add('dim');return}$('acts').classList.remove('dim');const sv=loadSaved(),fresh0=!listening&&!st.rev.some(x=>x)&&!st.mis.some(x=>x);
   const rb=$('resume');
-  const showRes=!!sv&&fresh0;rb.hidden=!showRes;if(showRes)rb.textContent='كمّل من حيث وقفت (بيت '+(WORDS[Math.min(sv.p,WORDS.length-1)].v+1)+')';
+  const showRes=!!sv&&fresh0;rb.hidden=!showRes||rDis;if(showRes)rb.textContent='آخر مرة وقفت عند البيت '+String(WORDS[Math.min(sv.p,WORDS.length-1)].v+1).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'، اضغط للبدء منه';$('rdis').hidden=rb.hidden;
   const a=$('acts');a.classList.toggle('on',!rb.hidden)}
-$('resume').onclick=()=>{const o=loadSaved();if(!o)return;startV=o.s;endV=o.e;sel.value=startV;sel2.value=endV;setLim();hw=null;base=fresh(startV-1);o.r.forEach(i=>base.rev[i]=1);o.m.forEach(i=>base.mis[i]=1);base.ptr=o.p;live=[];for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;render();const el=els[Math.min(o.p,LIM-1)];if(el)el.scrollIntoView({block:'center'});updActs()};
+let rDis=false;$('rdis').onclick=()=>{rDis=true;updActs()};
+$('resume').onclick=()=>{const o=loadSaved();if(!o)return;rDis=true;goVerse(WORDS[Math.min(o.p,WORDS.length-1)].v);updActs();return;startV=o.s;endV=o.e;sel.value=startV;sel2.value=endV;setLim();hw=null;base=fresh(startV-1);o.r.forEach(i=>base.rev[i]=1);o.m.forEach(i=>base.mis[i]=1);base.ptr=o.p;live=[];for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;render();const el=els[Math.min(o.p,LIM-1)];if(el)el.scrollIntoView({block:'center'});updActs()};
 
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 const MIC='<svg viewBox="0 0 24 24" width="40" height="40" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>',STOP='<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
