@@ -216,9 +216,9 @@ function apply(base,tokens,partial,nSoft,final){
         if(!(hit===k0||(nx&&n2<LIM&&same(nx,WORDS[n2]))))hit=-1}
       let aC=0;const anchorAt=()=>{ // best place in the range where the next heard words match the poem in a row
         let best=-1,bc=0,bd=1e9;
-        for(let j=lo0;j<LIM;j++){if(WORDS[j].h===2)continue;let c=0,wi=j,sl=0;
-          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(same(parts[q].p,WORDS[wi])){c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
-          if(!(c>=3||(c===2&&sl>=(frs?7:10))))continue;
+        for(let j=lo0;j<LIM;j++){if(WORDS[j].h===2)continue;let c=0,wi=j,sl=0,ex=true;
+          for(let q=pi;q<parts.length&&q<pi+5&&wi<LIM;q++){if(same(parts[q].p,WORDS[wi])){if(parts[q].p!==WORDS[wi].k)ex=false;c++;sl+=parts[q].p.length;wi=nxw(wi)}else break}
+          if(!(c>=3||(c===2&&sl>=(frs?7:10)&&(!frs||ex))))continue;
           const d=j>=st.ptr?j-st.ptr:st.ptr-j+50;
           if(c>bc||(c===bc&&d<bd)){bc=c;bd=d;best=j}}
         aC=bc;return best};
