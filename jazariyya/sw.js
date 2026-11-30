@@ -1,5 +1,5 @@
-const C='jaz-v15';
-const FILES=['/jazariyya/','/jazariyya/index.html','/jazariyya/manifest.webmanifest','/jazariyya/1-ghamdi.mp3','/3-kids-192.png','/4-kids-512.png'];
+const C='jaz-v16';
+const FILES=['/jazariyya/','/jazariyya/index.html','/jazariyya/manifest.webmanifest','/jazariyya/1-ghamdi.mp3','/jazariyya/jsh/2-j01.m4a','/jazariyya/jsh/3-j02.m4a','/jazariyya/jsh/4-j03.m4a','/jazariyya/jsh/5-j04.m4a','/jazariyya/jsh/6-j05.m4a','/jazariyya/jsh/7-j06.m4a','/jazariyya/jsh/8-j07.m4a','/jazariyya/jsh/9-j08.m4a','/jazariyya/jsh/10-j09.m4a','/jazariyya/jsh/11-j10.m4a','/jazariyya/jsh/12-j11.m4a','/jazariyya/jsh/13-j12.m4a','/jazariyya/jsh/14-j13.m4a','/jazariyya/jsh/15-j14.m4a','/jazariyya/jsh/16-j15.m4a','/3-kids-192.png','/4-kids-512.png'];
 const OK=u=>u.origin===location.origin&&(u.pathname.startsWith('/jazariyya/')||/^\/[34]-kids/.test(u.pathname));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
