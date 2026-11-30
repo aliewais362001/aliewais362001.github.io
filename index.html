@@ -898,7 +898,7 @@ say=function(vi,after){
  function end(){if(fin)return;fin=true;clr();if(my===tok){if(curA===a)curA=null;if(after)after()}}
  function fall(){if(fb||fin||my!==tok)return;fb=true;clr();if(a){if(curA===a)curA=null;a.onended=a.onerror=null;try{a.pause()}catch(x){}}tok--;_sayTTS(vi,after)}
  try{
-  a=new Audio('sharhaudio/'+(vi+1)+'-'+(vi<9?'0':'')+(vi+1)+'.m4a');curA=a;a.preload='auto';
+  a=new Audio('sharhaudio/'+(vi+1)+'-'+(vi<9?'0':'')+(vi+1)+'.opus');curA=a;a.preload='auto';
   a.onended=end;a.onerror=fall;
   st=setTimeout(fall,5000);
   a.onplaying=function(){clearTimeout(st);clearTimeout(tm);tm=setTimeout(end,(isFinite(a.duration)?a.duration*1000:60000)+5000)};
