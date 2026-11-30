@@ -1078,7 +1078,7 @@ function ghCard(l){var c=document.createElement('div');c.className='ghc';c.style
  l.appendChild(c);upd()}
 
 var SHARH_ENABLED=false; /* flip to true only when real approved sharh audio+text exist; SHR/EXB slots are ready and empty */
-openSharh=function(){var l=openPanel('s','شرح الأبيات صوتي');antarLessons(l)};
+openSharh=function(){var l=openPanel('s','شرح الأبيات صوتي');var s=document.createElement('div');s.className='scs';s.style.flexBasis='100%';s.textContent='اضغط على البيت لتظهر شرحه';l.appendChild(s);antarLessons(l);var hh=document.createElement('div');hh.className='shs';hh.textContent='شرح الأبيات نظري';l.appendChild(hh);(window.SHRJ||[]).forEach(function(o){if(o.sec){var h=document.createElement('div');h.className='shs';h.textContent=o.sec;l.appendChild(h)}var c=document.createElement('div');c.className='lc shc';var top=document.createElement('div');top.className='shtop';var n=document.createElement('span');n.className='ln';n.textContent=o.n+(o.m>o.n?'-'+o.m:'');var t=document.createElement('div');t.className='lt';var vt='';for(var i=o.n;i<=o.m&&i<=TASH.length;i++){vt+=(vt?'<br>':'')+TASH[i-1][0]+'<br>'+TASH[i-1][1]}t.innerHTML=vt;top.appendChild(t);top.appendChild(n);c.appendChild(top);var e=document.createElement('div');e.className='she';e.hidden=true;var p=document.createElement('div');p.className='shx';p.style.whiteSpace='pre-line';p.textContent=o.ex;e.appendChild(p);if(o.p){var g=document.createElement('div');g.className='shp';g.textContent=o.p;e.appendChild(g)}c.appendChild(e);top.onclick=function(){e.hidden=!e.hidden;c.classList.toggle('open',!e.hidden)};l.appendChild(c)})};
 if(SHARH_ENABLED){var st2=document.getElementById('jz-hide');if(st2)st2.remove()}
 function stopT(){try{if(GA)GA.pause()}catch(e){}}
 
@@ -1134,4 +1134,4 @@ var dk=document.getElementById('dk');if(!dk)return;
 dk.onclick=function(e){e.stopPropagation();if(document.getElementById('thm'))close();else open(dk)};
 var s=null;try{s=localStorage.getItem(P+'_theme')}catch(e){}
 if(s&&document.documentElement.classList.contains('dark')&&(s==='black'||s==='warm'))apply(s,false);
-})();</script></body></html>
+})();</script><script src="jaz_sharh.js"></script></body></html>
