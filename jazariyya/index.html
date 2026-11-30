@@ -180,7 +180,7 @@ main.read .w.gap{color:#9a9184}
 <div id="hl"></div><main id="stage"><div id="topline">بسم الله نبدأ المقدمة الجزرية</div><div id="endline" hidden>تم بحمد الله</div></main>
 <div class="bar"><button id="mic" aria-label="تسميع"></button><div class="pill on" id="pill"><button class="cv" id="nx2" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M19 5l-7 7 7 7"/></svg></button><button class="cv" id="nx1" aria-label="الكلمة التالية"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="hide" aria-pressed="true" aria-label="إخفاء النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18" stroke-width="3"/></svg></button></div><button class="rb" id="mis" aria-label="الأخطاء"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></button><button class="rb" id="show" aria-label="إظهار النص"><svg viewBox="0 0 24 24" width="24" height="24" fill="#111"><path d="M12 6.5C10.4 5.4 8.3 5 6 5 4.7 5 3.5 5.2 2.5 5.5v13c1-.3 2.2-.5 3.5-.5 2.3 0 4.4.4 6 1.5 1.6-1.1 3.7-1.5 6-1.5 1.3 0 2.5.2 3.5.5v-13c-1-.3-2.2-.5-3.5-.5-2.3 0-4.4.4-6 1.5zM11 17.4c-1.2-.6-2.7-.9-4.5-.9-.6 0-1.200 0-1.500.1V7.100c.3-.1.900-.1 1.500-.1 1.800 0 3.300.3 4.500.9z"/></svg></button><button class="rb wide" id="errs">أخطاء</button></div>
 <div id="toast" hidden></div>
-<div id="rv" hidden><div class="rvbox"><button class="ghost" id="rvx2" style="position:sticky;top:0;display:block;margin:0 0 6px auto;z-index:2">✕ إغلاق</button><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
+<div id="rv" hidden><div class="rvbox"><div id="rvbar" style="position:sticky;top:-20px;z-index:2;margin:-20px -14px 6px;padding:20px 14px 6px;background:var(--bg);text-align:start"><button class="ghost" id="rvx2" style="display:inline-block;margin:0">✕ إغلاق</button></div><h2 id="rvt"></h2><div id="rvl"></div><button class="ghost" id="rvx">رجوع</button></div></div>
 <details><summary>لو الميكروفون لا يعمل: اكتب بصوت الكيبورد</summary>
 <textarea id="typed" dir="rtl" lang="ar" rows="3" placeholder="اضغط هنا، ثم ميكروفون الكيبورد وسمّع"></textarea></details>
 <button id="inst" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></button>
@@ -626,8 +626,8 @@ function startQuiz(pool){qPool=Array.isArray(pool)&&pool.length?pool:null;qN=0;q
 const SHR=[];
 const LEC=[["kvXlFnVM5SM","الدرس الأول"],["-LiAFu2NZL0","الدرس الثاني: مقدمة المتن"],["fGwmTAyg8L8","الدرس الثالث: الإظهار والإدغام"],["E9WqTCBbseI","الدرس الرابع: الإقلاب والإخفاء"],["Wctl9EVtaPI","الدرس الخامس: الميم الساكنة"],["fWvrZISvlMg","الدرس السادس: أبواب اللام"],["ubU_86Ys8DY","الدرس السابع: المثلان والمتقاربان والمتجانسان"],["ZNzaYmMWKyw","الدرس الثامن: أنواع المد"],["PFJMk6jn9Ws","الدرس التاسع: أحكام المد"],["zmoBB9cZumo","الدرس العاشر: المد اللازم والخاتمة"]];
 const EXB={};
-function openSharh(){const l=openPanel('s','شرح الأبيات على اليوتيوب');
-  const s=document.createElement('div');s.className='scs';s.style.flexBasis='100%';s.textContent='اضغط على البيت لتظهر شرحه';l.appendChild(s);const lh=document.createElement('div');lh.className='shs';lh.textContent='دروس الشرح - الشيخ توفيق بلحاج (١٠ دروس)';l.appendChild(lh);const lw=document.createElement('div');lw.className='shl';LEC.forEach(x=>{const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+x[0];a.target='_blank';a.rel='noopener';a.textContent=x[1];lw.appendChild(a)});l.appendChild(lw);const hh=document.createElement('div');hh.className='shs';hh.textContent='شرح الأبيات';l.appendChild(hh);
+function openSharh(){const l=openPanel('s','شرح الأبيات صوتي');
+  const s=document.createElement('div');s.className='scs';s.style.flexBasis='100%';s.textContent='اضغط على البيت لتظهر شرحه';l.appendChild(s);const lh=document.createElement('div');lh.className='shs';lh.textContent='دروس الشرح - الشيخ توفيق بلحاج (١٠ دروس)';l.appendChild(lh);const lw=document.createElement('div');lw.className='shl';LEC.forEach(x=>{const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+x[0];a.target='_blank';a.rel='noopener';a.textContent=x[1];lw.appendChild(a)});l.appendChild(lw);const hh=document.createElement('div');hh.className='shs';hh.textContent='شرح الأبيات نظري';l.appendChild(hh);
   SHR.forEach(o=>{if(o.sec){const h=document.createElement('div');h.className='shs';h.textContent=o.sec;l.appendChild(h)}
     const c=document.createElement('div');c.className='lc shc';const top=document.createElement('div');top.className='shtop';
     const n=document.createElement('span');n.className='ln';n.textContent=o.n;const t=document.createElement('div');t.className='lt';t.innerHTML=TASH[o.n-1][0]+'<br>'+TASH[o.n-1][1];top.appendChild(t);top.appendChild(n);c.appendChild(top);
@@ -1078,7 +1078,7 @@ function ghCard(l){var c=document.createElement('div');c.className='ghc';c.style
  l.appendChild(c);upd()}
 
 var SHARH_ENABLED=false; /* flip to true only when real approved sharh audio+text exist; SHR/EXB slots are ready and empty */
-openSharh=function(){var l=openPanel('s','شرح الأبيات');antarLessons(l)};
+openSharh=function(){var l=openPanel('s','شرح الأبيات صوتي');antarLessons(l)};
 if(SHARH_ENABLED){var st2=document.getElementById('jz-hide');if(st2)st2.remove()}
 function stopT(){try{if(GA)GA.pause()}catch(e){}}
 
@@ -1086,24 +1086,40 @@ setTimeout(function(){var g=document.getElementById('spgo');if(g)g.click()},0);
 })();
 </script><script id="antar-sh">(function(){
 var LS=[["jazariyya_dars14","مخرج الجوف","pka7Pm3wvOA"],["jazariyya_dars15","مخرج الحلق","r7u-IlShu-s"],["jazariyya_dars16","مخرج اللسان: القاف والكاف","YGxwL-0-FcU"],["jazariyya_dars17","وسط اللسان: الجيم والشين والياء","djLvfhw10FM"],["jazariyya_dars18","حرف الضاد","lhG0f4IxUSM"],["jazariyya_dars19","حرف اللام","w4k_Rl_V-pQ"],["jazariyya_dars20","الراء والنون","2ux5UJjnzm4"],["jazariyya_dars21","النطعية د ت ط","i3fnc3rKtG4"],["jazariyya_dars22","الصفير والأسلية ص ز س","75cTlYE1_ow"],["jazariyya_dars23","اللثوية","4A8d-OwjsqE"],["jazariyya_dars24","مخارج الحروف","mjkabGCm0CU"],["jazariyya_dars25","الواو والباء والميم","CveJOuYsAxA"],["jazariyya_sifat27","صفات الحروف","Xz9kxAEZjEk"],["jazariyya_sifat_shidda","صفة الشدة","S15DMB_6Rxw"],["jazariyya_sifat_bayniyya","صفة البينية","gQ-0jGH8I3g"],["jazariyya_tafkhim","مراتب التفخيم","1jZ5pAo6fAU"],["jazariyya_waqf_intro","جمال الوقف والابتداء (مقطع قصير)","ST0qE418hRM"],["tuhfa_mudud01","مد التمكين (المد الطبيعي)","acnkybV3LpY"],["tuhfa_mudud02","مد اللين","lMtv8CGaA5o"],["tuhfa_mudud03","مد الفرق ووجهي المد والتسهيل","iUgU4mxgzwc"]],BASE='/antar/',IDX=null,AU=null,cur=null,pi=0,rows={};
-function ld(){return IDX?Promise.resolve(IDX):fetch(BASE+'index.json').then(function(r){return r.json()}).then(function(j){IDX=j;return j})}
-function mark(){for(var k in rows){var on=k===cur&&AU&&!AU.paused;rows[k].b.textContent=on?'⏸':'▶';rows[k].r.classList.toggle('on',k===cur)}}
-function playPart(){var p=IDX[cur];if(!p||pi>=p.length){cur=null;mark();return}AU.src=BASE+p[pi];AU.play().catch(function(){try{toast('تعذر تشغيل الدرس، تأكد من الاتصال')}catch(e){}});mark()}
+var DUR=null,RATE=1,pend=null,drag=false;try{var _r=parseFloat(localStorage.getItem('antar_rate'));if(_r>=0.5&&_r<=2)RATE=_r}catch(e){}
+function ld(){if(IDX)return Promise.resolve(IDX);return fetch(BASE+'index.json').then(function(r){return r.json()}).then(function(j){IDX=j;return fetch(BASE+'dur.json').then(function(r){return r.json()}).then(function(d){DUR=d}).catch(function(){DUR=null}).then(function(){return j})})}
+function fm(t){t=Math.max(0,Math.floor(t||0));var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function tot(k){var d=DUR&&DUR[k];if(!d)return 0;var s=0;for(var i=0;i<d.length;i++)s+=d[i]||0;return s}
+function pos(){var d=DUR&&DUR[cur],s=0;if(d)for(var i=0;i<pi&&i<d.length;i++)s+=d[i]||0;return s+(AU?(AU.currentTime||0):0)}
+function upd(){var o=rows[cur];if(!o||!o.sl)return;var T=tot(cur),p=pos();if(!drag&&T)o.sl.value=Math.min(1000,p/T*1000);o.tm.textContent=fm(drag&&T?o.sl.value/1000*T:p)+' / '+(T?fm(T):'--:--')}
+function mark(){for(var k in rows){var on=k===cur&&AU&&!AU.paused;rows[k].b.textContent=on?'⏸':'▶';rows[k].r.classList.toggle('on',k===cur);rows[k].bar.style.display=k===cur?'flex':'none'}upd()}
+function setRate(){if(!AU)return;try{AU.defaultPlaybackRate=RATE;AU.playbackRate=RATE;AU.preservesPitch=true;AU.webkitPreservesPitch=true;AU.mozPreservesPitch=true}catch(e){}}
+function playPart(go){var p=IDX[cur];if(!p||pi>=p.length){cur=null;mark();return}AU.src=BASE+p[pi];setRate();if(go!==false)AU.play().catch(function(){try{toast('تعذر تشغيل الدرس، تأكد من الاتصال')}catch(e){}});mark()}
+function seekTo(sec){var d=DUR&&DUR[cur];if(!d||!IDX||!IDX[cur])return;var s=0,i=0;for(;i<d.length-1;i++){if(sec<s+(d[i]||0))break;s+=d[i]||0}var off=Math.max(0,sec-s),was=!AU.paused;if(i===pi&&AU.src){AU.currentTime=off;upd();return}pi=i;pend=off;playPart(was)}
 function toggle(k){
- if(!AU){AU=new Audio();AU.preload='none';AU.addEventListener('ended',function(){pi++;playPart()});AU.addEventListener('pause',mark);AU.addEventListener('play',mark)}
+ if(!AU){AU=new Audio();AU.preload='none';AU.addEventListener('ended',function(){pi++;pend=null;playPart(true)});AU.addEventListener('pause',mark);AU.addEventListener('play',mark);AU.addEventListener('timeupdate',upd);AU.addEventListener('loadedmetadata',function(){setRate();if(pend!=null){try{AU.currentTime=pend}catch(e){}pend=null}upd()})}
  if(cur===k){if(AU.paused)AU.play();else AU.pause();return}
  try{if(typeof GA!=='undefined')GA.pause()}catch(e){}
  try{if(typeof SA!=='undefined'&&SA.pause)SA.pause()}catch(e){}
- ld().then(function(){cur=k;pi=0;playPart()}).catch(function(){try{toast('تعذر تحميل الدروس، تأكد من الاتصال')}catch(e){}})}
+ try{if(typeof sStop==='function')sStop()}catch(e){}
+ ld().then(function(){cur=k;pi=0;pend=null;playPart(true)}).catch(function(){try{toast('تعذر تحميل الدروس، تأكد من الاتصال')}catch(e){}})}
 window.antarLessons=function(l){
  rows={};var h=document.createElement('div');h.className='shs';h.textContent='دروس الشيخ فارس عنتر بصوته (١٧ درساً + ٣ دروس مد مشتركة)';l.appendChild(h);
  var w=document.createElement('div');w.className='shl';w.style.cssText='display:flex;flex-direction:column;gap:8px;width:100%';
- LS.forEach(function(x){var r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)';
+ LS.forEach(function(x){var r=document.createElement('div');r.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)';
   var b=document.createElement('button');b.type='button';b.textContent='▶';b.style.cssText='flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--accent);font-size:18px;cursor:pointer';b.onclick=function(){toggle(x[0])};
   var t=document.createElement('div');t.style.cssText='flex:1;font-size:16px;line-height:1.6';t.textContent=x[1];
   var a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+x[2];a.target='_blank';a.rel='noopener';a.textContent='يوتيوب';a.style.cssText='flex:0 0 auto;font-size:13px;opacity:.8';
-  r.appendChild(b);r.appendChild(t);r.appendChild(a);w.appendChild(r);rows[x[0]]={r:r,b:b}});
+  var bar=document.createElement('div');bar.style.cssText='display:none;flex-basis:100%;align-items:center;gap:8px;direction:ltr';
+  var sl=document.createElement('input');sl.type='range';sl.min=0;sl.max=1000;sl.value=0;sl.style.cssText='flex:1;min-width:0';sl.setAttribute('aria-label','موضع الدرس');
+  sl.addEventListener('pointerdown',function(){drag=true});sl.addEventListener('input',function(){drag=true;upd()});sl.addEventListener('change',function(){var T=tot(x[0]);if(T)seekTo(sl.value/1000*T);drag=false;upd()});sl.addEventListener('pointerup',function(){setTimeout(function(){drag=false},0)});
+  var tm=document.createElement('span');tm.style.cssText='font-size:13px;min-width:92px;text-align:center';tm.textContent='0:00 / --:--';
+  var sp=document.createElement('select');sp.setAttribute('aria-label','السرعة');sp.style.cssText='font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)';[[0.75,'٠٫٧٥×'],[1,'١×'],[1.25,'١٫٢٥×'],[1.5,'١٫٥×'],[2,'٢×']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(o[0]===RATE)op.selected=true;sp.appendChild(op)});
+  sp.onchange=function(){RATE=parseFloat(sp.value);try{localStorage.setItem('antar_rate',RATE)}catch(e){}setRate();for(var q in rows)rows[q].sp.value=RATE};
+  bar.appendChild(sl);bar.appendChild(tm);bar.appendChild(sp);
+  r.appendChild(b);r.appendChild(t);r.appendChild(a);r.appendChild(bar);w.appendChild(r);rows[x[0]]={r:r,b:b,bar:bar,sl:sl,tm:tm,sp:sp}});
  l.appendChild(w);mark()};
+
 })();</script><script id="th-js">(function(){var P='jaz',TH=[['light','فاتح','#faf7f2'],['dark','داكن','#12171a'],['black','أسود','#000'],['warm','دافئ','#17120e']];
 function cur(){var c=document.documentElement.classList;if(!c.contains('dark'))return 'light';return c.contains('th-black')?'black':c.contains('th-warm')?'warm':'dark'}
 function apply(t,sv){var h=document.documentElement;h.classList.remove('th-black','th-warm');if(t==='black')h.classList.add('th-black');if(t==='warm')h.classList.add('th-warm');
