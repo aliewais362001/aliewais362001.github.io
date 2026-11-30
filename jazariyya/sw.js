@@ -1,5 +1,5 @@
-const C='jaz-v2';
-const FILES=['/jazariyya/','/jazariyya/index.html','/jazariyya/1-ghamdi.mp3','/3-kids-192.png','/4-kids-512.png'];
+const C='jaz-v3';
+const FILES=['/jazariyya/','/jazariyya/index.html','/jazariyya/manifest.webmanifest','/jazariyya/1-ghamdi.mp3','/3-kids-192.png','/4-kids-512.png'];
 const OK=u=>u.origin===location.origin&&(u.pathname.startsWith('/jazariyya/')||/^\/[34]-kids/.test(u.pathname));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
