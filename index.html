@@ -178,7 +178,7 @@ main.read .w.gap{color:#9a9184}
 </ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button></div><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div></div>
 <div class="top">
 <h1>تسميع تحفة الأطفال</h1>
-<div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
+<div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg" id="rem">ذكّرني</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
 <div class="meta"><span id="status">متوقف</span><span><label>من <select id="start"></select></label> <label>إلى <select id="end"></select></label></span></div>
 <div class="acts" id="acts"><button class="ghost sm" id="resume" hidden></button><button class="ghost sm" id="rdis" hidden aria-label="إغلاق">✕</button></div>
 <div id="err"></div><div id="diag"></div>
@@ -514,6 +514,21 @@ sel.onchange=rng;sel2.onchange=rng;
 $('typed').oninput=()=>render();
 {const sp=document.getElementById('splash');if(/nosplash/.test(location.search))sp.remove();else{let cl=false;const fin=()=>{if(cl)return;cl=true;window.scrollTo(0,0);[60,200,450].forEach(t=>setTimeout(()=>{if(scrollY>0)window.scrollTo(0,0)},t));sp.classList.add('out');setTimeout(()=>sp.remove(),600)};document.getElementById('spgo').onclick=fin}}
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true;dip=null});$('inst').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(x){}dip=null;$('inst').hidden=true};
+// daily reminder (web push, 8pm device-local)
+var REMURL='https://tuhfa-reminder.aliewais362001.workers.dev',REMPUB='BAFAhYaK3bITsP35_MwPGs_QoMqxe7uXsfL4TqFWUQm8mF4FSrXkcj0hF_T5LCnKSmdYzqvFbjY74eK38NnerY8',REMAPP='tuhfa',REMLS='remOn';
+function remB64(s){var b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function remGet(){try{return localStorage.getItem(REMLS)==='1'}catch(e){return false}}
+async function remGo(on){
+ var reg=await navigator.serviceWorker.ready;
+ if(!on){var s0=await reg.pushManager.getSubscription();if(s0){try{await fetch(REMURL+'/unsub',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:s0.endpoint})})}catch(e){}await s0.unsubscribe()}return}
+ if(!('Notification' in window)||!('PushManager' in window))throw 0;
+ if((await Notification.requestPermission())!=='granted')throw 0;
+ var sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:remB64(REMPUB)});
+ var r=await fetch(REMURL+'/sub',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sub:sub,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'),app:REMAPP})});if(!r.ok)throw 0;
+}
+function remSet(){var b=$('rem');if(!b)return;b.classList.toggle('on',remGet())}
+$('rem').onclick=async function(){var b=this;b.disabled=true;try{var on=!remGet();await remGo(on);try{localStorage.setItem(REMLS,on?'1':'0')}catch(e){}}catch(e){}remSet();b.disabled=false};
+remSet();
 if('serviceWorker' in navigator){const hadC=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadC||rl)return;rl=true;const t=setInterval(()=>{try{if(!listening&&!want&&!finishing&&$('rv').hidden){clearInterval(t)}}catch(e){}},2500)});addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 if(/debug/.test(location.search))document.body.classList.add('dbg');setBtn();render();updActs();dg('SR='+(SR?'yes':'NO')+' https='+isSecureContext+' '+((navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)||['?'])[0])+(/; wv\)/.test(navigator.userAgent)?' WEBVIEW':''));
 try{localStorage.removeItem('tuhfa_sy')}catch(x){}try{history.scrollRestoration='manual'}catch(x){}{const top0=()=>{if(scrollY>0)window.scrollTo(0,0)};top0();[0,100,300,700,1200].forEach(t=>setTimeout(top0,t));addEventListener('pageshow',top0);addEventListener('load',top0)}
@@ -1066,9 +1081,9 @@ function show(){var o=document.createElement('div');o.id='chv';o.style.cssText='
 var t=document.createElement('div');t.textContent='اختر ما تريد تسميعه';t.style.cssText='color:#f1d98c;font-size:22px;font-weight:700;margin-bottom:8px';o.appendChild(t);
 function mk(txt,fn){var b=document.createElement('button');b.type='button';b.textContent=txt;b.style.cssText='width:min(88%,320px);padding:18px 12px;border-radius:22px;border:2px solid #d9ad45;background:linear-gradient(180deg,#fffaf0,#f6ecd4);color:#17604a;font:inherit;font-size:22px;font-weight:700;cursor:pointer';b.onclick=fn;o.appendChild(b)}
 mk('تحفة الأطفال',function(){ok=true;o.remove();g.click()});
-mk('المقدمة الجزرية',function(){location.href='/jazariyya/'});
+mk('المقدمة الجزرية',function(){location.href='/jazariyya/?go=1'});
 document.body.appendChild(o)}
-g.addEventListener('click',function(e){if(ok)return;e.stopImmediatePropagation();e.preventDefault();if(!document.getElementById('chv'))show()},true)})();</script><script id="antar-sh">(function(){
+g.addEventListener('click',function(e){if(ok)return;e.stopImmediatePropagation();e.preventDefault();if(!document.getElementById('chv'))show()},true)})();</script><script>if(/[?&]go=1/.test(location.search)){setTimeout(function(){var g=document.getElementById('spgo');if(g)g.click()},0);setTimeout(function(){var c=document.getElementById('chv');if(c){var b=c.querySelectorAll('button');if(b[0])b[0].click()}},80);}</script><script id="antar-sh">(function(){
 var LS=[["tuhfa_dars01","الإظهار الحلقي (افتتاح الدورة)","3Y9fwYvN6Rs"],["tuhfa_dars02","الإدغام بغنة","n5NFXXbLlA0"],["tuhfa_dars03","الإدغام بغير غنة","DrMXNH_4Dac"],["tuhfa_dars04","الإقلاب","dql3XhNBaZg"],["tuhfa_dars05","الإخفاء الحقيقي مع الحروف المفخمة","-gR15qzJ0Zg"],["tuhfa_dars06","الإخفاء الحقيقي مع الحروف المرققة","CRMDUsIxDtQ"],["tuhfa_dars07","الميم والنون المشددتين واللحن الجلي","QhfCy7Jgj2w"],["tuhfa_dars08","الإخفاء الشفوي (أحكام الميم الساكنة)","NE2cc2NxO0E"],["tuhfa_dars09","مراتب الغنن","Fhs_uau8Whs"],["tuhfa_dars10","زمن الغنة الصحيح","Tly0U81qmtU"],["tuhfa_dars11","اللامات السواكن ولام التعريف القمرية","G8YERqMEm_A"],["tuhfa_dars12","اللام الشمسية","zWCe6rs5imw"],["tuhfa_dars13","لام الفعل المظهرة والمدغمة","EKptMJ8IQAU"],["tuhfa_mudud01","مد التمكين (المد الطبيعي)","acnkybV3LpY"],["tuhfa_mudud02","مد اللين","lMtv8CGaA5o"],["tuhfa_mudud03","مد الفرق ووجهي المد والتسهيل","iUgU4mxgzwc"]],BASE='/antar/',IDX=null,AU=null,cur=null,pi=0,rows={};
 var DUR=null,RATE=1,pend=null,drag=false;try{var _r=parseFloat(localStorage.getItem('antar_rate'));if(_r>=0.5&&_r<=2)RATE=_r}catch(e){}
 function ld(){if(IDX)return Promise.resolve(IDX);return fetch(BASE+'index.json').then(function(r){return r.json()}).then(function(j){IDX=j;return fetch(BASE+'dur.json').then(function(r){return r.json()}).then(function(d){DUR=d}).catch(function(){DUR=null}).then(function(){return j})})}
