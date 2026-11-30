@@ -411,13 +411,13 @@ function followScroll(lastW){
 function commit(){const t=text;text='';live=[];if(t){rawLog.push('(مؤقت) '+t);if(rawLog.length>40)rawLog.shift();LOGH=true;base=apply(base,t.split(/\s+/));LOGH=false;if(base.rw)hw=null}else base=copy(st)}
 let lastAct=Date.now(),rs2=[];
 function killRec(){if(rec){const o=rec;rec=null;o.onresult=o.onend=o.onerror=o.onstart=o.onaudiostart=o.onspeechstart=null;try{o.abort()}catch(e){}}}
-setInterval(()=>{if(listening&&want&&Date.now()-lastAct>20000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
+setInterval(()=>{if(listening&&want&&Date.now()-lastAct>60000){dg('watchdog-restart');lastAct=Date.now();try{begin()}catch(x){}}},4000);
 var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
  if(stN>=4&&now-stT>=8000&&base.ptr<WORDS.length&&WORDS[base.ptr].h!==2){var k=base.ptr;base.mis[k]=1;base.rev[k]=0;base.ptr=k+1;dg('stall-skip');stSig=base.ptr+':'+(base.hn||0)+':'+rv;stT=now;stN=0}}
-var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>10000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
+var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
   if(/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Telegram/i.test(navigator.userAgent))dg('in-app-browser?');
@@ -442,19 +442,19 @@ r.lang='ar-SA';r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
     }
     text=s.trim();live=text.split(/\s+/);render();
   };
-  r.onstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('start');stat('الميكروفون يعمل، تكلّم الآن');wdClear();wd=setTimeout(()=>{if(listening&&want){stat('لا أسمع شيئاً. تأكد أن الميكروفون مسموح لكروم من القفل بجانب العنوان ثم الأذونات. بديل: اكتب بميكروفون لوحة المفاتيح في خانة الكتابة أسفل الصفحة');dg('silent9s');try{navigator.mediaDevices.getUserMedia({audio:true}).then(m=>{m.getTracks().forEach(t=>t.stop());dg('mic-permission-ok')}).catch(e=>dg('mic-'+(e&&e.name)))}catch(x){dg('no-getUserMedia')}}},9000)};
+  r.onstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('start');wdClear();wd=setTimeout(()=>{if(listening&&want){dg('silent9s');try{navigator.mediaDevices.getUserMedia({audio:true}).then(m=>{m.getTracks().forEach(t=>t.stop());dg('mic-permission-ok')}).catch(e=>dg('mic-'+(e&&e.name)))}catch(x){dg('no-getUserMedia')}}},9000)};
   r.onaudiostart=()=>{if(r!==rec)return;lastAct=Date.now();dg('audio');wdClear()};r.onspeechstart=()=>{if(r!==rec)return;lastAct=Date.now();dg('speech');wdClear();if(statMode){$('err').textContent='';statMode=false}};
   r.onerror=e=>{if(r!==rec)return;lastAct=Date.now();wdClear();dg('error:'+e.error);if(e.error==='network')stat('التعرف على الصوت يحتاج إنترنت');if(e.error==='audio-capture')stat('لا يوجد ميكروفون متاح');if(e.error==='language-not-supported')stat('اللغة العربية غير مدعومة في هذا المتصفح');
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;listening=false;setBtn();$('err').textContent='الميكروفون غير مسموح. اسمح به من إعدادات المتصفح ثم جرّب.'}
     else if(e.error!=='no-speech'&&e.error!=='aborted')$('err').textContent='خطأ في التعرف على الصوت: '+e.error;
   };
-  r.onend=()=>{if(r!==rec)return;lastAct=Date.now();dg('end');commit();render();if(want){const n=Date.now();try{rsLog.push(WORDS[Math.min(st.ptr,WORDS.length-1)].v+1)}catch(x){}rs2=rs2.filter(t=>n-t<8000);rs2.push(n);if(rs2.length>8){want=false;listening=false;setBtn();stat('الميكروفون يتوقف باستمرار. أعد المحاولة أو افتح الصفحة في كروم');return}setTimeout(()=>{if(want&&r===rec){try{begin()}catch(x){listening=false;setBtn()}}},120)}else{listening=false;setBtn()}};
+  r.onend=()=>{if(r!==rec)return;lastAct=Date.now();dg('end');commit();render();if(want){const n=Date.now();try{rsLog.push(WORDS[Math.min(st.ptr,WORDS.length-1)].v+1)}catch(x){}rs2=rs2.filter(t=>n-t<8000);rs2.push(n);if(rs2.length>8){want=false;listening=false;setBtn();stat('');return}setTimeout(()=>{if(want&&r===rec){try{begin()}catch(x){listening=false;setBtn()}}},120)}else{listening=false;setBtn()}};
   rec=r;want=true;consumed=0;hw=null;
   try{r.start();listening=true;document.body.classList.remove('started')}catch(x){$('err').textContent='تعذر تشغيل الميكروفون';want=false;listening=false}
   setBtn();
 }
 function freshStart(ns){hintV=-1;hp=-1;hw=null;peekV=-1;live=[];text='';$('typed').value='';base=fresh(startV-1);$('rv').hidden=true;bookOpen=false;$('err').textContent='';statMode=false;if(!ns)for(const k in built){built[k].remove();delete built[k]}lastKey='';target=null;cancelAnimationFrame(raf);raf=0;render();if(!ns)scrollStart()}
-function stop(review){if(review===true){try{recordLevels()}catch(e){}misLog=redList();try{localStorage.setItem('jaz_mis',JSON.stringify(misLog));const hm={};misLog.forEach(i=>{if(hMap[i])hm[i]=hMap[i]});hMap=hm;localStorage.setItem('jaz_mish',JSON.stringify(hm));localStorage.setItem('jaz_raw',JSON.stringify(rawLog))}catch(x){}concealAll=true;for(let i=0;i<WORDS.length;i++)cc[i]=1}wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}killRec();commit();listening=false;setBtn();render();save();if(review===true){const n=misLog.length;toast(n?'توقف التسميع. '+n+' كلمات في زر الأخطاء':'توقف التسميع')}if(review===true)try{postStop()}catch(e){}if(review===true&&khatma){khatma=false;setTimeout(()=>{try{openKhatma()}catch(e){}},500)}updActs()}
+function stop(review){if(review===true){try{recordLevels()}catch(e){}misLog=redList();try{localStorage.setItem('jaz_mis',JSON.stringify(misLog));const hm={};misLog.forEach(i=>{if(hMap[i])hm[i]=hMap[i]});hMap=hm;localStorage.setItem('jaz_mish',JSON.stringify(hm));localStorage.setItem('jaz_raw',JSON.stringify(rawLog))}catch(x){}concealAll=true;for(let i=0;i<WORDS.length;i++)cc[i]=1}wdClear();if(statMode){$('err').textContent='';statMode=false}want=false;try{rec&&rec.stop()}catch(x){}killRec();commit();listening=false;setBtn();render();save();if(review===true){const n=misLog.length;if(n)toast(n+' كلمات في زر الأخطاء')}if(review===true)try{postStop()}catch(e){}if(review===true&&khatma){khatma=false;setTimeout(()=>{try{openKhatma()}catch(e){}},500)}updActs()}
 let svT=0;function saveSoon(){if(svT)return;svT=setTimeout(()=>{svT=0;save()},3000)}
 function save(){try{const r=[],m=[];for(let i=0;i<WORDS.length;i++){if(st.rev[i])r.push(i);else if(st.mis[i])m.push(i)}localStorage.setItem('jaz7',JSON.stringify({s:startV,e:endV,p:st.ptr,r,m}))}catch(x){}}
 function loadSaved(){try{const o=JSON.parse(localStorage.getItem('jaz7')||'null');return o&&o.p>(VS[o.s-1]||0)&&o.p<(VS[o.e]??WORDS.length)?o:null}catch(x){return null}}
