@@ -1051,7 +1051,7 @@ function ghCard(l){var c=document.createElement('div');c.className='ghc';c.style
  l.appendChild(c);upd()}
 
 var SHARH_ENABLED=false; /* flip to true only when real approved sharh audio+text exist; SHR/EXB slots are ready and empty */
-openSharh=function(){var l=openPanel('s','شرح الأبيات');var s=document.createElement('div');s.className='scs';s.style.flexBasis='100%';s.textContent='الشرح سيضاف قريباً بصوت رجل بعد اعتماد المصدر';l.appendChild(s)};
+openSharh=function(){var l=openPanel('s','شرح الأبيات');antarLessons(l)};
 if(SHARH_ENABLED){var st2=document.getElementById('jz-hide');if(st2)st2.remove()}
 function stopT(){try{if(GA)GA.pause()}catch(e){}}
 openListen=function(){var l=openPanel('l','استماع');ghCard(l);
@@ -1061,4 +1061,24 @@ contStart=function(){if(listening){toast('أوقف التسميع أولاً');r
 sStop=function(){stopT()};
 setTimeout(function(){var g=document.getElementById('spgo');if(g)g.click()},0);
 })();
-</script></body></html>
+</script><script id="antar-sh">(function(){
+var LS=[["jazariyya_dars14","مخرج الجوف","pka7Pm3wvOA"],["jazariyya_dars15","مخرج الحلق","r7u-IlShu-s"],["jazariyya_dars16","مخرج اللسان: القاف والكاف","YGxwL-0-FcU"],["jazariyya_dars17","وسط اللسان: الجيم والشين والياء","djLvfhw10FM"],["jazariyya_dars18","حرف الضاد","lhG0f4IxUSM"],["jazariyya_dars19","حرف اللام","w4k_Rl_V-pQ"],["jazariyya_dars20","الراء والنون","2ux5UJjnzm4"],["jazariyya_dars21","النطعية د ت ط","i3fnc3rKtG4"],["jazariyya_dars22","الصفير والأسلية ص ز س","75cTlYE1_ow"],["jazariyya_dars23","اللثوية","4A8d-OwjsqE"],["jazariyya_dars24","مخارج الحروف","mjkabGCm0CU"],["jazariyya_dars25","الواو والباء والميم","CveJOuYsAxA"],["jazariyya_sifat27","صفات الحروف","Xz9kxAEZjEk"],["jazariyya_sifat_shidda","صفة الشدة","S15DMB_6Rxw"],["jazariyya_sifat_bayniyya","صفة البينية","gQ-0jGH8I3g"],["jazariyya_tafkhim","مراتب التفخيم","1jZ5pAo6fAU"],["jazariyya_waqf_intro","جمال الوقف والابتداء (مقطع قصير)","ST0qE418hRM"],["tuhfa_mudud01","مد التمكين (المد الطبيعي)","acnkybV3LpY"],["tuhfa_mudud02","مد اللين","lMtv8CGaA5o"],["tuhfa_mudud03","مد الفرق ووجهي المد والتسهيل","iUgU4mxgzwc"]],BASE='/antar/',IDX=null,AU=null,cur=null,pi=0,rows={};
+function ld(){return IDX?Promise.resolve(IDX):fetch(BASE+'index.json').then(function(r){return r.json()}).then(function(j){IDX=j;return j})}
+function mark(){for(var k in rows){var on=k===cur&&AU&&!AU.paused;rows[k].b.textContent=on?'⏸':'▶';rows[k].r.classList.toggle('on',k===cur)}}
+function playPart(){var p=IDX[cur];if(!p||pi>=p.length){cur=null;mark();return}AU.src=BASE+p[pi];AU.play().catch(function(){try{toast('تعذر تشغيل الدرس، تأكد من الاتصال')}catch(e){}});mark()}
+function toggle(k){
+ if(!AU){AU=new Audio();AU.preload='none';AU.addEventListener('ended',function(){pi++;playPart()});AU.addEventListener('pause',mark);AU.addEventListener('play',mark)}
+ if(cur===k){if(AU.paused)AU.play();else AU.pause();return}
+ try{if(typeof GA!=='undefined')GA.pause()}catch(e){}
+ try{if(typeof SA!=='undefined'&&SA.pause)SA.pause()}catch(e){}
+ ld().then(function(){cur=k;pi=0;playPart()}).catch(function(){try{toast('تعذر تحميل الدروس، تأكد من الاتصال')}catch(e){}})}
+window.antarLessons=function(l){
+ rows={};var h=document.createElement('div');h.className='shs';h.textContent='دروس الشيخ فارس عنتر بصوته (١٧ درساً + ٣ دروس مد مشتركة)';l.appendChild(h);
+ var w=document.createElement('div');w.className='shl';w.style.cssText='display:flex;flex-direction:column;gap:8px;width:100%';
+ LS.forEach(function(x){var r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)';
+  var b=document.createElement('button');b.type='button';b.textContent='▶';b.style.cssText='flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--accent);font-size:18px;cursor:pointer';b.onclick=function(){toggle(x[0])};
+  var t=document.createElement('div');t.style.cssText='flex:1;font-size:16px;line-height:1.6';t.textContent=x[1];
+  var a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+x[2];a.target='_blank';a.rel='noopener';a.textContent='يوتيوب';a.style.cssText='flex:0 0 auto;font-size:13px;opacity:.8';
+  r.appendChild(b);r.appendChild(t);r.appendChild(a);w.appendChild(r);rows[x[0]]={r:r,b:b}});
+ l.appendChild(w);mark()};
+})();</script></body></html>
