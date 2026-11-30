@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7a2338">
-<title>البيت المسلم - على هدي النبي ﷺ</title>
+<title>على هدي النبي ﷺ: بيتنا</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -86,7 +86,7 @@ nav button.on{border-radius:30px 30px 12px 12px}
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,#a63a52 0,#7a2338 55%,#4d1424 100%);color:#fff3d6;transition:opacity .5s;text-align:center;padding:20px}
 #splash.out{opacity:0;pointer-events:none}
 #splash .bs{font-size:22px;color:#d8a13e}
-#splash .nm{font-size:30px;font-weight:700}
+#splash .nm{font-size:26px;font-weight:700}
 #splash .sb{font-size:15px;opacity:.85}
 #splash svg{width:min(78vw,340px);height:auto;animation:sp 1.2s ease-out both}
 @keyframes sp{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
@@ -130,7 +130,7 @@ nav button.on{border-radius:30px 30px 12px 12px}
 <circle cx="204" cy="156" r="11" fill="#efc9a4"/>
 </g>
 </svg>
-<div class="nm">البيت المسلم</div><div class="sb">على هدي النبي ﷺ</div></div>
+<div class="nm">على هدي النبي ﷺ: بيتنا</div></div>
 <div class="hero" id="hero"></div>
 <main id="app"></main>
 <nav id="nav"></nav>
@@ -196,7 +196,7 @@ function lessonCard(l){
 function dayN(){return Math.floor((Date.now()+3*36e5)/864e5)}
 function weekKey(){const d=new Date();const s=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.floor((d-s)/6048e5)}
 let tab="today",sec=null,off=0;
-function hero(){$("#hero").innerHTML=`<div class="top"><div><h1>البيت المسلم</h1><p>على هدي النبي ﷺ في كل شأن البيت</p></div><button class="iconbtn" id="mode" aria-label="الوضع الليلي">${I.moon}</button></div>${HERO}`}
+function hero(){$("#hero").innerHTML=`<div class="top"><div><h1>على هدي النبي ﷺ: بيتنا</h1><p>البيت المسلم في كل شأنه</p></div><button class="iconbtn" id="mode" aria-label="الوضع الليلي">${I.moon}</button></div>${HERO}`}
 function render(){
  const a=$("#app");let h="";
  if(tab==="today"){
