@@ -1,4 +1,4 @@
-<!-- v16-usability-simplification -->
+<!-- v16-usability-simplification-tour -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -121,6 +121,13 @@ details.simp>summary{cursor:pointer;font-weight:700;color:#8a2b43;padding:8px 2p
 #onb .oo button{padding:8px 16px;border-radius:20px;border:1.5px solid #d8a13e;background:#fffaf3;font:inherit;cursor:pointer;font-size:15px}
 #onb .oo button.on{background:#8a2b43;color:#fff;border-color:#8a2b43}
 #onb .skip{display:block;margin:12px auto 0;background:none;border:none;color:#85707a;font:inherit;text-decoration:underline;cursor:pointer}
+#tourOv{position:fixed;inset:0;z-index:9997}
+#tourOv .hl{position:absolute;border:2px solid #d8a13e;border-radius:14px;box-shadow:0 0 0 9999px rgba(25,5,12,.6);pointer-events:none}
+#tourOv .tt{position:fixed;left:16px;right:16px;bottom:86px;background:#fbf3e8;color:#3a2230;border-radius:18px;padding:14px 16px;box-shadow:0 8px 30px #0007;font-size:15.5px;line-height:1.8}
+#tourOv .ttb{display:flex;gap:8px;margin-top:10px;align-items:center}
+#tourOv .ttb #tNx{background:#8a2b43;color:#fff;border:none;border-radius:12px;padding:8px 18px;font:inherit;cursor:pointer}
+#tourOv .ttb #tSk{background:none;border:none;color:#85707a;text-decoration:underline;font:inherit;cursor:pointer;font-size:13px}
+#tourOv .ttp{font-size:12px;color:#85707a;margin-top:6px}
 .lib .ab{float:left}.lb{border:0;background:#f4e6d6;color:#7a2338;border-radius:14px;padding:0 12px;margin-inline-start:6px;font:inherit;font-size:14px;cursor:pointer}.dark .lb{background:#3a2832;color:#f0c9a8}.lh{display:flex;justify-content:space-between;align-items:center}.lib .ab{float:none}
 .orn{height:14px;margin:6px 0;background:radial-gradient(circle,#d8a13e 2px,transparent 3px) center/18px 14px repeat-x;opacity:.7}
 .lib{position:relative;border-radius:26px 26px 18px 18px;box-shadow:0 6px 18px rgba(122,35,56,.08)}
@@ -388,7 +395,19 @@ function onbShow(){const bx=document.getElementById("onb");bx.hidden=false;const
  const Q=[["m","متزوج؟",[["y","متزوج"],["n","لسه"]]],["k","عندك أولاد؟",[["y","عندي"],["n","لسه"]]],["w","مين عايش معاك في البيت؟",[["s","لوحدي"],["f","مع أهلي"],["z","عيلتي"]]]];
  bx.innerHTML=`<div class="bx"><h2>خلّينا نظبطها على بيتك</h2><small style="color:var(--mut)">٣ أسئلة سريعة عشان نرشحلك الأقسام المناسبة. ممكن تتخطاها خالص.</small><div>`+Q.map((q,qi)=>`<div class="qq">${q[1]}</div><div class="oo">${q[2].map(o=>`<button data-ob="${qi}:${o[0]}">${o[1]}</button>`).join("")}</div>`).join("")+`</div><button class="btn big" id="obd" style="margin-top:14px">ابدأ</button><button class="skip" id="obs">تخطَّ هذه الخطوة</button></div>`;
  bx.onclick=e=>{const b=e.target.closest("[data-ob]");if(b){const pr=b.dataset.ob.split(":");a[Q[+pr[0]][0]]=pr[1];b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");return}
- if(e.target.closest("#obd")||e.target.closest("#obs")){const rec=[1];if(a.m==="y")rec.push(2);if(a.k==="y")rec.push(3);if(a.w==="f"||a.w==="z")rec.push(5,6);if(a.w==="s")rec.push(4);sv("onb",{a:a,rec:rec});bx.hidden=true;tab="sections";render();scrollTo(0,0)}}}
+ if(e.target.closest("#obd")||e.target.closest("#obs")){const rec=[1];if(a.m==="y")rec.push(2);if(a.k==="y")rec.push(3);if(a.w==="f"||a.w==="z")rec.push(5,6);if(a.w==="s")rec.push(4);sv("onb",{a:a,rec:rec});bx.hidden=true;tab="sections";render();scrollTo(0,0);if(!ld("tour",null))setTimeout(tourStart,700)}}}
+const TOUR=[["#gq","اسأل بكلامك العادي، زي: ابني بيعاند، وهنطلعلك البطاقة المناسبة على طول"],["#nav [data-t=today]","صفحة اليوم: موقف النهارده من بيت النبي ﷺ، مواعيد الصلاة، ودرسك اليومي"],["#nav [data-t=sections]","هنا أقسام البيت الستة: من أساس البيت لحد حل المشاكل"],["#nav [data-t=adh]","أذكار الصباح والمساء وكل أذكار البيت"],["#nav [data-t=lib]","المكتبة: بطاقات من كتبك، وكل بطاقة بمصدرها الموثق"],["#nav [data-t=more]","العادات والسنن والتذكيرات والمصادر هنا"],["#mode","ومن هنا تغيّر مظهر التطبيق: فاتح، داكن، أسود، أو دافئ"]];
+let tourI=-1;
+function tourStart(){tourI=0;tourStep()}
+function tourEnd(){const o=document.getElementById("tourOv");if(o)o.remove();sv("tour",1);tourI=-1}
+function tourStep(){if(tourI<0)return;if(tourI>=TOUR.length){tourEnd();return}
+ let o=document.getElementById("tourOv");if(!o){o=document.createElement("div");o.id="tourOv";document.body.appendChild(o)}
+ const st=TOUR[tourI],el=document.querySelector(st[0]);
+ if(!el){tourI++;tourStep();return}
+ el.scrollIntoView({block:"center"});
+ setTimeout(()=>{if(tourI<0)return;const r=el.getBoundingClientRect();
+ o.innerHTML=`<div class="hl" style="top:${r.top-6}px;left:${r.left-6}px;width:${r.width+12}px;height:${r.height+12}px"></div><div class="tt"><div>${st[1]}</div><div class="ttb"><button id="tNx">${tourI===TOUR.length-1?"تمام، فهمت":"التالي"}</button><button id="tSk">تخطي الجولة</button></div><div class="ttp">${(tourI+1).toLocaleString("ar-EG")} من ${TOUR.length.toLocaleString("ar-EG")}</div></div>`;
+ o.querySelector("#tNx").onclick=()=>{tourI++;tourStep()};o.querySelector("#tSk").onclick=tourEnd},380)}
 function hero(){$("#hero").innerHTML=`<div class="top"><div><h1>على هدي النبي ﷺ: بيتنا</h1><p>البيت المسلم في كل شأنه</p></div><button class="iconbtn" id="mode" aria-label="الوضع الليلي">${I.moon}</button></div>${HERO}`}
 function render(){
  const a=$("#app");let h="";
@@ -424,7 +443,7 @@ function render(){
  if(tab==="src"){
   h+=`<h3>المصادر والتوثيق</h3><div class="card"><p>كل آية وحديث في التطبيق قورن بنصه في مصدره: القرآن من quran.com، والأحاديث من sunnah.com، وفي كل درس رقم الحديث ودرجته ورابط المصدر.</p><p>الأذكار: النصوص من «حصن المسلم»، وكل ذكر تحققنا من مصدره ودرجته (sunnah.com والدرر السنية) ووضعنا الرابط معه. المواقيت: من aladhan.com بطريقة حساب تتبع البلد الذي تختاره (أم القرى للسعودية والخليج، الهيئة المصرية لمصر، ISNA لأمريكا الشمالية، رابطة العالم الإسلامي لمعظم البلدان)، مع حساب فلكي محلي احتياطي لبريدة عند انقطاع الاتصال.</p><p>وجدنا أخطاء في ٥ دروس من النسخة الأولى (في اللفظ أو نسبة الحديث) وتحسينات في دروس أخرى، وتم تصحيحها كلها.</p><div class="review">${I.warn}<span>المراجعة النهائية لعالم، والتطبيق لا يغني عنها.</span></div><a class="btn big" href="evidence.html">قائمة الأدلة كاملة، درسا درسا</a></div>`;
  }
- if(tab==="more"){h+=`<h3>المزيد من التطبيق</h3>`+[["habits","check","العادات","عادات البيت الأسبوعية: أضئ نوافذ بيتك"],["sun","sun","سنن النبي ﷺ","ما ثبت أنه ﷺ كان يفعله، بالنص والمصدر"],["rem","bell","التذكيرات","الإشعارات ومواعيد الأذكار"],["src","shield","المصادر والتوثيق","كيف تحققنا من كل آية وحديث"]].map(x=>`<button class="sec" data-t="${x[0]}"><span class="thumb">${I[x[1]]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join("")}
+ if(tab==="more"){h+=`<h3>المزيد من التطبيق</h3>`+[["habits","check","العادات","عادات البيت الأسبوعية: أضئ نوافذ بيتك"],["sun","sun","سنن النبي ﷺ","ما ثبت أنه ﷺ كان يفعله، بالنص والمصدر"],["rem","bell","التذكيرات","الإشعارات ومواعيد الأذكار"],["src","shield","المصادر والتوثيق","كيف تحققنا من كل آية وحديث"]].map(x=>`<button class="sec" data-t="${x[0]}"><span class="thumb">${I[x[1]]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join("")+`<button class="btn" id="tourR" style="margin-top:10px">إعادة الجولة التعريفية</button>`}
  if(tab==="adh"){h+=adhHTML()}
  if(tab==="lib"){h+=libHTML()}
  if(tab==="sun"){h+=sunHTML()}
@@ -441,6 +460,7 @@ let thF=null;function closeTh(){const o=document.getElementById("thm");if(o)o.re
 function openTh(b){closeTh();const r=b.getBoundingClientRect(),o=document.createElement("div");o.id="thm";o.style.top=(r.bottom+6)+"px";o.style.left=Math.max(8,r.left)+"px";const c=curTh();TH.forEach(x=>{const q=document.createElement("button");q.type="button";if(x[0]===c)q.className="on";const d=document.createElement("i");d.style.background=x[2];q.appendChild(d);q.appendChild(document.createTextNode(x[1]));q.onclick=e=>{e.stopPropagation();applyTh(x[0],true);closeTh()};o.appendChild(q)});document.body.appendChild(o);setTimeout(()=>{thF=function(e){if(!o.contains(e.target)&&!e.target.closest("#mode"))closeTh()};document.addEventListener("click",thF)},0)}
 document.addEventListener("click",e=>{
  if(e.target.closest("#mode")){e.stopPropagation();if(document.getElementById("thm"))closeTh();else openTh(e.target.closest("#mode"));return}
+ if(e.target.closest("#tourR")){tab="today";render();scrollTo(0,0);setTimeout(tourStart,600);return}
  const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;sec=null;render();scrollTo(0,0);return}
  const s=e.target.closest("[data-s]");if(s){sec=+s.dataset.s;render();scrollTo(0,0);return}
  if(e.target.closest("#bk")){sec=null;render();return}
@@ -453,6 +473,7 @@ document.addEventListener("change",e=>{
 });
 {const th=ld("theme",null);const dk=ld("dark",null);applyTh(th||(dk===null?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(dk?"dark":"light")),false)}
 if(!ld("onb",null))setTimeout(onbShow,2400)
+else if(!ld("tour",null))setTimeout(tourStart,2200)
 /* prayer-time alerts: only while the page is open; sound needs a prior user tap (autoplay rules) */
 let AZN={url:"https://download.tvquran.com/download/TvQuran.com__Athan/TvQuran.com__08.athan.mp3",ok:true}; /* adhan: Sheikh Nasser Al-Qatami, official selection on tvquran.com */
 document.addEventListener("pointerdown",()=>{try{if(AZN&&AZN.ok){const a=new Audio(AZN.url);a.play().then(()=>{a.pause();a.currentTime=0}).catch(()=>{})}}catch(e){}},{once:true});
