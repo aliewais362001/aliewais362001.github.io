@@ -214,6 +214,21 @@ function ptFetch(){const P=place();const key="pt-"+new Date().toISOString().slic
   try{localStorage.setItem(key,JSON.stringify(PTAPI))}catch(e){}
   if(tab==="today"||tab==="rem")render()}).catch(()=>{})}
 ptFetch();
+let GEO_TRIED=false;
+function locateNow(onErr){navigator.geolocation.getCurrentPosition(pos=>{
+ const lat=pos.coords.latitude,lon=pos.coords.longitude;
+ fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat+"&longitude="+lon+"&localityLanguage=ar").then(r=>r.json()).then(g=>{
+  const cc=(g.countryCode||"").toUpperCase(),c=PLACES.find(x=>x[0]===cc);
+  const ar=c?c[1]:(g.countryName||""),en=c?c[2]:(g.countryName||""),m=c?c[3]:3;
+  const city=g.city||g.locality||g.principalSubdivision||"";
+  sv("place",{cc:cc||"ZZ",ar:ar,en:en,m:m,lat:lat,lon:lon,label:(city?city+"، ":"")+ar+" (موقع جهازك)"});
+  PTAPI=null;ptFetch();render();
+ }).catch(()=>{sv("place",{cc:"ZZ",ar:"",en:"",m:3,lat:lat,lon:lon,label:"موقع جهازك"});PTAPI=null;ptFetch();render()});
+},()=>{if(onErr)onErr()},{timeout:8000,maximumAge:600000})}
+function autoLocate(){if(GEO_TRIED||!navigator.geolocation||!navigator.onLine)return;GEO_TRIED=true;
+ const go=()=>locateNow(null);
+ if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(r=>{if(r.state!=="denied")go()}).catch(()=>go())}else go()}
+autoLocate();
 function ptGet(){if(PTAPI)return PTAPI;const P=place();if(P.cc==="SA"&&!P.lat)return ptToday();return{fajr:NaN,sunrise:NaN,dhuhr:NaN,asr:NaN,maghrib:NaN,isha:NaN}}
 function ptSrc(){return PTAPI?("المصدر: "+PTSRC):"حساب فلكي محلي بطريقة أم القرى لبريدة (احتياطي عند انقطاع الاتصال)"}
 /* ===== Fajr initiative ===== */
@@ -242,7 +257,7 @@ function ptHTML(){const T=ptGet();const P=place();
  <div id="plp" style="display:none;margin-top:8px">
  <div class="row"><select id="plcc" style="flex:1;padding:8px;border-radius:12px;border:1px solid var(--soft);background:var(--card);color:var(--ink);font-family:inherit">${PLACES.map(c=>`<option value="${c[0]}" ${c[0]===P.cc?"selected":""}>${c[1]}</option>`).join("")}</select><input id="plcity" type="text" placeholder="المدينة" value="${P.lat?"":P.city}" style="flex:1;padding:8px;border-radius:12px;border:1px solid var(--soft);background:var(--card);color:var(--ink);font-family:inherit"></div>
  <div class="row" style="margin-top:6px"><button class="btn" id="plsave" type="button">حفظ المكان</button><button class="btn alt" id="plgeo" type="button">استخدام موقع الجهاز</button></div>
- <small style="color:var(--mut)">طريقة الحساب تتبع البلد: أم القرى للسعودية والخليج، الهيئة المصرية لمصر، ISNA لأمريكا الشمالية، رابطة العالم الإسلامي لمعظم البلدان، جامعة كراتشي لباكستان والهند وبنغلاديش. بريدة هي الافتراضي.</small></div>
+ <small style="color:var(--mut)">يتحدث المكان والمواقيت تلقائيا من موقع جهازك عند كل فتح للتطبيق (بعد إذن المتصفح)، وهذا الاختيار اليدوي احتياطي عند رفض الإذن أو تعذر الموقع. لا يتتبع التطبيق موقعك في الخلفية، والتحديث يحصل فقط وأنت فاتح التطبيق. طريقة الحساب تتبع البلد: أم القرى للسعودية والخليج، الهيئة المصرية لمصر، ISNA لأمريكا الشمالية، رابطة العالم الإسلامي لمعظم البلدان، جامعة كراتشي لباكستان والهند وبنغلاديش. بريدة هي الافتراضي.</small></div>
  <div class="pt">${names.map(n=>`<div><b>${fmtT(T[n[0]])}</b>${n[1]}</div>`).join("")}</div>
  <div class="pts">${ptSrc()} · أذكار الصباح بعد الفجر، أذكار المساء بعد العصر بساعتين (${fmtT(T.asr+2)})، أذكار النوم 10:30 م · صوت الأذان: الشيخ ناصر القطامي (tvquran.com).</div></div>`}
 /* ===== adhkar tab ===== */
@@ -324,8 +339,7 @@ document.addEventListener("click",e=>{const ad=e.target.closest("[data-adh]");if
 document.addEventListener("click",e=>{
  const pb=e.target.closest("#plb");if(pb){const p=document.getElementById("plp");p.style.display=p.style.display==="none"?"":"none";return}
  const ps=e.target.closest("#plsave");if(ps){const cc=document.getElementById("plcc").value,c=PLACES.find(x=>x[0]===cc),city=document.getElementById("plcity").value.trim()||c[1];sv("place",{cc:c[0],ar:c[1],en:c[2],m:c[3],city:city,label:city+"، "+c[1]});PTAPI=null;ptFetch();render();return}
- const pg=e.target.closest("#plgeo");if(pg){if(!navigator.geolocation){pg.textContent="الموقع غير متاح على هذا الجهاز";return}pg.textContent="جارٍ تحديد الموقع...";
-  navigator.geolocation.getCurrentPosition(pos=>{const cc=document.getElementById("plcc").value,c=PLACES.find(x=>x[0]===cc);sv("place",{cc:c[0],ar:c[1],en:c[2],m:c[3],lat:pos.coords.latitude,lon:pos.coords.longitude,label:"موقع الجهاز: "+c[1]});PTAPI=null;ptFetch();render()},err=>{pg.textContent="تعذّر تحديد الموقع، اختر البلد والمدينة يدويا"},{timeout:10000});return}
+ const pg=e.target.closest("#plgeo");if(pg){if(!navigator.geolocation){pg.textContent="الموقع غير متاح على هذا الجهاز";return}pg.textContent="جارٍ تحديد الموقع...";locateNow(err=>{pg.textContent="تعذّر تحديد الموقع، اختر البلد والمدينة يدويا"});return}
 });
 document.addEventListener("input",e=>{if(e.target.id==="lq"){const v=e.target.value.trim();document.querySelectorAll(".lib").forEach(c=>{c.style.display=!v||c.dataset.s.includes(v)?"":"none"})}});
 function icon(k){return I[k]}
@@ -410,4 +424,4 @@ hero();render();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
 <script>(function(){var s=document.getElementById("splash");if(/nosplash/.test(location.search)){s.remove();return}setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},600)},1800)})()</script></body>
-           </html>
+ </html>
