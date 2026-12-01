@@ -620,7 +620,16 @@ const SXI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function srcify(){document.querySelectorAll("#app .src, #app .lib .m").forEach(el=>{if(el.dataset.sx)return;el.dataset.sx="1";const txt=(el.innerText||"").trim();if(txt.length<30)return;const nr=(txt.match(/عن\s[^\.،·\n:]{2,40}/)||[""])[0].trim(),bk=(txt.match(/صحيح البخاري|صحيح مسلم|سنن أبي داود|جامع الترمذي|سنن النسائي|سنن ابن ماجه|مسند أحمد|سورة [^\s،·]+|معالم السنة النبوية/)||[""])[0],num=(txt.match(/(?:^|\D)(\d{2,5})(?:\D|$)/)||[])[1]||"";const full=el.innerHTML;const hit=num&&tab!=="lib"?LIB.findIndex(x=>(x.ref||"").indexOf(num)>-1):-1;el.innerHTML='<span class="sxs">'+[bk,nr].filter(Boolean).join(" · ")+'</span><button class="sxb" aria-label="المصدر" title="المصدر">'+SXI+'</button><div class="sxf" hidden>'+full+(hit>-1?'<br><a class="sxo" data-sxq="'+num+'">افتح في المصادر ›</a>':'')+'</div>'})}
 document.addEventListener("click",e=>{const b=e.target.closest(".sxb");if(b){e.stopPropagation();const f=b.parentElement.querySelector(".sxf");if(f)f.hidden=!f.hidden;return}const o=e.target.closest("[data-sxq]");if(o){e.preventDefault();e.stopPropagation();tab="lib";lf=null;lq=o.dataset.sxq;render();scrollTo(0,0)}},true);
 {const _r=render;render=function(){_r.apply(this,arguments);try{srcify()}catch(e){}}}
-hero();render();
+/* NAV: keep place on back / reload / kill */
+const NV=()=>({tab:tab,sec:sec,off:off,adh:adh,hch:hch,lf:lf,lq:lq,lsec:lsec,sf:sf,PG:JSON.parse(JSON.stringify(PG||{}))});
+const NSET=s=>{tab=s.tab;sec=s.sec;off=s.off;adh=s.adh;hch=s.hch;lf=s.lf;lq=s.lq;lsec=s.lsec;sf=s.sf;Object.keys(PG).forEach(k=>delete PG[k]);Object.assign(PG,s.PG||{})};
+let NLAST="",NREST=false;
+function nsave(){try{const s=NV();s.y=scrollY;s.t=Date.now();localStorage.setItem("hoda_nav",JSON.stringify(s))}catch(e){}}
+{const _r2=render;render=function(){_r2.apply(this,arguments);try{const s=NV(),g=JSON.stringify(s);if(g!==NLAST){if(NLAST==="")history.replaceState({n:s},"");else if(!NREST)history.pushState({n:s},"");NLAST=g}NREST=false;nsave()}catch(e){}}}
+addEventListener("popstate",e=>{const s=e.state&&e.state.n;if(!s){history.pushState({n:NV()},"");return}try{NREST=true;NSET(s);render();setTimeout(()=>scrollTo(0,s.y||0),30)}catch(x){}});
+addEventListener("pagehide",nsave);document.addEventListener("visibilitychange",()=>{if(document.hidden)nsave()});let NST=0;addEventListener("scroll",()=>{clearTimeout(NST);NST=setTimeout(nsave,400)},{passive:true});
+try{const sv=JSON.parse(localStorage.getItem("hoda_nav")||"null");if(sv&&Date.now()-sv.t<6*3600e3&&sv.tab){NSET(sv);const sp=document.getElementById("splash");if(sp)sp.style.display="none";window.__resume=sv.y||0}}catch(e){}
+hero();render();if(window.__resume)setTimeout(()=>scrollTo(0,window.__resume),60);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
 <script>(function(){var s=document.getElementById("splash");if(/nosplash/.test(location.search)){s.remove();return}s.addEventListener("click",function(e){if(e.target.closest("#sgo")){s.classList.add("out");setTimeout(function(){s.remove()},600)}})})()</script></body>
