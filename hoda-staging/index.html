@@ -2,9 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">>
 <meta name="theme-color" content="#7a2338">
-<meta name="robots" content="noindex,nofollow">
 <title>تجريبي: على هدي النبي ﷺ: بيتنا</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -195,7 +194,7 @@ const PT={lat:26.326,lng:43.975,tz:3,
   for(let k=0;k<2;k++){f=this.ang(jd,18.5,it[0],true);sr=this.ang(jd,0.833,it[1],true);dh=this.mid(jd,it[2]);a=this.asr(jd,it[3]);mg=this.ang(jd,0.833,it[4],false);ish=mg+(this.hijriM(jd)===9?120:90)/60;it=[f,sr,dh,a,mg,mg].map(x=>x/24)}
   const adj=this.tz-this.lng/15;const r={};[["fajr",f],["sunrise",sr],["dhuhr",dh],["asr",a],["maghrib",mg],["isha",ish]].forEach(x=>r[x[0]]=(x[1]+adj+24)%24);return r}};
 const AD9="٠١٢٣٤٥٦٧٨٩";
-function fmtT(x){if(isNaN(x))return"—";let hh=Math.floor(x),mm=Math.round((x-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}const p=hh>=12?"م":"ص";let h12=hh%12;if(h12===0)h12=12;return String(h12).replace(/\d/g,d=>AD9[d])+":"+String(mm).padStart(2,"0").replace(/\d/g,d=>AD9[d])+" "+p}
+function fmtT(x){if(isNaN(x))return"—";let hh=Math.floor(x),mm=Math.round((x-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}const p=hh>=12?"م":"ص";let h12=hh%12;if(h12===0)h12=12;return String(h12)+":"+String(mm).padStart(2,"0")+" "+p}
 function ptToday(){const d=new Date();return PT.day(d.getFullYear(),d.getMonth()+1,d.getDate())}
 let PTAPI=null;
 (function(){const key="pt-"+new Date().toISOString().slice(0,10);try{const c=JSON.parse(localStorage.getItem(key));if(c&&c.fajr!==undefined)PTAPI=c}catch(e){}
@@ -231,13 +230,13 @@ function ptHTML(){const T=ptGet();
  const names=[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">${I.sun} مواقيت الصلاة — بريدة</span></div>
  <div class="pt">${names.map(n=>`<div><b>${fmtT(T[n[0]])}</b>${n[1]}</div>`).join("")}</div>
- <div class="pts">${ptSrc()} · أذكار الصباح بعد الفجر، أذكار المساء بعد العصر بساعتين (${fmtT(T.asr+2)})، أذكار النوم ١٠:٠٠ م.</div></div>`}
+ <div class="pts">${ptSrc()} · أذكار الصباح بعد الفجر، أذكار المساء بعد العصر بساعتين (${fmtT(T.asr+2)})، أذكار النوم 10:00 م.</div></div>`}
 /* ===== adhkar tab ===== */
 let adh="am";
 const ADHT=[["am","أذكار الصباح"],["pm","أذكار المساء"],["sl","أذكار النوم"],["wk","أذكار الاستيقاظ"]];
 function adhList(k){if(k==="pm")return ADHKAR.am.filter(x=>x.only!=="am").map(x=>Object.assign({},x,{t:x.pm||x.t}));
  if(k==="am")return ADHKAR.am.filter(x=>x.only!=="pm");return ADHKAR[k]}
-function adhHint(){const T=ptGet();return{am:"وقتها: بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"وقتها: بعد العصر بساعتين ("+fmtT(T.asr+2)+")",sl:"وقتها: ١٠:٠٠ مساء",wk:"عند الاستيقاظ من النوم"}[adh]}
+function adhHint(){const T=ptGet();return{am:"وقتها: بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"وقتها: بعد العصر بساعتين ("+fmtT(T.asr+2)+")",sl:"وقتها: 10:00 مساء",wk:"عند الاستيقاظ من النوم"}[adh]}
 function adhHTML(){const items=adhList(adh);
  let o='<div class="card" style="font-size:14.5px">النصوص من كتاب «حصن المسلم»، وكل ذكر وثّقناه من مصدره الحديثي: الكتاب والرقم والدرجة ورابط التحقق. ما اختُلف في درجته كُتب خلافه بجانبه.</div>';
  o+='<div class="chips">'+ADHT.map(x=>'<button class="chp'+(adh===x[0]?" on":"")+'" data-adh="'+x[0]+'">'+x[1]+"</button>").join("")+"</div>";
@@ -337,7 +336,7 @@ function render(){
  }
  if(tab==="rem"){
   const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});const T=ptGet();
-  const when={am:"بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"بعد العصر بساعتين ("+fmtT(T.asr+2)+")",qr:"قرابة ٨:٠٠ مساء",sl:"١٠:٠٠ مساء"};
+  const when={am:"بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"بعد العصر بساعتين ("+fmtT(T.asr+2)+")",qr:"قرابة 8:00 مساء",sl:"10:00 مساء"};
   h+=`<h3>التذكيرات</h3><div class="card">`+R.map(r=>`<label class="habit"><input type="checkbox" data-r="${r.k}" ${rm[r.k]?"checked":""}><span class="t">${r.t}<small>${when[r.k]}</small></span></label>`).join("")+`</div><div class="card"><small>المواعيد تتبع مواقيت بريدة (طريقة أم القرى) وتتحدث كل يوم. في هذه النسخة التجريبية تظهر التذكيرات داخل صفحة «اليوم» عند فتح التطبيق في وقتها. الإشعارات خارج التطبيق تحتاج خطوة إضافية في نسخة لاحقة.</small></div>`;
  }
  if(tab==="src"){
