@@ -143,6 +143,7 @@ details.simp>summary{cursor:pointer;font-weight:700;color:#8a2b43;padding:8px 2p
 #tourOv .ttp{font-size:12px;color:#85707a;margin-top:6px}
 .lib .ab{float:left}.lb{border:0;background:#f4e6d6;color:#7a2338;border-radius:14px;padding:0 12px;margin-inline-start:6px;font:inherit;font-size:14px;cursor:pointer}.dark .lb{background:#3a2832;color:#f0c9a8}.lh{display:flex;justify-content:space-between;align-items:center}.lib .ab{float:none}
 .orn{height:14px;margin:6px 0;background:radial-gradient(circle,#d8a13e 2px,transparent 3px) center/18px 14px repeat-x;opacity:.7}
+.sxs{font-size:13px;color:var(--mut)}.sxb{border:0;background:var(--soft);color:var(--p);border-radius:50%;width:28px;height:28px;padding:0;margin-inline-start:6px;vertical-align:middle;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.sxb svg{width:16px;height:16px}.sxf{margin-top:6px;font-size:13px;line-height:1.8}.sxo{display:inline-block;margin-top:4px;color:var(--acc);text-decoration:underline;cursor:pointer;font-size:13px}
 .pgd{display:flex;justify-content:center;gap:5px;margin:-2px 0 8px}.pgd i{width:7px;height:7px;border-radius:50%;background:var(--line)}.pgd i.on{background:var(--acc);width:18px;border-radius:6px}
 .pgn{position:sticky;bottom:74px;z-index:6;padding:8px 0;background:linear-gradient(to top,var(--bg) 70%,transparent)}
 .lib{position:relative;border-radius:26px 26px 18px 18px;box-shadow:0 6px 18px rgba(122,35,56,.08)}
@@ -615,6 +616,10 @@ adnT=setInterval(()=>{const T=ptGet();if(isNaN(T.fajr))return;const now=new Date
  const due={am:nh>=T.fajr&&nh<T.fajr+2,pm:nh>=T.asr+2&&nh<T.asr+4,du:nh>=T.duha&&nh<T.duha+2,qr:false,qy:nh>=22&&nh<22.5,sl:nh>=22.5&&nh<23.9};
  R.forEach(r=>{if(rm[r.k]&&due[r.k])notify("تذكير: "+r.t,r.k==="qy"?"﴿وَٱلَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًۭا وَقِيَٰمًۭا﴾ (الفرقان ٦٤) · قم فصلِّ ما تيسر قبل النوم":r.k==="du"?"«ويُجزئ من ذلك ركعتان يركعهما من الضحى» (مسلم ٧٢٠)":"وقته الآن بإذن الله","ntf-"+dk+"-"+r.k)});
 },30000);
+const SXI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>';
+function srcify(){document.querySelectorAll("#app .src, #app .lib .m").forEach(el=>{if(el.dataset.sx)return;el.dataset.sx="1";const txt=(el.innerText||"").trim();if(txt.length<30)return;const nr=(txt.match(/عن\s[^\.،·\n:]{2,40}/)||[""])[0].trim(),bk=(txt.match(/صحيح البخاري|صحيح مسلم|سنن أبي داود|جامع الترمذي|سنن النسائي|سنن ابن ماجه|مسند أحمد|سورة [^\s،·]+|معالم السنة النبوية/)||[""])[0],num=(txt.match(/(?:^|\D)(\d{2,5})(?:\D|$)/)||[])[1]||"";const full=el.innerHTML;const hit=num&&tab!=="lib"?LIB.findIndex(x=>(x.ref||"").indexOf(num)>-1):-1;el.innerHTML='<span class="sxs">'+[bk,nr].filter(Boolean).join(" · ")+'</span><button class="sxb" aria-label="المصدر" title="المصدر">'+SXI+'</button><div class="sxf" hidden>'+full+(hit>-1?'<br><a class="sxo" data-sxq="'+num+'">افتح في المصادر ›</a>':'')+'</div>'})}
+document.addEventListener("click",e=>{const b=e.target.closest(".sxb");if(b){e.stopPropagation();const f=b.parentElement.querySelector(".sxf");if(f)f.hidden=!f.hidden;return}const o=e.target.closest("[data-sxq]");if(o){e.preventDefault();e.stopPropagation();tab="lib";lf=null;lq=o.dataset.sxq;render();scrollTo(0,0)}},true);
+{const _r=render;render=function(){_r.apply(this,arguments);try{srcify()}catch(e){}}}
 hero();render();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
