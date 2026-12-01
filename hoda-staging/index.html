@@ -196,16 +196,24 @@ const PT={lat:26.326,lng:43.975,tz:3,
 const AD9="٠١٢٣٤٥٦٧٨٩";
 function fmtT(x){if(isNaN(x))return"—";let hh=Math.floor(x),mm=Math.round((x-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24}const p=hh>=12?"م":"ص";let h12=hh%12;if(h12===0)h12=12;return String(h12)+":"+String(mm).padStart(2,"0")+" "+p}
 function ptToday(){const d=new Date();return PT.day(d.getFullYear(),d.getMonth()+1,d.getDate())}
-let PTAPI=null;
-(function(){const key="pt-"+new Date().toISOString().slice(0,10);try{const c=JSON.parse(localStorage.getItem(key));if(c&&c.fajr!==undefined)PTAPI=c}catch(e){}
- if(navigator.onLine){const d=new Date(),ds=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
-  fetch("https://api.aladhan.com/v1/timings/"+ds+"?latitude=26.326&longitude=43.975&method=4").then(r=>r.json()).then(j=>{
-   const t=j.data.timings,g=s=>{const p=t[s].split(":");return +p[0]+(+p[1])/60};
-   PTAPI={fajr:g("Fajr"),sunrise:g("Sunrise"),dhuhr:g("Dhuhr"),asr:g("Asr"),maghrib:g("Maghrib"),isha:g("Isha")};
-   try{localStorage.setItem(key,JSON.stringify(PTAPI))}catch(e){}
-   if(tab==="today"||tab==="rem")render()}).catch(()=>{})}})();
-function ptGet(){return PTAPI||ptToday()}
-function ptSrc(){return PTAPI?"المصدر: aladhan.com (طريقة أم القرى)":"حساب فلكي محلي بطريقة أم القرى (يطابق aladhan.com)"}
+const PLACES=[["SA","السعودية","Saudi Arabia",4],["AE","الإمارات","United Arab Emirates",4],["KW","الكويت","Kuwait",4],["QA","قطر","Qatar",4],["BH","البحرين","Bahrain",4],["OM","عُمان","Oman",4],["YE","اليمن","Yemen",4],["EG","مصر","Egypt",5],["JO","الأردن","Jordan",3],["PS","فلسطين","Palestine",3],["SY","سوريا","Syria",3],["LB","لبنان","Lebanon",3],["IQ","العراق","Iraq",3],["SD","السودان","Sudan",3],["LY","ليبيا","Libya",3],["TN","تونس","Tunisia",3],["DZ","الجزائر","Algeria",3],["MA","المغرب","Morocco",3],["US","أمريكا","United States",2],["CA","كندا","Canada",2],["GB","بريطانيا","United Kingdom",3],["FR","فرنسا","France",3],["DE","ألمانيا","Germany",3],["PK","باكستان","Pakistan",1],["IN","الهند","India",1],["BD","بنغلاديش","Bangladesh",1]];
+const METH={1:"جامعة كراتشي",2:"ISNA",3:"رابطة العالم الإسلامي",4:"أم القرى",5:"الهيئة المصرية العامة للمساحة"};
+function methName(m){return METH[m]||("طريقة رقم "+m)}
+function place(){try{const p=JSON.parse(localStorage.getItem("place"));if(p&&p.cc)return p}catch(e){}return{cc:"SA",ar:"السعودية",en:"Saudi Arabia",m:4,city:"بريدة",label:"بريدة، السعودية"}}
+let PTAPI=null,PTSRC="";
+function ptFetch(){const P=place();const key="pt-"+new Date().toISOString().slice(0,10)+"-"+(P.lat?P.lat.toFixed(2)+","+P.lon.toFixed(2):P.cc+"-"+P.city);
+ try{const c=JSON.parse(localStorage.getItem(key));if(c&&c.fajr!==undefined){PTAPI=c;PTSRC="aladhan.com ("+methName(P.m)+")";return}}catch(e){}
+ if(!navigator.onLine)return;
+ const d=new Date(),ds=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
+ const u=P.lat?("https://api.aladhan.com/v1/timings/"+ds+"?latitude="+P.lat+"&longitude="+P.lon+"&method="+P.m):("https://api.aladhan.com/v1/timingsByCity/"+ds+"?city="+encodeURIComponent(P.city)+"&country="+encodeURIComponent(P.en)+"&method="+P.m);
+ fetch(u).then(r=>r.json()).then(j=>{
+  const t=j.data.timings,g=s=>{const p=t[s].split(":");return +p[0]+(+p[1])/60};
+  PTAPI={fajr:g("Fajr"),sunrise:g("Sunrise"),dhuhr:g("Dhuhr"),asr:g("Asr"),maghrib:g("Maghrib"),isha:g("Isha")};PTSRC="aladhan.com ("+methName(P.m)+")";
+  try{localStorage.setItem(key,JSON.stringify(PTAPI))}catch(e){}
+  if(tab==="today"||tab==="rem")render()}).catch(()=>{})}
+ptFetch();
+function ptGet(){if(PTAPI)return PTAPI;const P=place();if(P.cc==="SA"&&!P.lat)return ptToday();return{fajr:NaN,sunrise:NaN,dhuhr:NaN,asr:NaN,maghrib:NaN,isha:NaN}}
+function ptSrc(){return PTAPI?("المصدر: "+PTSRC):"حساب فلكي محلي بطريقة أم القرى لبريدة (احتياطي عند انقطاع الاتصال)"}
 /* ===== Fajr initiative ===== */
 function fjToday(){return new Date().toISOString().slice(0,10)}
 function fjStats(){const m=ld("fajr40",{d:{}});const keys=Object.keys(m.d).sort();const f=keys.filter(k=>m.d[k].f).length,w=keys.filter(k=>m.d[k].w).length;
@@ -226,9 +234,13 @@ function fjrHTML(){const st=fjStats(),i=dayN()%FJR.h.length,h=FJR.h[i];
  <div class="lib dua" style="margin:12px 0 0"><div class="lh"><span class="${chipCls}">${h.g}</span></div><div class="orn"></div><div class="q">${h.t}</div><div class="m">${h.s} · <a href="${h.u}" target="_blank" rel="noopener">${h.u.replace("https://","")}</a></div></div>
  <details><summary>من كتابك: «محمد ﷺ كيف عاملهم»</summary><p style="font-size:15.5px">${FJR.book.t}</p><p class="src">${FJR.book.s}</p></details>
  </div>`}
-function ptHTML(){const T=ptGet();
+function ptHTML(){const T=ptGet();const P=place();
  const names=[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
- return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">${I.sun} مواقيت الصلاة — بريدة</span></div>
+ return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">${I.sun} مواقيت الصلاة — ${P.label}</span><button class="chip" id="plb" type="button" style="cursor:pointer">تغيير المكان</button></div>
+ <div id="plp" style="display:none;margin-top:8px">
+ <div class="row"><select id="plcc" style="flex:1;padding:8px;border-radius:12px;border:1px solid var(--soft);background:var(--card);color:var(--ink);font-family:inherit">${PLACES.map(c=>`<option value="${c[0]}" ${c[0]===P.cc?"selected":""}>${c[1]}</option>`).join("")}</select><input id="plcity" type="text" placeholder="المدينة" value="${P.lat?"":P.city}" style="flex:1;padding:8px;border-radius:12px;border:1px solid var(--soft);background:var(--card);color:var(--ink);font-family:inherit"></div>
+ <div class="row" style="margin-top:6px"><button class="btn" id="plsave" type="button">حفظ المكان</button><button class="btn alt" id="plgeo" type="button">استخدام موقع الجهاز</button></div>
+ <small style="color:var(--mut)">طريقة الحساب تتبع البلد: أم القرى للسعودية والخليج، الهيئة المصرية لمصر، ISNA لأمريكا الشمالية، رابطة العالم الإسلامي لمعظم البلدان، جامعة كراتشي لباكستان والهند وبنغلاديش. بريدة هي الافتراضي.</small></div>
  <div class="pt">${names.map(n=>`<div><b>${fmtT(T[n[0]])}</b>${n[1]}</div>`).join("")}</div>
  <div class="pts">${ptSrc()} · أذكار الصباح بعد الفجر، أذكار المساء بعد العصر بساعتين (${fmtT(T.asr+2)})، أذكار النوم 10:00 م.</div></div>`}
 /* ===== adhkar tab ===== */
@@ -242,7 +254,7 @@ function adhHTML(){const items=adhList(adh);
  o+='<div class="chips">'+ADHT.map(x=>'<button class="chp'+(adh===x[0]?" on":"")+'" data-adh="'+x[0]+'">'+x[1]+"</button>").join("")+"</div>";
  o+='<small style="color:var(--mut)">'+adhHint()+" · "+items.length.toLocaleString("ar-EG")+" ذكرا</small>";
  items.forEach(x=>{const tg=x.k==="mixed"||x.k==="hasan"?"tg h":"tg";
-  o+='<div class="lib dua"><div class="lh"><span class="rep">'+(x.r>1?"× "+x.r.toLocaleString("ar-EG"):"مرة واحدة")+'</span><span class="'+tg+'">'+x.g+'</span></div><div class="orn"></div><div class="q">'+x.t+'</div><div class="m">'+x.s+' · <a href="'+x.u+'" target="_blank" rel="noopener">رابط التحقق</a></div></div>'});
+  o+='<div class="lib dua"><div class="lh"><span class="rep">'+(x.r>1?"× "+x.r.toLocaleString("ar-EG"):"مرة واحدة")+'</span><span class="'+tg+'">'+x.g+'</span></div><div class="orn"></div><div class="q">'+x.t+'</div><div class="m">كتاب «حصن المسلم» · '+x.s+' · <a href="'+x.u+'" target="_blank" rel="noopener">رابط التحقق</a></div></div>'});
  return o}
 
 const $=s=>document.querySelector(s);
@@ -295,6 +307,12 @@ let lf="all";
 function coursesHTML(){let o='<div class="card" style="font-size:14px">دورات مجانية على يوتيوب، نعرضها كروابط وتشغيل من يوتيوب نفسه، من غير تحميل ولا إعادة نشر. <b>تقييم أولي لم يراجعه شيخ</b>، والمراجعة النهائية لعالم.</div>';COURSES.forEach((c,i)=>{o+='<div class="lib"><div class="lh"><span class="tg h">تقييم أولي لم يراجعه شيخ</span></div><div class="orn"></div><div class="q" style="font-size:18px">'+c.t+'</div><div class="m"><b>'+c.by+'</b> · '+c.ch+'<br>'+c.n+'<br>يغطي: '+c.what+(c.note?'<br>تنبيه: '+c.note:'')+'</div><div id="cv'+i+'"></div><div class="row" style="margin-top:8px"><button class="btn" data-cv="'+i+'">تشغيل هنا</button><a class="btn alt" style="text-decoration:none;display:inline-grid;place-items:center" href="'+c.url+'" target="_blank" rel="noopener">فتح في يوتيوب</a></div></div>'});return o}
 function libHTML(){const rooms=[...new Set(LIB.map(x=>x.room))];const chips=[["all","الكل"],...rooms.map(r=>[r,r]),["fav","★ المحفوظة"],["mixed","مختلف فيه"]];let o='<div class="chips"><button class="chp'+(lsec==="cards"?" on":"")+'" data-ls="cards">بطاقات المصادر</button><button class="chp'+(lsec==="courses"?" on":"")+'" data-ls="courses">دورات</button></div>';if(lsec==="courses")return o+'<h3>دورات الزواج</h3>'+coursesHTML();o+='<h3>المكتبة: مصادر البيت</h3><small style="color:var(--mut)">'+LIB.length+' بطاقة من كتبك، كل بطاقة: النص، الكتاب والصفحة، رقم الحديث، الدرجة، رابط التحقق</small><input id="lq" type="search" placeholder="ابحث في المكتبة..." aria-label="بحث"><div class="chips">'+chips.map(c=>'<button class="chp'+(lf===c[0]?" on":"")+'" data-lf="'+c[0]+'">'+c[1]+'</button>').join("")+'</div><div id="ll">';const fav=ld("fav",{});LIB.forEach((x,i)=>{if(lf==="all"||lf===x.room||(lf==="mixed"&&(x.kind==="mixed"||x.kind==="hasan"))||(lf==="fav"&&fav[i]))o+=cardHTML(i)});if(!document.querySelector("#ll")&&0){}return o+'</div><div class="card" style="font-size:14px">المراجعة العلمية: النصوص من sunnah.com وquran.com. ما اختلف في درجته نكتب فيه الخلاف، وما لم نتحقق منه لا ينشر.</div>'}
 document.addEventListener("click",e=>{const ad=e.target.closest("[data-adh]");if(ad){adh=ad.dataset.adh;render();scrollTo(0,0);return}const fj1=e.target.closest("#fjf"),fj2=e.target.closest("#fjw");if(fj1||fj2){const m=ld("fajr40",{d:{}});const k=fjToday();m.d[k]=m.d[k]||{};if(fj1)m.d[k].f=m.d[k].f?0:1;if(fj2)m.d[k].w=m.d[k].w?0:1;sv("fajr40",m);render();return}const ls=e.target.closest("[data-ls]");if(ls){lsec=ls.dataset.ls;render();return}const cv=e.target.closest("[data-cv]");if(cv){const c=COURSES[cv.dataset.cv],d=document.getElementById("cv"+cv.dataset.cv);d.innerHTML='<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:8px" src="https://www.youtube-nocookie.com/embed/'+(c.kind==="list"?"videoseries?list="+c.id:c.id)+'" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy" title="'+c.t+'"></iframe>';cv.style.display="none";return}const cp=e.target.closest("[data-lf]");if(cp){lf=cp.dataset.lf;render();return}const f=e.target.closest("[data-fav]"),s=e.target.closest("[data-sh]");if(f){const m=ld("fav",{}),k=f.dataset.fav;m[k]?delete m[k]:m[k]=1;sv("fav",m);f.textContent=m[k]?"★":"☆"}if(s){const x=LIB[s.dataset.sh],txt=x.t+"\n"+x.ref+"\n"+x.url+"\n(من تطبيق على هدي النبي ﷺ: بيتنا)";if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt);s.textContent="تم النسخ"}}});
+document.addEventListener("click",e=>{
+ const pb=e.target.closest("#plb");if(pb){const p=document.getElementById("plp");p.style.display=p.style.display==="none"?"":"none";return}
+ const ps=e.target.closest("#plsave");if(ps){const cc=document.getElementById("plcc").value,c=PLACES.find(x=>x[0]===cc),city=document.getElementById("plcity").value.trim()||c[1];sv("place",{cc:c[0],ar:c[1],en:c[2],m:c[3],city:city,label:city+"، "+c[1]});PTAPI=null;ptFetch();render();return}
+ const pg=e.target.closest("#plgeo");if(pg){if(!navigator.geolocation){pg.textContent="الموقع غير متاح على هذا الجهاز";return}pg.textContent="جارٍ تحديد الموقع...";
+  navigator.geolocation.getCurrentPosition(pos=>{const cc=document.getElementById("plcc").value,c=PLACES.find(x=>x[0]===cc);sv("place",{cc:c[0],ar:c[1],en:c[2],m:c[3],lat:pos.coords.latitude,lon:pos.coords.longitude,label:"موقع الجهاز — "+c[1]});PTAPI=null;ptFetch();render()},err=>{pg.textContent="تعذّر تحديد الموقع — اختر البلد والمدينة يدويا"},{timeout:10000});return}
+});
 document.addEventListener("input",e=>{if(e.target.id==="lq"){const v=e.target.value.trim();document.querySelectorAll(".lib").forEach(c=>{c.style.display=!v||c.dataset.s.includes(v)?"":"none"})}});
 function icon(k){return I[k]}
 function gradeChip(l){const m={sahihayn:["ok","صحيح: متفق عليه"],sahih:["ok","صحيح"],quran:["ok","قرآن كريم"],mix:["wn","درجته مختلف فيها"]}[l.gk];return `<span class="chip ${m[0]}">${I.ok}${m[1]}</span>`}
@@ -337,10 +355,10 @@ function render(){
  if(tab==="rem"){
   const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});const T=ptGet();
   const when={am:"بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"بعد العصر بساعتين ("+fmtT(T.asr+2)+")",qr:"قرابة 8:00 مساء",sl:"10:00 مساء"};
-  h+=`<h3>التذكيرات</h3><div class="card">`+R.map(r=>`<label class="habit"><input type="checkbox" data-r="${r.k}" ${rm[r.k]?"checked":""}><span class="t">${r.t}<small>${when[r.k]}</small></span></label>`).join("")+`</div><div class="card"><small>المواعيد تتبع مواقيت بريدة (طريقة أم القرى) وتتحدث كل يوم. في هذه النسخة التجريبية تظهر التذكيرات داخل صفحة «اليوم» عند فتح التطبيق في وقتها. الإشعارات خارج التطبيق تحتاج خطوة إضافية في نسخة لاحقة.</small></div>`;
+  h+=`<h3>التذكيرات</h3><div class="card">`+R.map(r=>`<label class="habit"><input type="checkbox" data-r="${r.k}" ${rm[r.k]?"checked":""}><span class="t">${r.t}<small>${when[r.k]}</small></span></label>`).join("")+`</div><div class="card"><small>المواعيد تتبع مواقيت ${place().label} (${methName(place().m)}) وتتحدث كل يوم. في هذه النسخة التجريبية تظهر التذكيرات داخل صفحة «اليوم» عند فتح التطبيق في وقتها. الإشعارات خارج التطبيق تحتاج خطوة إضافية في نسخة لاحقة.</small></div>`;
  }
  if(tab==="src"){
-  h+=`<h3>المصادر والتوثيق</h3><div class="card"><p>كل آية وحديث في التطبيق قورن بنصه في مصدره: القرآن من quran.com، والأحاديث من sunnah.com، وفي كل درس رقم الحديث ودرجته ورابط المصدر.</p><p>الأذكار: النصوص من «حصن المسلم»، وكل ذكر تحققنا من مصدره ودرجته (sunnah.com والدرر السنية) ووضعنا الرابط معه. المواقيت: حساب فلكي بطريقة أم القرى لبريدة، يطابق واجهة aladhan.com.</p><p>وجدنا أخطاء في ٥ دروس من النسخة الأولى (في اللفظ أو نسبة الحديث) وتحسينات في دروس أخرى، وتم تصحيحها كلها.</p><div class="review">${I.warn}<span>المراجعة النهائية لعالم، والتطبيق لا يغني عنها.</span></div><a class="btn big" href="evidence.html">قائمة الأدلة كاملة، درسا درسا</a></div>`;
+  h+=`<h3>المصادر والتوثيق</h3><div class="card"><p>كل آية وحديث في التطبيق قورن بنصه في مصدره: القرآن من quran.com، والأحاديث من sunnah.com، وفي كل درس رقم الحديث ودرجته ورابط المصدر.</p><p>الأذكار: النصوص من «حصن المسلم»، وكل ذكر تحققنا من مصدره ودرجته (sunnah.com والدرر السنية) ووضعنا الرابط معه. المواقيت: من aladhan.com بطريقة حساب تتبع البلد الذي تختاره (أم القرى للسعودية والخليج، الهيئة المصرية لمصر، ISNA لأمريكا الشمالية، رابطة العالم الإسلامي لمعظم البلدان)، مع حساب فلكي محلي احتياطي لبريدة عند انقطاع الاتصال.</p><p>وجدنا أخطاء في ٥ دروس من النسخة الأولى (في اللفظ أو نسبة الحديث) وتحسينات في دروس أخرى، وتم تصحيحها كلها.</p><div class="review">${I.warn}<span>المراجعة النهائية لعالم، والتطبيق لا يغني عنها.</span></div><a class="btn big" href="evidence.html">قائمة الأدلة كاملة، درسا درسا</a></div>`;
  }
  if(tab==="adh"){h+=adhHTML()}
  if(tab==="lib"){h+=libHTML()}
