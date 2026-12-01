@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.aliewais.tasmee",
+    "sha256_cert_fingerprints": [
+      "D1:B2:9B:E3:C3:D5:61:E0:6B:E8:C4:C2:4B:CB:A6:90:4E:89:DF:A6:A5:F9:20:C9:27:80:2B:80:8A:B3:4D:52"
+    ]
+  }
+}]
