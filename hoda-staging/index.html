@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">>
+<meta name="author" content="علي عويس"><meta name="copyright" content="جميع الحقوق محفوظة، علي عويس"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">>
 <meta name="theme-color" content="#7a2338">
 <title>تجريبي: على هدي النبي ﷺ: بيتنا</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -504,6 +504,7 @@ function render(){
   h+=gridHTML();
   h+=`<div class="row" style="margin:-4px 0 10px;gap:6px"><button class="btn alt" id="shr" style="flex:1;padding:8px 4px;font-size:13.5px">مشاركة التطبيق</button><button class="btn alt" id="inst" style="flex:1;padding:8px 4px;font-size:13.5px">تثبيت التطبيق</button><button class="btn alt" id="vid" style="flex:1;padding:8px 4px;font-size:13.5px">فيديو الشرح الكامل</button></div>`;
   if(window.VIDM)h+=`<div class="card" style="font-size:14.5px">فيديو الشرح الكامل من الألف إلى الياء سيُضاف هنا بعد اكتمال النسخة النهائية بإذن الله، وسيُسجَّل من جديد على شكلها الأخير.</div>`;
+  h+=`<div style="text-align:center;color:var(--mut);font-size:12px;margin:-4px 0 8px">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div>`;
   const now=new Date();const nh=now.getHours()+now.getMinutes()/60;const rm=ld("rem",{am:1,pm:1,qr:1,qy:1,sl:1,du:1,kh:1});if(rm.du===undefined)rm.du=1;if(rm.kh===undefined)rm.kh=1;const T=ptGet();
   const due={am:nh>=T.fajr&&nh<T.fajr+2,pm:nh>=T.asr+2&&nh<T.asr+4,du:nh>=T.duha&&nh<T.duha+2,qr:false,qy:nh>=22&&nh<22.5,sl:nh>=22.5&&nh<23.9,kh:new Date().getDay()===5};
   R.filter(r=>rm[r.k]&&due[r.k]).forEach(r=>h+=`<div class="card due"><span class="chip">${I.bellc}تذكير</span> ${r.t}${r.k==="qy"?'<div class="src" style="margin-top:6px">﴿وَٱلَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًۭا وَقِيَٰمًۭا﴾، سورة الفرقان، الآية ٦٤ · قُم فصلِّ ما تيسّر قبل النوم</div>':""}${r.k==="kh"?'<div class="src" style="margin-top:6px">«من قرأ سورة الكهف في يوم الجمعة أضاء له من النور ما بين الجمعتين»، رواه الحاكم والبيهقي وصححه الألباني (صحيح الجامع 6470) · <a href="https://islamqa.info/ar/answers/10700" target="_blank" rel="noopener">التخريج (islamqa.info)</a></div>':""}</div>`);
@@ -536,7 +537,7 @@ function render(){
  if(tab==="adh"){h+=adhHTML()}
  if(tab==="lib"){h+=libHTML()}
  if(tab==="sun"){h+=sunHTML()}
- h+=`<div class="foot">نسخة تجريبية · المراجعة النهائية لعالم</div>`;
+ h+=`<div class="foot">نسخة تجريبية · المراجعة النهائية لعالم<br><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`;
  a.innerHTML=h;
  const nv=[["today","sun","اليوم"],["sections","home","البيت"],["adh","dhk","الأذكار"],["lib","book","المصادر"],["more","check","المزيد"]];
  $("#nav").innerHTML=nv.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?"on":""}">${I[x[1]]}${x[2]}</button>`).join("");
