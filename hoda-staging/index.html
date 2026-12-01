@@ -230,7 +230,7 @@ function autoLocate(){if(GEO_TRIED||!navigator.geolocation||!navigator.onLine)re
  if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"geolocation"}).then(r=>{if(r.state!=="denied")go()}).catch(()=>go())}else go()}
 autoLocate();
 window.addEventListener("online",()=>{GEO_TRIED=false;autoLocate();PTAPI=null;ptFetch()});
-function ptGet(){const t=PTAPI||(place().cc==="SA"&&!place().lat?ptToday():null);if(t&&!isNaN(t.sunrise)&&t.duha===undefined)t.duha=t.sunrise+15;return t||{fajr:NaN,sunrise:NaN,duha:NaN,dhuhr:NaN,asr:NaN,maghrib:NaN,isha:NaN}}
+function ptGet(){const t=PTAPI||(place().cc==="SA"&&!place().lat?ptToday():null);if(t&&!isNaN(t.sunrise)&&t.duha===undefined)t.duha=t.sunrise+0.25;return t||{fajr:NaN,sunrise:NaN,duha:NaN,dhuhr:NaN,asr:NaN,maghrib:NaN,isha:NaN}}
 function ptSrc(){return PTAPI?("المصدر: "+PTSRC):"حساب فلكي محلي بطريقة أم القرى لبريدة (احتياطي عند انقطاع الاتصال)"}
 /* ===== Fajr initiative ===== */
 function fjToday(){return new Date().toISOString().slice(0,10)}
@@ -423,4 +423,4 @@ hero();render();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
 <script>(function(){var s=document.getElementById("splash");if(/nosplash/.test(location.search)){s.remove();return}setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},600)},1800)})()</script></body>
-           </html>
+ </html>
