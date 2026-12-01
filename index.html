@@ -214,7 +214,7 @@ body.blank .w.nw{color:#00a9c9!important}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ فارس عنتر.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٧ · ٣٠/١١ · ١١:٣٠ م</div></div>
+</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٩:٥٠ ص</div></div>
 <div id="appt"><div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -284,9 +284,9 @@ function same(h,w){ // h heard norm, w word obj
   if(L>=4)return d<=1;
   return false;
 }
-const LOOK=2,CATCH=6;let LIM=WORDS.length;
+const LOOK=2,CATCH=24;let LIM=WORDS.length;
 function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0,hn:0}}
-function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr,hn:s.hn||0}}
+function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr,hn:s.hn||0,hold:!!s.hold}}
 function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
 function soft0(p){return false}
 function apply(base,tokens,partial,nSoft,final){
@@ -319,7 +319,7 @@ function apply(base,tokens,partial,nSoft,final){
         const cf=!!nx&&j+1<LIM&&same(nx,WORDS[j+1]);
         const ok=cnt===0||!nh||part.length>=3||cf;
         if(ok&&same(part,WORDS[j])){hit=j;conf=cnt>0&&nh&&cf}
-        else if(ok&&j+1<LIM&&part.length>=5&&same(part,{k:WORDS[j].k+WORDS[j+1].k,f:WORDS[j].f+WORDS[j+1].f})){hit=j;span=2}
+        else if(ok&&j+1<LIM&&part.length>=5){const cjk=WORDS[j].k+WORDS[j+1].k,cjf=WORDS[j].f+WORDS[j+1].f;if(Math.abs(fold(part).length-cjf.length)<=1&&same(part,{k:cjk,f:cjf})){hit=j;span=2}}
         else if(pend&&same(pend+part,WORDS[j])){hit=j}
         if(nh)cnt++;
       }
@@ -371,15 +371,22 @@ function apply(base,tokens,partial,nSoft,final){
           const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
           if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){st.rw=true;hit=j;jumped=true;break}}
       }
+      let gapN=0,gapShort=true,gapFuzzy=false;if(hit>=0&&hit>st.ptr){
+        for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;gapN++;if(WORDS[k].f.length>3)gapShort=false}
+        if(gapN>=1&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
+          for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;const wf=WORDS[k].f;let m=false;for(const hp of tail){if(hp&&lev(fold(hp),wf)<=Math.max(1,Math.floor(wf.length*0.5))){m=true;break}}if(!m){gapFuzzy=false;break}}}
+      }
+      const forgiven=base.hold&&gapN<=3&&gapFuzzy&&!force; /* forgive only while recovering from a hold (he is re-saying the words now): first-time omissions must hold, never silently pass */
+      if(hit>=0&&hit>st.ptr&&gapN>0&&!forgiven){
+        // strict recall: he skipped real words. Hold at the last correct word: reveal nothing, skip nothing; he recalls them himself.
+        if(!soft)st.hold=true;pend=part;unm++;hist.push(part);continue;
+      }
       if(hit>=0){
+        st.hold=false;
         if(WORDS[hit].h!==2)prog=true;
         if(!jumped&&!soft&&!anchor){
-          // skipped words: red only when clearly omitted. Headings, short words and words the engine garbled get the benefit of the doubt.
-          let u=unm;let nsk=0;for(let k=st.ptr;k<hit;k++)if(!st.rev[k]&&WORDS[k].h!==2)nsk++;
-          for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];
-            if(w.h===2){}
-            else if(!force&&(nsk<=1||(w.f.length<=3&&nsk<=2))){st.rev[k]=1;st.mis[k]=0}
-            else{st.mis[k]=1;logH(k,pi)}}
+          // only forgiven gaps reach here (bigger gaps hold above): reveal them without marking
+          for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];if(w.h!==2){st.rev[k]=1;st.mis[k]=0}}
         }
         if(anchor){let q=pi-1,wi=hit-1;while(q>=0&&wi>=lo0){if(WORDS[wi].h===2){wi--;continue}if(same(parts[q].p,WORDS[wi])){reveal(st,wi);q--;wi--}else break}}
         if(join)skipNext=true;
@@ -388,8 +395,8 @@ function apply(base,tokens,partial,nSoft,final){
       }else{pend=part;unm++}
       hist.push(part);
   }
-  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){st.mis[k]=1;logH(k,parts.length-1)}}
-  if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.mis[k]=1;logH(k,parts.length-1)}}st.ptr=k+1;if(w.h!==2)n--}}
+  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){let back=true;const tp2=parts.slice(parts.length-unm);for(let q=0;q<tp2.length&&q<3;q++){const f2=fold(tp2[q].p);let m2=false;for(let j=Math.max(0,st.ptr-14);j<st.ptr;j++){if(WORDS[j].h!==2&&st.rev[j]&&lev(f2,WORDS[j].f)<=Math.max(1,Math.floor(WORDS[j].f.length*0.5))){m2=true;break}}if(!m2){back=false;break}}if(!back)st.hold=true}}
+  if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.hold=true;break}}st.ptr=k+1;if(w.h!==2)n--}}
   return st;
 }
 // ---- UI
@@ -404,7 +411,7 @@ function scrollStart(){setTimeout(()=>{const e=built[startV-1];if(startV>1&&e)e.
 function goVerse(v){if(listening)return;sel.value=v+1;if(endV<v+1){endV=VERSES.length;sel2.value=endV}rng()}
 function setLim(){LIM=VS[endV]??WORDS.length}
 function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[]}
-let st=base;
+let st=base;let holdBuzzed=false,holdSince=0;
 let hw=null;
 function compute(){const ty=typedTokens();LOGH=true;const s=apply(base,[...live,...ty],!ty.length&&listening,live.length);LOGH=false;
   if(s.rw)hw=null;
@@ -442,6 +449,7 @@ function render(){
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة';try{xr(rc)}catch(e){}
   {const lv=built[hideOn?endV-1:VERSES.length-1];const sh=!!lv&&!lv.classList.contains('vh');if($('endline').hidden===sh)$('endline').hidden=!sh}
+  if(st.hold){if(!holdSince)holdSince=Date.now();if(!holdBuzzed)setTimeout(function(){if(st.hold&&!holdBuzzed){holdBuzzed=true;vib([70,60,70])}},1500)}else{holdSince=0;holdBuzzed=false}
   followScroll(lastW);moveHL();
   if(listening&&!finishing&&st.ptr>=LIM){finishing=true;setTimeout(()=>stop(true),500)}
   if(peekV>=0&&cur!==peekV)peekSet(-1);
@@ -480,7 +488,7 @@ var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
- if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){if(j>base.ptr){for(var k2=base.ptr;k2<j;k2++)if(!base.rev[k2]&&WORDS[k2].h!==2){base.rev[k2]=1;base.mis[k2]=0}}base.ptr=j;base.hn=0;jumped=true;break}}}if(!jumped){var k=base.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(k<LIM){base.rev[k]=1;base.mis[k]=0;base.ptr=k+1;base.hn=0;try{toast('تم تخطي الكلمة')}catch(x){}}}dg('stall-skip');stSig='';stT=now;stN=0}}
+ if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2||j<=base.ptr)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){var gN=0,gS=true;for(var k2=base.ptr;k2<j;k2++){if(base.rev[k2]||WORDS[k2].h===2)continue;gN++;if(WORDS[k2].f.length>3)gS=false}if(gN===0){for(var k3=base.ptr;k3<j;k3++)if(!base.rev[k3]&&WORDS[k3].h!==2){base.rev[k3]=1;base.mis[k3]=0}base.ptr=j;base.hn=0}else{base.hold=true}jumped=true;break}}}if(!jumped)base.hold=true;dg('stall-hold');stSig='';stT=now;stN=0}}
 var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
@@ -596,6 +604,7 @@ window.__t={apply,fresh,WORDS,VS,render,tailFix:(b)=>tailFix(b),setLive:(a)=>{li
 var hv={},hu=0,testOn=false,loopOn=false,loopN=0,lastRc=0,LV={},TS=[];
 try{LV=JSON.parse(localStorage.getItem('tuhfa_lv2')||'{}')||{};TS=JSON.parse(localStorage.getItem('tuhfa_tests')||'[]')||[]}catch(x){}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(x){}}
+let actx=null;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t0=actx.currentTime;[0,0.18].forEach(o=>{const osc=actx.createOscillator(),g=actx.createGain();osc.type='sine';osc.frequency.value=660;g.gain.setValueAtTime(0.0001,t0+o);g.gain.exponentialRampToValueAtTime(0.08,t0+o+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+o+0.15);osc.connect(g);g.connect(actx.destination);osc.start(t0+o);osc.stop(t0+o+0.16)})}catch(x){}}
 function xr(rc){
   if(listening&&rc>lastRc)vib(8);lastRc=rc;
   const s=VS[startV-1]||0,d=Math.max(1,LIM-s);let f=(st.ptr-s)/d;f=Math.max(0,Math.min(1,f));
@@ -668,7 +677,7 @@ $('wk').onclick=()=>{if(!$('rv').hidden&&$('rvt').dataset.k==='w'){$('rv').hidde
 const TASH=[["يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ", "دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي"], ["الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى", "مُحَمَّدٍ وَآلِهِ وَمَنْ تَلَا"], ["وَبَعْدُ هَذَا النَّظْمُ لِلْمُرِيدِ", "فِي النُّونِ وَالتَّنْوِينِ وَالْمُدُودِ"], ["سَمَّيْتُهُ بِتُحْفَةِ الْأَطْفَالِ", "عَنْ شَيْخِنَا الْمِيهِيِّ ذِي الْكَمَالِ"], ["أَرْجُو بِهِ أَنْ يَنْفَعَ الطُّلَّابَا", "وَالْأَجْرَ وَالْقَبُولَ وَالثَّوَابَا"], ["لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ", "أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي"], ["فَالْأَوَّلُ الْإِظْهَارُ قَبْلَ أَحْرُفِ", "لِلْحَلْقِ سِتٍّ رُتِّبَتْ فَلْتَعْرِفِ"], ["هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ", "مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ"], ["وَالثَّانِ إِدْغَامٌ بِسِتَّةٍ أَتَتْ", "فِي يَرْمَلُونَ عِنْدَهُمْ قَدْ ثَبَتَتْ"], ["لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا", "فِيهِ بِغُنَّةٍ بِيَنْمُو عُلِمَا"], ["إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلَا", "تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٌ تَلَا"], ["وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّهْ", "فِي اللَّامِ وَالرَّا ثُمَّ كَرِّرَنَّهْ"], ["وَالثَّالِثُ الْإِقْلَابُ عِنْدَ الْبَاءِ", "مِيمًا بِغُنَّةٍ مَعَ الْإِخْفَاءِ"], ["وَالرَّابِعُ الْإِخْفَاءُ عِنْدَ الْفَاضِلِ", "مِنَ الْحُرُوفِ وَاجِبٌ لِلْفَاضِلِ"], ["فِي خَمْسَةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا", "فِي كِلْمِ هَذَا الْبَيْتِ قَدْ ضَمَّنْتُهَا"], ["صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا", "دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا"], ["وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا", "وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ بَدَا"], ["وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا", "لَا أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا"], ["أَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ", "إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ"], ["فَالْأَوَّلُ الْإِخْفَاءُ عِنْدَ الْبَاءِ", "وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ"], ["وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى", "وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى"], ["وَالثَّالِثُ الْإِظْهَارُ فِي الْبَقِيَّهْ", "مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّهْ"], ["وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي", "لِقُرْبِهَا وَالِاتِّحَادِ فَاعْرِفِ"], ["لِلَامِ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ", "أُولَاهُمَا إِظْهَارُهَا فَلْتَعْرِفِ"], ["قَبْلَ أَرْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ", "مِنِ ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ"], ["ثَانِيهِمَا إِدْغَامُهَا فِي أَرْبَعِ", "وَعَشْرَةٍ أَيْضًا وَرَمْزُهَا فَعِ"], ["طِبْ ثُمَّ صِلْ رُحْمًا تَفُزْ ضِفْ ذَا نِعَمْ", "دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ"], ["وَاللَّامَ الْأُولَى سَمِّهَا قَمَرِيَّهْ", "وَاللَّامَ الْأُخْرَى سَمِّهَا شَمْسِيَّهْ"], ["وَأَظْهِرَنْ لَامَ فِعْلٍ مُطْلَقَا", "فِي نَحْوِ قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى"], ["إِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقَا", "حَرْفَانِ فَالْمِثْلَانِ فِيهِمَا أَحَقّْ"], ["وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا", "وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا"], ["مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا", "فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا"], ["بِالْمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ", "أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ"], ["أَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ", "كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمِثَلْ"], ["وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ", "وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُوَ"], ["مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ", "وَلَا بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ"], ["بَلْ أَيُّ حَرْفٍ غَيْرَ هَمْزٍ أَوْ سُكُونْ", "جَا بَعْدَ مَدٍّ فَالطَّبِيعِيَّ يَكُونْ"], ["وَالْآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى", "سَبَبٍ كَهَمْزٍ أَوْ سُكُونٍ مُسَجَّلَا"], ["حُرُوفُهُ ثَلَاثَةٌ فَعِيهَا", "مِنْ لَفْظِ وَايٍ وَهْيَ فِي نُوحِيهَا"], ["وَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمْ", "شَرْطٌ وَفَتْحٌ قَبْلَ أَلِفٍ يَلْتَزِمْ"], ["وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سُكِّنَا", "إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا"], ["لِلْمَدِّ أَحْكَامٌ ثَلَاثَةٌ تَدُومْ", "وَهْيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ"], ["فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدّْ", "فِي كِلْمَةٍ وَذَا بِمُتَّصِلٍ يُعَدّْ"], ["وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ", "كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ"], ["وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ", "وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ"], ["أَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا", "بَدَلٌ كَآمَنُوا وَإِيمَانًا خُذَا"], ["وَلَازِمٌ إِنِ السُّكُونُ أُصِّلَا", "وَصْلًا وَوَقْفًا بَعْدَ مَدٍّ طُوِّلَا"], ["أَقْسَامُ لَازِمٍ لَدَيْهِمْ أَرْبَعَهْ", "وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ"], ["كِلَاهُمَا مُخَفَّفٌ مُثَقَّلُ", "فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ"], ["فَإِنْ بِكِلْمَةٍ سُكُونٌ اجْتَمَعْ", "مَعَ حَرْفِ مَدٍّ فَهْوَ كِلْمِيٌّ وَقَعْ"], ["أَوْ فِي ثُلَاثِيِّ الْحُرُوفِ وُجِدَا", "وَالْمَدُّ وَسْطَهُ فَحَرْفِيٌّ بَدَا"], ["كِلَاهُمَا مُثَقَّلٌ إِنْ أُدْغِمَا", "مُخَفَّفٌ كُلٌّ إِذَا لَمْ يُدْغَمَا"], ["وَاللَّازِمُ الْحَرْفِيُّ أَوَّلَ السُّوَرْ", "وُجُودُهُ وَفِي ثَمَانٍ انْحَصَرْ"], ["وَيَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ", "وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصّْ"], ["وَمَا سِوَى الْحَرْفِ الثُّلَاثِيِّ لَا أَلِفْ", "فَمَدُّهُ مَدًّا طَبِيعِيًّا أُلِفْ"], ["وَذَاكَ أَيْضًا فِي فَوَاتِحِ السُّوَرْ", "فِي لَفْظِ حَيٍّ طَاهِرٍ قَدِ انْحَصَرْ"], ["وَيَجْمَعُ الْفَوَاتِحَ الْأَرْبَعْ عَشَرْ", "صِلْهُ سُحَيْرًا مَنْ قَطَعْكَ ذَا اشْتَهَرْ"], ["وَتَمَّ ذَا النَّظْمُ بِحَمْدِ اللَّهِ", "عَلَى تَمَامِهِ بِلَا تَنَاهِي"], ["أَبْيَاتُهُ نَدٌّ بَدَا لِذِي النُّهَى", "تَارِيخُهَا بُشْرَى لِمَنْ يُتْقِنُهَا"], ["ثُمَّ الصَّلَاةُ وَالسَّلَامُ أَبَدَا", "عَلَى خِتَامِ الْأَنْبِيَاءِ أَحْمَدَا"], ["وَالْآلِ وَالصَّحْبِ وَكُلِّ تَابِعِ", "وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ"]],SPR=[[0.05, 7.5], [7.85, 15.42], [15.77, 22.19], [22.54, 30.39], [30.74, 37.26], [37.61, 44.85], [45.2, 52.44], [52.79, 60.73], [61.08, 68.02], [68.37, 75.68], [76.03, 83.88], [84.23, 91.72], [92.07, 99.17], [99.52, 107.48], [107.83, 116.1], [116.45, 125.06], [125.41, 133.18], [133.53, 141.56], [141.91, 150.01], [150.36, 157.79], [158.14, 166.45], [166.8, 174.55], [174.9, 183.7], [184.05, 191.96], [192.31, 200.3], [200.65, 209.03], [209.38, 217.57], [217.92, 225.07], [225.42, 234.05], [234.4, 242.46], [242.81, 251.72], [252.07, 260.73], [261.08, 269.94], [270.29, 278.11], [278.46, 287.01], [287.36, 295.83], [296.18, 304.83], [305.18, 313.86], [314.21, 322.36], [322.71, 331.53], [331.88, 339.73], [340.08, 348.64], [348.99, 356.72], [357.07, 365.38], [365.73, 373.64], [373.99, 381.77], [382.12, 390.78], [391.13, 399.09], [399.44, 407.4], [407.75, 416.29], [416.64, 425.25], [425.6, 433.75], [434.1, 442.5], [442.85, 451.16], [451.51, 459.98], [460.33, 468.48], [468.83, 477.16], [477.51, 484.96], [485.31, 492.69], [493.04, 501.33], [501.68, 511.35]];let sAud=null,sPlay=-1,sTm=0,cTm=0,sCont=false,sRate=1,sRep=1,sLeft=1;try{const r=parseFloat(localStorage.getItem('tuhfa_rate'));if(r>=0.5&&r<=2)sRate=r}catch(e){}
 function sStop(){clearInterval(sTm);clearInterval(cTm);sCont=false;const pall=$('pall');if(pall)pall.textContent='▶ تشغيل التحفة كاملة';const cb=$('cst');if(cb)cb.hidden=true;document.querySelectorAll('.lc.on').forEach(c=>c.classList.remove('on'));if(sAud){try{sAud.pause()}catch(e){}}sPlay=-1;document.querySelectorAll('.lc .pb').forEach(b=>{b.textContent='▶';b.parentNode.classList.remove('on')})}
 
-function contStart(){if(listening){toast('أوقف التسميع أولاً');return}openListen();sStop();if(!sAud){sAud=new Audio('audio/1-sheikh.m4a');sAud.preload='auto'}sCont=true;{const p0=$('pall');if(p0)p0.textContent='■ إيقاف الاستماع'}
+function contStart(){if(listening){toast('أوقف التسميع أولاً');return}window.__viaCont=1;try{openListen()}finally{window.__viaCont=0}sStop();if(!sAud){sAud=new Audio('audio/1-sheikh.m4a');sAud.preload='auto'}sCont=true;{const p0=$('pall');if(p0)p0.textContent='■ إيقاف الاستماع'}
   const go=()=>{try{sAud.playbackRate=sRate;sAud.currentTime=SPR[0][0];const p=sAud.play();if(p&&p.catch)p.catch(()=>sStop())}catch(e){sStop()}clearInterval(cTm);let last=-1;cTm=setInterval(()=>{if(!sAud)return;const t=sAud.currentTime;if(sAud.ended||t>=SPR[SPR.length-1][1]){sStop();return}let k=0;for(let i=0;i<SPR.length;i++)if(t>=SPR[i][0]-0.2)k=i;if(k!==last){last=k;const cs=document.querySelectorAll('.lc');cs.forEach((c,j)=>c.classList.toggle('on',j===k));const c=cs[k];if(c&&c.scrollIntoView)c.scrollIntoView({block:'center',behavior:'smooth'})}},120)};
   if(sAud.readyState>=1)go();else{sAud.addEventListener('loadedmetadata',go,{once:true});sAud.load()}}
 function sPlayV(i,b){if(sPlay===i){sStop();return}sStop();if(!sAud){sAud=new Audio('audio/1-sheikh.m4a');sAud.preload='auto'}sPlay=i;b.textContent='■';b.parentNode.classList.add('on');
@@ -994,7 +1003,7 @@ openListen=function(){
    function tbReset(){tOn=false;tb.textContent='اسمع شرح الأبيات كلها'}
    tb.onclick=function(){if(tOn){tbReset();cancel();return}try{sStop()}catch(e){}tOn=true;tb.textContent='■ إيقاف';var k=0;(function nx(){if(!tOn)return;if(k>=SHR.length){tbReset();return}var v=k++;say(v,function(){setTimeout(nx,600)})})()};
    var vv=document.createElement('div');vv.textContent='v74';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
-   if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
+   var vc=window.__viaCont?true:false;if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);if(!vc){l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);if(!vc){l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}}
   }
  }catch(e){}
  return r;
@@ -1082,6 +1091,7 @@ openListen=function(){
 // the verse is closed: those words are marked as missed (never shown as correct) and the page moves on.
 var tailT=0;
 function tailFix(b){
+ if(b.hold)return null; // strict recall: while a hold is waiting for him to supply the missing word, never auto-pass the verse tail
  var k0=b.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>=LIM)return null;
  var v=WORDS[k0].v,lo=VS[v],hi=Math.min(VS[v+1]===undefined?WORDS.length:VS[v+1],LIM),idx=[],i;
  for(i=lo;i<hi;i++)if(WORDS[i].h!==2)idx.push(i);
@@ -1211,9 +1221,9 @@ function same(h,w){ // h heard norm, w word obj
   if(L>=4)return d<=1;
   return false;
 }
-const LOOK=2,CATCH=6;let LIM=WORDS.length;
+const LOOK=2,CATCH=24;let LIM=WORDS.length;
 function fresh(sv){return{rev:new Uint8Array(WORDS.length),mis:new Uint8Array(WORDS.length),ptr:VS[sv]||0,hn:0}}
-function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr,hn:s.hn||0}}
+function copy(s){return{rev:s.rev.slice(),mis:s.mis.slice(),ptr:s.ptr,hn:s.hn||0,hold:!!s.hold}}
 function reveal(st,i){st.rev[i]=1;st.mis[i]=0}
 function soft0(p){return false}
 function apply(base,tokens,partial,nSoft,final){
@@ -1246,7 +1256,7 @@ function apply(base,tokens,partial,nSoft,final){
         const cf=!!nx&&j+1<LIM&&same(nx,WORDS[j+1]);
         const ok=cnt===0||!nh||part.length>=3||cf;
         if(ok&&same(part,WORDS[j])){hit=j;conf=cnt>0&&nh&&cf}
-        else if(ok&&j+1<LIM&&part.length>=5&&same(part,{k:WORDS[j].k+WORDS[j+1].k,f:WORDS[j].f+WORDS[j+1].f})){hit=j;span=2}
+        else if(ok&&j+1<LIM&&part.length>=5){const cjk=WORDS[j].k+WORDS[j+1].k,cjf=WORDS[j].f+WORDS[j+1].f;if(Math.abs(fold(part).length-cjf.length)<=1&&same(part,{k:cjk,f:cjf})){hit=j;span=2}}
         else if(pend&&same(pend+part,WORDS[j])){hit=j}
         if(nh)cnt++;
       }
@@ -1298,15 +1308,22 @@ function apply(base,tokens,partial,nSoft,final){
           const two=nx&&j+1<LIM&&same(nx,WORDS[j+1]);
           if(j<st.ptr-1&&j<LIM&&!far(j)&&(two||(pi===0&&part.length>=6&&part===WORDS[j].k))&&(vv>=pv-1?same(part,WORDS[j]):fold(part)===WORDS[j].f)){st.rw=true;hit=j;jumped=true;break}}
       }
+      let gapN=0,gapShort=true,gapFuzzy=false;if(hit>=0&&hit>st.ptr){
+        for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;gapN++;if(WORDS[k].f.length>3)gapShort=false}
+        if(gapN>=1&&gapN<=3){const tail=hist.slice(-Math.min(hist.length,gapN+3));gapFuzzy=true;
+          for(let k=st.ptr;k<hit;k++){if(st.rev[k]||WORDS[k].h===2)continue;const wf=WORDS[k].f;let m=false;for(const hp of tail){if(hp&&lev(fold(hp),wf)<=Math.max(1,Math.floor(wf.length*0.5))){m=true;break}}if(!m){gapFuzzy=false;break}}}
+      }
+      const forgiven=base.hold&&gapN<=3&&gapFuzzy&&!force; /* forgive only while recovering from a hold (he is re-saying the words now): first-time omissions must hold, never silently pass */
+      if(hit>=0&&hit>st.ptr&&gapN>0&&!forgiven){
+        // strict recall: he skipped real words. Hold at the last correct word: reveal nothing, skip nothing; he recalls them himself.
+        if(!soft)st.hold=true;pend=part;unm++;hist.push(part);continue;
+      }
       if(hit>=0){
+        st.hold=false;
         if(WORDS[hit].h!==2)prog=true;
         if(!jumped&&!soft&&!anchor){
-          // skipped words: red only when clearly omitted. Headings, short words and words the engine garbled get the benefit of the doubt.
-          let u=unm;let nsk=0;for(let k=st.ptr;k<hit;k++)if(!st.rev[k]&&WORDS[k].h!==2)nsk++;
-          for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];
-            if(w.h===2){}
-            else if(!force&&(nsk<=1||(w.f.length<=3&&nsk<=2))){st.rev[k]=1;st.mis[k]=0}
-            else{st.mis[k]=1;logH(k,pi)}}
+          // only forgiven gaps reach here (bigger gaps hold above): reveal them without marking
+          for(let k=st.ptr;k<hit;k++){if(st.rev[k])continue;const w=WORDS[k];if(w.h!==2){st.rev[k]=1;st.mis[k]=0}}
         }
         if(anchor){let q=pi-1,wi=hit-1;while(q>=0&&wi>=lo0){if(WORDS[wi].h===2){wi--;continue}if(same(parts[q].p,WORDS[wi])){reveal(st,wi);q--;wi--}else break}}
         if(join)skipNext=true;
@@ -1315,8 +1332,8 @@ function apply(base,tokens,partial,nSoft,final){
       }else{pend=part;unm++}
       hist.push(part);
   }
-  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){st.mis[k]=1;logH(k,parts.length-1)}}
-  if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.mis[k]=1;logH(k,parts.length-1)}}st.ptr=k+1;if(w.h!==2)n--}}
+  if(unm>=2&&hits>0&&prog&&st.ptr<LIM&&WORDS[st.ptr].h!==2){let pk=st.ptr-1;while(pk>=0&&WORDS[pk].h===2)pk--;let k=st.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(pk>=0&&st.rev[pk]&&k<LIM&&!st.rev[k]){let back=true;const tp2=parts.slice(parts.length-unm);for(let q=0;q<tp2.length&&q<3;q++){const f2=fold(tp2[q].p);let m2=false;for(let j=Math.max(0,st.ptr-14);j<st.ptr;j++){if(WORDS[j].h!==2&&st.rev[j]&&lev(f2,WORDS[j].f)<=Math.max(1,Math.floor(WORDS[j].f.length*0.5))){m2=true;break}}if(!m2){back=false;break}}if(!back)st.hold=true}}
+  if(final&&hits>0&&unm>0&&!(st.ptr<LIM&&WORDS[st.ptr].h===2)){let n=Math.min(unm,2);const tp=parts.slice(parts.length-unm);let q=0;for(let k=st.ptr;k<LIM&&n>0;k++){const w=WORDS[k];if(w.h!==2&&!st.rev[k]){const hp=tp[q++];if(hp&&lev(fold(hp.p),w.f)<=Math.max(1,Math.floor(w.f.length*0.5))){st.rev[k]=1;st.mis[k]=0}else{st.hold=true;break}}st.ptr=k+1;if(w.h!==2)n--}}
   return st;
 }
 // ---- UI
@@ -1331,7 +1348,7 @@ function scrollStart(){setTimeout(()=>{const e=built[startV-1];if(startV>1&&e)e.
 function goVerse(v){if(listening)return;sel.value=v+1;if(endV<v+1){endV=VERSES.length;sel2.value=endV}rng()}
 function setLim(){LIM=VS[endV]??WORDS.length}
 function typedTokens(){const t=$('typed').value.trim();return t?t.split(/\s+/):[]}
-let st=base;
+let st=base;let holdBuzzed=false,holdSince=0;
 let hw=null;
 function compute(){const ty=typedTokens();LOGH=true;const s=apply(base,[...live,...ty],!ty.length&&listening,live.length);LOGH=false;
   if(s.rw)hw=null;
@@ -1369,6 +1386,7 @@ function render(){
   }}
   $('status').textContent=(listening?'أسمعك… ':'متوقف · ')+rc+' كلمة';try{xr(rc)}catch(e){}
   {const lv=built[hideOn?endV-1:VERSES.length-1];const sh=!!lv&&!lv.classList.contains('vh');if($('endline').hidden===sh)$('endline').hidden=!sh}
+  if(st.hold){if(!holdSince)holdSince=Date.now();if(!holdBuzzed)setTimeout(function(){if(st.hold&&!holdBuzzed){holdBuzzed=true;vib([70,60,70])}},1500)}else{holdSince=0;holdBuzzed=false}
   followScroll(lastW);moveHL();
   if(listening&&!finishing&&st.ptr>=LIM){finishing=true;setTimeout(()=>stop(true),500)}
   if(peekV>=0&&cur!==peekV)peekSet(-1);
@@ -1407,7 +1425,7 @@ var stSig='',stT=0,stN=0,stL=0;
 function stallChk(pick){var rv=0;for(var i=0;i<base.rev.length;i++)if(base.rev[i])rv++;var sig=base.ptr+':'+(base.hn||0)+':'+rv,now=Date.now();if(now-stL>12000){stT=now;stN=0}stL=now;
  if(sig!==stSig){stSig=sig;stT=now;stN=0;return}
  stN+=pick.trim().split(/\s+/).length;
- if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){if(j>base.ptr){for(var k2=base.ptr;k2<j;k2++)if(!base.rev[k2]&&WORDS[k2].h!==2){base.rev[k2]=1;base.mis[k2]=0}}base.ptr=j;base.hn=0;jumped=true;break}}}if(!jumped){var k=base.ptr;while(k<LIM&&WORDS[k].h===2)k++;if(k<LIM){base.rev[k]=1;base.mis[k]=0;base.ptr=k+1;base.hn=0;try{toast('تم تخطي الكلمة')}catch(x){}}}dg('stall-skip');stSig='';stT=now;stN=0}}
+ if(stN>=2&&now-stT>=3000&&base.ptr<WORDS.length){var toks=pick.trim().split(/\s+/).map(function(t){return norm(t)}).filter(function(t){return t});var jumped=false;if(toks.length>=2){var lo=Math.max(0,base.ptr-30),hi=Math.min(LIM,base.ptr+40);for(var j=lo;j<hi;j++){if(WORDS[j].h===2||j<=base.ptr)continue;var n2=j+1;while(n2<LIM&&WORDS[n2].h===2)n2++;if(sameX(toks[0],WORDS[j])&&(n2>=LIM||sameX(toks[1],WORDS[n2]))){var gN=0,gS=true;for(var k2=base.ptr;k2<j;k2++){if(base.rev[k2]||WORDS[k2].h===2)continue;gN++;if(WORDS[k2].f.length>3)gS=false}if(gN===0){for(var k3=base.ptr;k3<j;k3++)if(!base.rev[k3]&&WORDS[k3].h!==2){base.rev[k3]=1;base.mis[k3]=0}base.ptr=j;base.hn=0}else{base.hold=true}jumped=true;break}}}if(!jumped)base.hold=true;dg('stall-hold');stSig='';stT=now;stN=0}}
 var lastRT=Date.now();setInterval(function(){if(listening&&want&&Date.now()-lastRT>60000){lastRT=Date.now();dg('quiet-restart');try{begin()}catch(x){}}},2500);
 function begin(){killRec();lastAct=Date.now();lastRT=Date.now();
   if(!SR){$('err').textContent='هذا المتصفح لا يدعم التعرف على الصوت. افتح الصفحة في كروم.';dg('no-SpeechRecognition');return}
@@ -1523,6 +1541,7 @@ window.__t={apply,fresh,WORDS,VS,render,tailFix:(b)=>tailFix(b),setLive:(a)=>{li
 var hv={},hu=0,testOn=false,loopOn=false,loopN=0,lastRc=0,LV={},TS=[];
 try{LV=JSON.parse(localStorage.getItem('jaz_lv2')||'{}')||{};TS=JSON.parse(localStorage.getItem('jaz_tests')||'[]')||[]}catch(x){}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(x){}}
+let actx=null;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t0=actx.currentTime;[0,0.18].forEach(o=>{const osc=actx.createOscillator(),g=actx.createGain();osc.type='sine';osc.frequency.value=660;g.gain.setValueAtTime(0.0001,t0+o);g.gain.exponentialRampToValueAtTime(0.08,t0+o+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+o+0.15);osc.connect(g);g.connect(actx.destination);osc.start(t0+o);osc.stop(t0+o+0.16)})}catch(x){}}
 function xr(rc){
   if(listening&&rc>lastRc)vib(8);lastRc=rc;
   const s=VS[startV-1]||0,d=Math.max(1,LIM-s);let f=(st.ptr-s)/d;f=Math.max(0,Math.min(1,f));
@@ -1595,7 +1614,7 @@ $('wk').onclick=()=>{if(!$('rv').hidden&&$('rvt').dataset.k==='w'){$('rv').hidde
 const TASH=TV.map(v=>[v[0],v[1]]),SPR=[[0.0, 7.74], [7.85, 14.9], [15.35, 23.32], [23.32, 31.4], [31.4, 39.24], [39.93, 47.18], [47.93, 54.46], [54.26, 65.36], [65.16, 74.2], [74.2, 82.82], [82.82, 90.62], [90.55, 98.33], [98.3, 106.1], [106.1, 114.5], [114.95, 123.56], [123.85, 131.56], [131.56, 140.26], [140.26, 148.24], [148.24, 156.32], [156.12, 169.02], [169.19, 177.34], [177.34, 186.38], [186.38, 194.68], [194.68, 202.32], [202.32, 211.4], [211.4, 219.94], [219.74, 231.28], [231.49, 239.8], [240.27, 248.42], [249.17, 256.8], [256.8, 264.62], [264.62, 272.92], [272.99, 281.72], [281.52, 294.4], [294.33, 303.66], [303.77, 312.84], [313.05, 321.2], [321.2, 329.14], [329.41, 337.58], [337.58, 346.32], [346.12, 358.72], [358.72, 366.7], [366.7, 375.26], [375.06, 387.48], [387.48, 396.96], [396.96, 405.02], [405.02, 413.18], [413.18, 422.2], [422.2, 431.54], [431.87, 439.92], [440.35, 449.1], [448.9, 462.24], [462.24, 469.96], [469.96, 478.16], [477.96, 488.3], [488.3, 495.84], [495.84, 504.98], [504.98, 512.58], [512.58, 521.3], [521.39, 529.2], [529.2, 538.92], [538.72, 554.5], [554.61, 562.92], [562.92, 572.96], [572.76, 586.4], [586.4, 594.62], [594.62, 602.9], [602.9, 612.92], [612.72, 624.58], [624.58, 633.84], [633.84, 641.94], [642.07, 650.82], [650.62, 662.84], [663.21, 672.04], [672.31, 681.16], [681.81, 690.48], [690.48, 698.6], [698.85, 707.94], [707.74, 721.12], [721.12, 729.24], [729.85, 738.3], [738.91, 747.12], [747.12, 756.6], [756.6, 766.84], [766.84, 774.84], [774.64, 785.0], [785.07, 793.74], [793.74, 802.26], [802.26, 811.08], [811.08, 820.0], [820.0, 829.92], [829.92, 839.28], [839.28, 848.42], [848.22, 859.96], [859.96, 869.22], [869.22, 877.3], [877.3, 885.98], [885.98, 894.96], [894.96, 903.9], [903.9, 912.48], [912.28, 923.52], [923.52, 932.62], [933.15, 940.88], [940.68, 952.96], [953.23, 961.54], [961.34, 971.52], [971.52, 998.88]];let sAud=null,sPlay=-1,sTm=0,cTm=0,sCont=false,sRate=1,sRep=1,sLeft=1;try{const r=parseFloat(localStorage.getItem('jaz_rate'));if(r>=0.5&&r<=2)sRate=r}catch(e){}
 function sStop(){clearInterval(sTm);clearInterval(cTm);sCont=false;const pall=$('pall');if(pall)pall.textContent='▶ تشغيل مقدمة الجزرية كاملة';const cb=$('cst');if(cb)cb.hidden=true;document.querySelectorAll('.lc.on').forEach(c=>c.classList.remove('on'));if(sAud){try{sAud.pause()}catch(e){}}sPlay=-1;document.querySelectorAll('.lc .pb').forEach(b=>{b.textContent='▶';b.parentNode.classList.remove('on')})}
 
-function contStart(){if(listening){toast('أوقف التسميع أولاً');return}openListen();sStop();if(!sAud){sAud=new Audio('/jazariyya/1-ghamdi.mp3');sAud.preload='auto'}sCont=true;{const p0=$('pall');if(p0)p0.textContent='■ إيقاف الاستماع'}
+function contStart(){if(listening){toast('أوقف التسميع أولاً');return}window.__viaCont=1;try{openListen()}finally{window.__viaCont=0}sStop();if(!sAud){sAud=new Audio('/jazariyya/1-ghamdi.mp3');sAud.preload='auto'}sCont=true;{const p0=$('pall');if(p0)p0.textContent='■ إيقاف الاستماع'}
   const go=()=>{try{sAud.playbackRate=sRate;sAud.currentTime=SPR[0][0];const p=sAud.play();if(p&&p.catch)p.catch(()=>sStop())}catch(e){sStop()}clearInterval(cTm);let last=-1;cTm=setInterval(()=>{if(!sAud)return;const t=sAud.currentTime;if(sAud.ended||t>=SPR[SPR.length-1][1]){sStop();return}let k=0;for(let i=0;i<SPR.length;i++)if(t>=SPR[i][0]-0.2)k=i;if(k!==last){last=k;const cs=document.querySelectorAll('.lc');cs.forEach((c,j)=>c.classList.toggle('on',j===k));const c=cs[k];if(c&&c.scrollIntoView)c.scrollIntoView({block:'center',behavior:'smooth'})}},120)};
   if(sAud.readyState>=1)go();else{sAud.addEventListener('loadedmetadata',go,{once:true});sAud.load()}}
 function sPlayV(i,b){if(sPlay===i){sStop();return}sStop();if(!sAud){sAud=new Audio('/jazariyya/1-ghamdi.mp3');sAud.preload='auto'}sPlay=i;b.textContent='■';b.parentNode.classList.add('on');
@@ -1924,7 +1943,7 @@ openListen=function(){
    function tbReset(){tOn=false;tb.textContent='اسمع شرح الأبيات كلها'}
    tb.onclick=function(){if(tOn){tbReset();cancel();return}try{sStop()}catch(e){}tOn=true;tb.textContent='■ إيقاف';var k=0;(function nx(){if(!tOn)return;if(k>=107){tbReset();return}var v=k++;say(v,function(){setTimeout(nx,600)})})()};
    var vv=document.createElement('div');vv.textContent='v74';vv.style.cssText='flex-basis:100%;font-size:11px;color:var(--mute);text-align:center;opacity:.7';
-   if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}
+   var vc=window.__viaCont?true:false;if(pa&&pa.parentNode===l){l.insertBefore(vv,pa.nextSibling);l.insertBefore(tb,pa.nextSibling);if(!vc){l.insertBefore(nt,pa.nextSibling);l.insertBefore(b,pa.nextSibling)}}else{l.insertBefore(vv,l.firstChild);l.insertBefore(tb,l.firstChild);if(!vc){l.insertBefore(nt,l.firstChild);l.insertBefore(b,l.firstChild)}}
   }
  }catch(e){}
  return r;
@@ -2012,6 +2031,7 @@ openListen=function(){
 // the verse is closed: those words are marked as missed (never shown as correct) and the page moves on.
 var tailT=0;
 function tailFix(b){
+ if(b.hold)return null; // strict recall: while a hold is waiting for him to supply the missing word, never auto-pass the verse tail
  var k0=b.ptr;while(k0<LIM&&WORDS[k0].h===2)k0++;if(k0>=LIM)return null;
  var v=WORDS[k0].v,lo=VS[v],hi=Math.min(VS[v+1]===undefined?WORDS.length:VS[v+1],LIM),idx=[],i;
  for(i=lo;i<hi;i++)if(WORDS[i].h!==2)idx.push(i);
