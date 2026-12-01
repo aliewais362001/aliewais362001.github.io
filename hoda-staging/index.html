@@ -340,7 +340,7 @@ function render(){
   h+=`<div class="row"><button class="btn" id="dn">${done[key]?"تم، جزاك الله خيرا ✓":"قرأت الدرس"}</button><button class="btn alt" id="nx">درس آخر</button></div>`;
   {const j=(dayN()+off)%LIB.length;h+='<h3>من المكتبة اليوم</h3>'+cardHTML(j)}
   const now=new Date();const nh=now.getHours()+now.getMinutes()/60;const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});const T=ptGet();
-  const due={am:nh>=T.fajr&&nh<T.fajr+2,pm:nh>=T.asr+2&&nh<T.asr+4,qr:nh>=20&&nh<21.5,sl:nh>=22&&nh<23.7};
+  const due={am:nh>=T.fajr&&nh<T.fajr+2,pm:nh>=T.asr+2&&nh<T.asr+4,qr:false,sl:nh>=22&&nh<23.7};
   R.filter(r=>rm[r.k]&&due[r.k]).forEach(r=>h+=`<div class="card due"><span class="chip">${I.bellc}تذكير</span> ${r.t}</div>`);
  }
  if(tab==="sections"){
@@ -354,7 +354,7 @@ function render(){
  }
  if(tab==="rem"){
   const rm=ld("rem",{am:1,pm:1,qr:1,sl:1});const T=ptGet();
-  const when={am:"بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"بعد العصر بساعتين ("+fmtT(T.asr+2)+")",qr:"قرابة 8:00 مساء",sl:"10:00 مساء"};
+  const when={am:"بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"بعد العصر بساعتين ("+fmtT(T.asr+2)+")",qr:"دون وقت محدد",sl:"10:00 مساء"};
   h+=`<h3>التذكيرات</h3><div class="card">`+R.map(r=>`<label class="habit"><input type="checkbox" data-r="${r.k}" ${rm[r.k]?"checked":""}><span class="t">${r.t}<small>${when[r.k]}</small></span></label>`).join("")+`</div><div class="card"><small>المواعيد تتبع مواقيت ${place().label} (${methName(place().m)}) وتتحدث كل يوم. في هذه النسخة التجريبية تظهر التذكيرات داخل صفحة «اليوم» عند فتح التطبيق في وقتها. الإشعارات خارج التطبيق تحتاج خطوة إضافية في نسخة لاحقة.</small></div>`;
  }
  if(tab==="src"){
