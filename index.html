@@ -214,7 +214,7 @@ body.blank .w.nw{color:#00a9c9!important}
 <li><span><b>الشرح:</b> شرح كل بيت مع أمثلة من الكتاب، وبصوت رجل: "اسمع شرح الأبيات كلها"، ودروس الشيخ فارس عنتر.</span></li>
 <li><span><b>الاختبار والمراجعة:</b> يظهر نصف البيت وتكمل أنت، وتراجع الأبيات الضعيفة وما حفظته.</span></li>
 <li><span><b>زرّا الأخطاء والكتاب:</b> الكلمات التي أخطأت فيها، والأبيات بالتشكيل.</span></li>
-</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ١٠:٠٠ ص</div></div>
+</ul><p class="how" style="margin:10px 2px 0;font-size:14px;line-height:1.7;color:#4a3f2e;text-align:right">طريقة العمل: اضغط «ابدأ» ثم اختر التحفة أو الجزرية. لكل واحدة صفحتها، وحفظها وأخطاؤها ومراجعتها منفصلة. اضغط الميكروفون وسمّع من حفظك، فتظهر الكلمات وأنت تقرؤها. اضغط «إيقاف» لإخفاء كل شيء. زر الأخطاء يجمع كلماتك الخاطئة، والمراجعة تعرض نصف البيت لتكمله، والاستماع للأبيات. (التحفة فيها الشرح وصوت الشيخ، والجزرية فيها صوت الشيخ سعد الغامدي.)</p></div><div class="gw"><button class="go" id="spgo">ابدأ</button><button id="gdo" type="button">▶ شرح التطبيق من الألف للياء</button><button id="shr" type="button" style="margin-top:8px">شارك التطبيق</button></div><script>(function(){var b=document.getElementById('shr');if(!b)return;b.onclick=function(){var u=location.origin+'/',t='سمّع تحفة الأطفال والجزرية بصوتك، والتطبيق يسمعك كلمة كلمة:',done=function(){b.textContent='تم نسخ الرابط ✓';setTimeout(function(){b.textContent='شارك التطبيق'},2500)};if(navigator.share){navigator.share({title:'تسميع التحفة والجزرية',text:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t+' '+u).then(done,function(){prompt('انسخ الرابط:',u)})}else{prompt('انسخ الرابط:',u)}}})()</script><div class="by">تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</div><div id="vtag" style="margin-top:8px;font-size:12px;color:#d8c9a3;opacity:.9;text-align:center">إصدار ٩٩ · ٠١/١٢ · ٠١:٠٥ م</div></div>
 <div id="appt"><div class="top">
 <h1>تسميع تحفة الأطفال</h1>
 <div class="row"><button class="ghost sm tg" id="reset">إعادة</button><button class="ghost sm tg" id="tmode">اختبار</button><button class="ghost sm tg" id="lmode">تكرار</button><button class="ghost sm tg" id="lst">استماع</button><button class="ghost sm tg" id="wk">مراجعة</button><button class="ghost sm tg sq" id="dk" aria-label="الوضع الليلي"></button></div><div id="pg"><i></i></div>
@@ -760,7 +760,7 @@ function openProgImg(){const l=openPanel('p','صورة التقدم');const cv=p
   const hint=document.createElement('div');hint.className='scs';hint.style.flexBasis='100%';hint.textContent='اضغط مطولاً على الصورة لحفظها، أو زر مشاركة لإرسالها';
   w.appendChild(sb);l.appendChild(w);l.appendChild(hint)}
 let lpT=0,lpFired=false,lpSwallow=0;const lpm=document.createElement('div');lpm.id='lpm';lpm.hidden=true;
-[['lq','اختبار','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17v.5"/><circle cx="12" cy="12" r="9"/></svg>'],['lc','استماع باستمرار','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M4 5v14l8-7zM12 5v14l8-7z"/></svg>'],['lsh','شرح الأبيات','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M9 8h6M9 12h6"/></svg>'],['lfs','حجم الخط','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M9 4L3 20h2.4l1.3-3.6h5.6L13.6 20H16L10 4zm-1.6 11L9.8 8.4 12.2 15zM18 9h-1.6l-2.9 7h1.5l.6-1.5h3.1l.6 1.5H21z"/></svg>'],['lkh','ختمة','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"/></svg>']].forEach(o=>{const b=document.createElement('button');b.id=o[0];b.type='button';b.innerHTML='<span class="li">'+o[2]+'</span><span class="lx">'+o[1]+'</span>';lpm.appendChild(b)});
+[['lq','اختبار','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17v.5"/><circle cx="12" cy="12" r="9"/></svg>'],['lc','استماع باستمرار','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M4 5v14l8-7zM12 5v14l8-7z"/></svg>'],['lsh','شرح الأبيات','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M9 8h6M9 12h6"/></svg>'],['lfs','حجم الخط','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M9 4L3 20h2.4l1.3-3.6h5.6L13.6 20H16L10 4zm-1.6 11L9.8 8.4 12.2 15zM18 9h-1.6l-2.9 7h1.5l.6-1.5h3.1l.6 1.5H21z"/></svg>'],['lkh','ختمة','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"/></svg>'],['ltr','جولة التعريف','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>']].forEach(o=>{const b=document.createElement('button');b.id=o[0];b.type='button';b.innerHTML='<span class="li">'+o[2]+'</span><span class="lx">'+o[1]+'</span>';lpm.appendChild(b)});
 document.body.appendChild(lpm);
 function lpHide(){lpm.hidden=true}
 function lpShow(){const r=$('mic').getBoundingClientRect();lpm.style.bottom=Math.max(10,innerHeight-r.top+12)+'px';lpm.style.right=Math.max(8,innerWidth-r.right)+'px';lpm.hidden=false;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
@@ -769,6 +769,56 @@ mc.addEventListener('pointerdown',()=>{lpFired=false;clearTimeout(lpT);if(listen
 ['pointerup','pointercancel','pointerleave'].forEach(t=>mc.addEventListener(t,()=>clearTimeout(lpT)));
 mc.addEventListener('contextmenu',e=>e.preventDefault());
 mc.addEventListener('click',e=>{if(lpFired||Date.now()<lpSwallow){lpFired=false;e.stopImmediatePropagation();e.preventDefault()}else lpHide()},true);
+;(function(){
+var ROOT='appt',KEY='tour_v1';
+function R(){return document.getElementById(ROOT)}
+function gel(id){var r=R();var e=r?r.querySelector('#'+id):null;if(e&&(e.offsetWidth||e.offsetHeight))return e;var cs=document.querySelectorAll('#'+id);for(var i=0;i<cs.length;i++)if(cs[i].offsetWidth||cs[i].offsetHeight)return cs[i];return e}
+var STEPS=[
+['mic','دوس هنا وابدأ سمّع من حفظك، والتطبيق هيظهرلك الكلمات كلمة كلمة. ولو دوست مطولاً هتفتحلك قايمة فيها اختصارات زيادة'],
+['lst','من هنا تسمع التلاوة بصوت الشيخ: كاملة أو من أي بيت'],
+['wk','المراجعة: بترجعلك الأبيات اللي محتاجة تثبيت'],
+['tmode','وضع الاختبار: يختبرك في اللي حفظته'],
+['lmode','وضع التكرار: يعيد معاك الجزء اللي اخترته'],
+['reset','يبدأ التسميع من الأول من جديد'],
+['dk','الوضع الليلي'],
+['dgoal','هدفك اليومي: عدد الأبيات اللي سمّعتها النهارده'],
+['nx1','تلميح: يظهرلك الكلمة الجاية'],
+['nx2','يكشفلك البيت الجاي كله'],
+['hide','يخبي النص وأنت بتسمّع'],
+['show','يرجّع النص تاني'],
+['mis','كل الكلمات اللي غلطت فيها متجمعة هنا'],
+];
+var ov=null,idx=0,ring=null;
+function kill(){if(ov){try{ov.remove()}catch(e){}ov=null}if(ring){try{ring.style.outline=ring.__ol||''}catch(e){}ring=null}}
+function finish(){try{localStorage.setItem(KEY,'1')}catch(e){}kill();try{toast('تقدر تعيد الجولة أي وقت: دوس مطولاً على الميكروفون واختار «جولة التعريف»')}catch(e){}}
+function step(){kill();if(idx>=STEPS.length){finish();return}
+ var t=gel(STEPS[idx][0]);if(!t||!(t.offsetWidth||t.offsetHeight)){idx++;step();return}
+ try{t.scrollIntoView({block:'center'})}catch(e){}
+ var r=t.getBoundingClientRect();
+ t.__ol=t.style.outline;t.style.outline='3px solid #d4a017';t.style.outlineOffset='2px';ring=t;
+ ov=document.createElement('div');
+ ov.style.cssText='position:fixed;z-index:2147483000;background:#fffdf5;color:#3a3226;border:2px solid #d4a017;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.25);text-align:right';
+ var tx=document.createElement('div');tx.textContent=STEPS[idx][1];ov.appendChild(tx);
+ var row=document.createElement('div');row.style.cssText='display:flex;gap:10px;margin-top:8px;align-items:center';
+ var cnt=document.createElement('span');cnt.style.cssText='font-size:12px;opacity:.6;margin-inline-end:auto';cnt.textContent=(idx+1)+' / '+STEPS.length;
+ var sk=document.createElement('button');sk.type='button';sk.textContent='تخطي';sk.style.cssText='background:none;border:0;color:#1d6f50;font-size:14px;cursor:pointer';sk.onclick=function(){finish()};
+ var nx=document.createElement('button');nx.type='button';nx.textContent=idx===STEPS.length-1?'تمام':'التالي';nx.style.cssText='background:#1d6f50;color:#fff;border:0;border-radius:8px;padding:6px 16px;font-size:14px;cursor:pointer';nx.onclick=function(){idx++;step()};
+ row.appendChild(cnt);row.appendChild(sk);row.appendChild(nx);ov.appendChild(row);
+ document.body.appendChild(ov);
+ var w=Math.min(290,innerWidth-24);ov.style.width=w+'px';
+ var x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,innerWidth-w-12));
+ var bh=ov.offsetHeight;var y=(r.top>bh+18)?(r.top-bh-10):(r.bottom+10);
+ ov.style.left=x+'px';ov.style.top=Math.max(8,y)+'px';
+}
+function startTour(force){if(!force){try{if(localStorage.getItem(KEY))return}catch(e){}}idx=0;step()}
+try{var mi=lpm.querySelector('#ltr');if(mi)mi.onclick=function(){lpHide();startTour(true)}}catch(e){}
+var tries=0;(function poll(){tries++;var seen=false;try{seen=!!localStorage.getItem(KEY)}catch(e){}
+ if(seen||tries>150)return;
+ var rt=R();var sp=document.getElementById('splash');var spOn=sp&&sp.getBoundingClientRect().height>0;
+ var chv=document.getElementById('chv');
+ if(rt&&rt.offsetWidth>0&&!spOn&&!chv){startTour(false);return}
+ setTimeout(poll,2000)})();
+})();
 ($('ls')||{}).onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}if($('rv').hidden||$('rvt').dataset.k!=='l')openListen()};
 lpm.querySelector('#lq').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}startQuiz()};lpm.querySelector('#lc').onclick=()=>{lpHide();contStart()};lpm.querySelector('#lkh').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}khatma=true;sel.value=1;sel2.value=VERSES.length;rng();setHide(true);toast('ختمة: اضغط الميكروفون وسمّع القصيدة كاملة. الأخطاء تظهر في النهاية')};lpm.querySelector('#lfs').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}openFont()};lpm.querySelector('#lsh').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}openSharh()};
 document.addEventListener('pointerdown',e=>{if(!lpm.hidden&&!lpm.contains(e.target)&&e.target!==mc&&!mc.contains(e.target))lpHide()},true);
@@ -1697,7 +1747,7 @@ function openProgImg(){const l=openPanel('p','صورة التقدم');const cv=p
   const hint=document.createElement('div');hint.className='scs';hint.style.flexBasis='100%';hint.textContent='اضغط مطولاً على الصورة لحفظها، أو زر مشاركة لإرسالها';
   w.appendChild(sb);l.appendChild(w);l.appendChild(hint)}
 let lpT=0,lpFired=false,lpSwallow=0;const lpm=document.createElement('div');lpm.id='lpm';lpm.hidden=true;
-[['lq','اختبار','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17v.5"/><circle cx="12" cy="12" r="9"/></svg>'],['lc','استماع باستمرار','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M4 5v14l8-7zM12 5v14l8-7z"/></svg>'],['lsh','شرح الأبيات','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M9 8h6M9 12h6"/></svg>'],['lfs','حجم الخط','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M9 4L3 20h2.4l1.3-3.6h5.6L13.6 20H16L10 4zm-1.6 11L9.8 8.4 12.2 15zM18 9h-1.6l-2.9 7h1.5l.6-1.5h3.1l.6 1.5H21z"/></svg>'],['lkh','ختمة','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"/></svg>']].forEach(o=>{const b=document.createElement('button');b.id=o[0];b.type='button';b.innerHTML='<span class="li">'+o[2]+'</span><span class="lx">'+o[1]+'</span>';lpm.appendChild(b)});
+[['lq','اختبار','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17v.5"/><circle cx="12" cy="12" r="9"/></svg>'],['lc','استماع باستمرار','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M4 5v14l8-7zM12 5v14l8-7z"/></svg>'],['lsh','شرح الأبيات','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M9 8h6M9 12h6"/></svg>'],['lfs','حجم الخط','<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M9 4L3 20h2.4l1.3-3.6h5.6L13.6 20H16L10 4zm-1.6 11L9.8 8.4 12.2 15zM18 9h-1.6l-2.9 7h1.5l.6-1.5h3.1l.6 1.5H21z"/></svg>'],['lkh','ختمة','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"/></svg>'],['ltr','جولة التعريف','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>']].forEach(o=>{const b=document.createElement('button');b.id=o[0];b.type='button';b.innerHTML='<span class="li">'+o[2]+'</span><span class="lx">'+o[1]+'</span>';lpm.appendChild(b)});
 document.body.appendChild(lpm);
 function lpHide(){lpm.hidden=true}
 function lpShow(){const r=$('mic').getBoundingClientRect();lpm.style.bottom=Math.max(10,innerHeight-r.top+12)+'px';lpm.style.right=Math.max(8,innerWidth-r.right)+'px';lpm.hidden=false;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
@@ -1706,6 +1756,56 @@ mc.addEventListener('pointerdown',()=>{lpFired=false;clearTimeout(lpT);if(listen
 ['pointerup','pointercancel','pointerleave'].forEach(t=>mc.addEventListener(t,()=>clearTimeout(lpT)));
 mc.addEventListener('contextmenu',e=>e.preventDefault());
 mc.addEventListener('click',e=>{if(lpFired||Date.now()<lpSwallow){lpFired=false;e.stopImmediatePropagation();e.preventDefault()}else lpHide()},true);
+;(function(){
+var ROOT='appj',KEY='tour_v1';
+function R(){return document.getElementById(ROOT)}
+function gel(id){var r=R();var e=r?r.querySelector('#'+id):null;if(e&&(e.offsetWidth||e.offsetHeight))return e;var cs=document.querySelectorAll('#'+id);for(var i=0;i<cs.length;i++)if(cs[i].offsetWidth||cs[i].offsetHeight)return cs[i];return e}
+var STEPS=[
+['mic','دوس هنا وابدأ سمّع من حفظك، والتطبيق هيظهرلك الكلمات كلمة كلمة. ولو دوست مطولاً هتفتحلك قايمة فيها اختصارات زيادة'],
+['lst','من هنا تسمع التلاوة بصوت الشيخ: كاملة أو من أي بيت'],
+['wk','المراجعة: بترجعلك الأبيات اللي محتاجة تثبيت'],
+['tmode','وضع الاختبار: يختبرك في اللي حفظته'],
+['lmode','وضع التكرار: يعيد معاك الجزء اللي اخترته'],
+['reset','يبدأ التسميع من الأول من جديد'],
+['dk','الوضع الليلي'],
+['dgoal','هدفك اليومي: عدد الأبيات اللي سمّعتها النهارده'],
+['nx1','تلميح: يظهرلك الكلمة الجاية'],
+['nx2','يكشفلك البيت الجاي كله'],
+['hide','يخبي النص وأنت بتسمّع'],
+['show','يرجّع النص تاني'],
+['mis','كل الكلمات اللي غلطت فيها متجمعة هنا'],
+];
+var ov=null,idx=0,ring=null;
+function kill(){if(ov){try{ov.remove()}catch(e){}ov=null}if(ring){try{ring.style.outline=ring.__ol||''}catch(e){}ring=null}}
+function finish(){try{localStorage.setItem(KEY,'1')}catch(e){}kill();try{toast('تقدر تعيد الجولة أي وقت: دوس مطولاً على الميكروفون واختار «جولة التعريف»')}catch(e){}}
+function step(){kill();if(idx>=STEPS.length){finish();return}
+ var t=gel(STEPS[idx][0]);if(!t||!(t.offsetWidth||t.offsetHeight)){idx++;step();return}
+ try{t.scrollIntoView({block:'center'})}catch(e){}
+ var r=t.getBoundingClientRect();
+ t.__ol=t.style.outline;t.style.outline='3px solid #d4a017';t.style.outlineOffset='2px';ring=t;
+ ov=document.createElement('div');
+ ov.style.cssText='position:fixed;z-index:2147483000;background:#fffdf5;color:#3a3226;border:2px solid #d4a017;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.25);text-align:right';
+ var tx=document.createElement('div');tx.textContent=STEPS[idx][1];ov.appendChild(tx);
+ var row=document.createElement('div');row.style.cssText='display:flex;gap:10px;margin-top:8px;align-items:center';
+ var cnt=document.createElement('span');cnt.style.cssText='font-size:12px;opacity:.6;margin-inline-end:auto';cnt.textContent=(idx+1)+' / '+STEPS.length;
+ var sk=document.createElement('button');sk.type='button';sk.textContent='تخطي';sk.style.cssText='background:none;border:0;color:#1d6f50;font-size:14px;cursor:pointer';sk.onclick=function(){finish()};
+ var nx=document.createElement('button');nx.type='button';nx.textContent=idx===STEPS.length-1?'تمام':'التالي';nx.style.cssText='background:#1d6f50;color:#fff;border:0;border-radius:8px;padding:6px 16px;font-size:14px;cursor:pointer';nx.onclick=function(){idx++;step()};
+ row.appendChild(cnt);row.appendChild(sk);row.appendChild(nx);ov.appendChild(row);
+ document.body.appendChild(ov);
+ var w=Math.min(290,innerWidth-24);ov.style.width=w+'px';
+ var x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,innerWidth-w-12));
+ var bh=ov.offsetHeight;var y=(r.top>bh+18)?(r.top-bh-10):(r.bottom+10);
+ ov.style.left=x+'px';ov.style.top=Math.max(8,y)+'px';
+}
+function startTour(force){if(!force){try{if(localStorage.getItem(KEY))return}catch(e){}}idx=0;step()}
+try{var mi=lpm.querySelector('#ltr');if(mi)mi.onclick=function(){lpHide();startTour(true)}}catch(e){}
+var tries=0;(function poll(){tries++;var seen=false;try{seen=!!localStorage.getItem(KEY)}catch(e){}
+ if(seen||tries>150)return;
+ var rt=R();var sp=document.getElementById('splash');var spOn=sp&&sp.getBoundingClientRect().height>0;
+ var chv=document.getElementById('chv');
+ if(rt&&rt.offsetWidth>0&&!spOn&&!chv){startTour(false);return}
+ setTimeout(poll,2000)})();
+})();
 ($('ls')||{}).onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}if($('rv').hidden||$('rvt').dataset.k!=='l')openListen()};
 lpm.querySelector('#lq').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}startQuiz()};lpm.querySelector('#lc').onclick=()=>{lpHide();contStart()};lpm.querySelector('#lkh').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}khatma=true;sel.value=1;sel2.value=VERSES.length;rng();setHide(true);toast('ختمة: اضغط الميكروفون وسمّع القصيدة كاملة. الأخطاء تظهر في النهاية')};lpm.querySelector('#lfs').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}openFont()};lpm.querySelector('#lsh').onclick=()=>{lpHide();if(listening){toast('أوقف التسميع أولاً');return}openSharh()};
 document.addEventListener('pointerdown',e=>{if(!lpm.hidden&&!lpm.contains(e.target)&&e.target!==mc&&!mc.contains(e.target))lpHide()},true);
