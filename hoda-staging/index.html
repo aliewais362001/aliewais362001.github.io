@@ -408,7 +408,7 @@ function libHTML(){
   const p=pgBar("lib:"+(lf||"q")+":"+lq,"بطاقة",idxs.length);
   return o+p.bar+cardHTML(idxs[p.i])+p.nav}
  const favn=Object.keys(ld("fav",{})).length;
- const RI={"أساس البيت":"home","الأحفاد":"sun","الأغنياء وأهل المال":"ok","الأقارب وصلة الرحم":"shield","الجيران":"home","الخدم والعمالة":"check","الضيوف":"bell","الفقراء":"ok","المرضى والمصابون":"warn","تربية الأولاد":"sun","حقوق الزوجين":"shield","حل المشاكل":"check","ذوو العاهات":"shield","عبادة البيت":"moon","قصص لأولادنا":"book","تيسير الزواج":"home","بيت النبي ﷺ مع أزواجه":"bell"};const tiles=rooms.map(r=>[r,r,I[RI[r]]||I.book,RC[r]||"#8a2b43",LIB.filter(x=>x.room===r).length.toLocaleString("ar-EG")+" بطاقة"]);
+ const tiles=rooms.map(r=>[r,r,RIC(r)||I.book,RC[r]||"#8a2b43",LIB.filter(x=>x.room===r).length.toLocaleString("ar-EG")+" بطاقة"]);
  tiles.push(["fav","★ المحفوظة",I.ok,"#2f7d5b",favn.toLocaleString("ar-EG")+" محفوظة"]);
  tiles.push(["sahih","صحيح فقط",I.ok,"#2f7d5b",LIB.filter(x=>x.kind==="sahih").length.toLocaleString("ar-EG")+" بطاقة"]);
  tiles.push(["mixed","مختلف في درجته",I.shield,"#b98a14",LIB.filter(x=>x.kind==="mixed"||x.kind==="hasan").length.toLocaleString("ar-EG")+" بطاقة"]);
@@ -461,6 +461,33 @@ function nrm(s){return (s||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replac
 function applyFS(v){document.documentElement.style.zoom=v;sv("fs",v)}
 const PG={};window.PGLEN={};
 function pgBar(key,label,n){let i=PG[key]||0;if(i>=n||i<0)i=0;PG[key]=i;window.PGLEN[key]=n;return{i:i,bar:'<div style="text-align:center;color:var(--mut);font-size:13px;margin:6px 0">'+label+' '+(i+1).toLocaleString("ar-EG")+' من '+n.toLocaleString("ar-EG")+'</div>'+(n>1&&n<=12?'<div class="pgd">'+Array.from({length:n},(_,k)=>'<i'+(k===i?' class="on"':'')+'></i>').join("")+'</div>':''),nav:'<div class="row pgn" style="justify-content:center;margin-bottom:14px"><button class="btn alt" data-pg="'+key+'|-1"'+(i===0?" disabled":"")+'>‹ السابق</button><button class="btn" data-pg="'+key+'|1">'+(i===n-1?"الأخيرة ✓":"التالي ›")+'</button></div>'}}
+function RIC(r){const SK="#efc9a4",WN="#8a2b43",TC="#cf6a3c",SF="#d8a13e",RS="#b6465d",IV="#fbf3e8";
+const man=(x,s,c)=>{s=s||1;const b=42;return `<path d="M${x-6*s} ${b}v${-12*s}a${6*s} ${6*s} 0 0 1 ${12*s} 0v${12*s}z" fill="${c||WN}"/><circle cx="${x}" cy="${b-17*s}" r="${4.6*s}" fill="${SK}"/><path d="M${x-4.8*s} ${b-18.5*s}a${4.8*s} ${4.8*s} 0 0 1 ${9.6*s} 0z" fill="${SF}"/>`};
+const wom=(x,s,c)=>{s=s||1;const b=42;return `<path d="M${x-7*s} ${b}l${1.5*s}${-14*s}a${5.5*s} ${5.5*s} 0 0 1 ${11*s} 0l${1.5*s} ${14*s}z" fill="${c||TC}"/><circle cx="${x}" cy="${b-18*s}" r="${5.6*s}" fill="${WN}"/><circle cx="${x}" cy="${b-17.5*s}" r="${3.3*s}" fill="${SK}"/>`};
+const kid=(x,c)=>man(x,.62,c||SF).replace(new RegExp(SF+'"/>$'),SF+'"/>');
+const arch=`<path d="M4 44V22a20 20 0 0 1 40 0v22z" fill="${IV}"/>`;
+const home=`<path d="M6 44V24l18-14 18 14v20z" fill="${IV}"/><path d="M6 25l18-15 18 15" fill="none" stroke="${WN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const star=(x,y,s)=>`<path d="M${x} ${y-4*s}l${1.2*s} ${2.8*s} ${3*s} .3-${2.3*s} ${2*s} ${.8*s} ${3*s}-${2.7*s}-${1.6*s}-${2.7*s} ${1.6} ${.8*s}-${3*s}-${2.3*s}-${2*s} ${3*s}-.3z" fill="${SF}"/>`;
+const sv=b=>`<svg viewBox="0 0 48 48" aria-hidden="true" style="width:34px;height:34px">${b}</svg>`;
+const M={
+"أساس البيت":home+`<circle cx="24" cy="30" r="4.5" fill="${SF}"/><path d="M19 44v-8h10v8z" fill="${TC}"/>`,
+"حقوق الزوجين":arch+man(17,1,WN)+wom(31,1,TC),
+"تربية الأولاد":arch+man(13,.95,WN)+wom(35,.95,TC)+kid(24,SF),
+"الأحفاد":arch+man(16,1,WN)+kid(32,TC),
+"الأقارب وصلة الرحم":man(10,.85,WN)+wom(24,.85,TC)+man(38,.85,RS)+`<path d="M6 46h36" stroke="${SF}" stroke-width="2.5" stroke-linecap="round"/>`,
+"الجيران":`<path d="M2 44V26l11-9 11 9v18z" fill="${IV}"/><path d="M24 44V28l11-9 11 9v16z" fill="${IV}" stroke="${WN}" stroke-width="1"/><path d="M2 27l11-9 11 9M24 29l11-9 11 9" fill="none" stroke="${TC}" stroke-width="2.5" stroke-linecap="round"/>`,
+"الضيوف":`<path d="M10 24h24v8a12 12 0 0 1-24 0z" fill="${TC}"/><path d="M34 26h4a4 4 0 0 1 0 8h-4" fill="none" stroke="${TC}" stroke-width="2.5"/><path d="M17 20c0-3 3-3 3-6M25 20c0-3 3-3 3-6" fill="none" stroke="${SF}" stroke-width="2" stroke-linecap="round"/><path d="M8 42h28" stroke="${WN}" stroke-width="2.5" stroke-linecap="round"/>`,
+"الخدم والعمالة":man(18,1,RS)+`<path d="M30 34h12l-2 8H32z" fill="${SF}"/><path d="M32 34c0-4 8-4 8 0" fill="none" stroke="${WN}" stroke-width="2"/>`,
+"الفقراء":man(16,1,WN)+`<circle cx="35" cy="30" r="6" fill="${SF}"/><circle cx="35" cy="30" r="3.5" fill="none" stroke="${TC}" stroke-width="1.5"/><path d="M24 36c4 0 6-2 8-4" fill="none" stroke="${SK}" stroke-width="3" stroke-linecap="round"/>`,
+"الأغنياء وأهل المال":`<path d="M8 22c0-8 32-8 32 0l4 20H4z" fill="${SF}"/><path d="M18 14l6 5 6-5" fill="none" stroke="${WN}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="32" r="6" fill="none" stroke="${WN}" stroke-width="2.5"/>`,
+"المرضى والمصابون":man(20,1,WN)+`<rect x="32" y="12" width="12" height="12" rx="3" fill="${RS}"/><path d="M38 15v6M35 18h6" stroke="${IV}" stroke-width="2.4" stroke-linecap="round"/>`,
+"ذوو العاهات":man(20,1,TC)+`<path d="M33 22c3-3 8-1 7 3l-5 18" fill="none" stroke="${WN}" stroke-width="3" stroke-linecap="round"/>`,
+"حل المشاكل":man(12,1,WN)+wom(36,1,TC)+`<path d="M18 28c4-4 8-4 12 0" fill="none" stroke="${SF}" stroke-width="3" stroke-linecap="round"/><path d="M24 18l4 4-4 4-4-4z" fill="${SF}"/>`,
+"عبادة البيت":`<path d="M4 44h40" stroke="${SF}" stroke-width="3" stroke-linecap="round"/><path d="M8 44c0-8 10-12 12-12h6c4 0 8 4 8 12z" fill="${TC}"/><path d="M30 38c2-9-3-16-7-16" fill="none" stroke="${WN}" stroke-width="7" stroke-linecap="round"/><circle cx="14" cy="38" r="5" fill="${WN}"/><circle cx="14" cy="38" r="3" fill="${SK}"/>`,
+"قصص لأولادنا":`<path d="M6 12h15a3 3 0 0 1 3 3v27a3 3 0 0 0-3-3H6zM42 12H27a3 3 0 0 0-3 3v27a3 3 0 0 1 3-3h15z" fill="${IV}" stroke="${WN}" stroke-width="2"/><path d="M32 22l1.7 3.6 4 .5-3 2.7.8 3.9-3.5-2-3.5 2 .8-3.9-3-2.7 4-.5z" fill="${SF}"/>`,
+"تيسير الزواج":arch+man(17,1,WN)+wom(31,1,TC)+`<circle cx="20" cy="14" r="4" fill="none" stroke="${SF}" stroke-width="2"/><circle cx="28" cy="14" r="4" fill="none" stroke="${SF}" stroke-width="2"/>`,
+"بيت النبي ﷺ مع أزواجه":`<path d="M4 44V24l20-15 20 15v20z" fill="${IV}"/><path d="M4 25L24 10l20 15" fill="none" stroke="${WN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 24a8 8 0 1 0 2 12 6.5 6.5 0 0 1-2-12z" fill="${SF}"/><circle cx="35" cy="26" r="1.8" fill="${SF}"/>`
+};return M[r]?sv(M[r]):null}
 const TINT={"#2f7d5b":"#cf6a3c","#b6465d":"#8a2b43","#7a2338":"#8a2b43"};function tn(c){c=c||"#8a2b43";return TINT[c]||c}
 function tileGrid(items){return '<div class="grid">'+items.map(g=>'<button class="tile" data-tile="'+g[0]+'"><span class="ic" style="background:'+tn(g[3])+'1a;color:'+tn(g[3])+'">'+(g[2]||"")+'</span>'+g[1]+(g[4]?'<small>'+g[4]+'</small>':'')+'</button>').join("")+'</div>'}
 function mawHTML(){const m=MAW[dayN()%MAW.length];return `<h3>موقف النهارده من بيت النبي ﷺ</h3><div class="lib dua"><div class="lh"><span class="tg">${m.g}</span></div><div class="orn"></div><div class="q" style="font-size:18px">${m.t}</div>${grHTML("M"+(dayN()%MAW.length))}<div class="m">${m.ref} · <a href="${m.url}" target="_blank" rel="noopener">${m.url.replace("https://","")}</a><br>${m.book}</div></div>`}
