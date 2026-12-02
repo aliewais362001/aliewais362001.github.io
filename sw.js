@@ -1,6 +1,6 @@
-const C='tuhfa-v99m11a';
+const C='tuhfa-v99m11b';
 const CORE=['/','/index.html','/tashkeel.html','/manifest.webmanifest','/3-kids-192.png','/4-kids-512.png'];
-const MEDIA=['/audio/1-sheikh.m4a','/1-tuhfa_guide_v8.mp4'].concat(Array.from({length:61},(_,i)=>'/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
+const MEDIA=['/audio/1-sheikh.m4a','/1-tuhfa_guide_v11.mp4'].concat(Array.from({length:61},(_,i)=>'/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(f=>c.add(new Request(f,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==C&&k!=='tuhfa-v96').map(k=>caches.delete(k)));await self.clients.claim();try{const c=await caches.open(C);for(const f of MEDIA){try{if(!(await c.match(f)))await c.add(new Request(f,{cache:'reload'}))}catch(_){}}}catch(_){}})())});
@@ -17,7 +17,7 @@ self.addEventListener('fetch',e=>{
     e.waitUntil(fetch(key).then(fr=>{if(fr.ok)return c.put(key,fr)}).catch(()=>{}));
     return fetch(rq);
   })());return}
-  if(u.pathname==='/1-tuhfa_guide_v8.mp4'){e.respondWith(caches.open(C).then(c=>c.match('/1-tuhfa_guide_v8.mp4')).then(async m=>{if(!m)return fetch(rq);const b=await m.blob(),h=rq.headers.get('range'),H={'Content-Type':'video/mp4','Accept-Ranges':'bytes'};if(!h){H['Content-Length']=b.size;return new Response(b,{status:200,headers:H})}const mm=/bytes=(\d*)-(\d*)/.exec(h)||[],st=mm[1]?+mm[1]:0;let en=mm[2]?+mm[2]:b.size-1;en=Math.min(en,b.size-1);H['Content-Range']='bytes '+st+'-'+en+'/'+b.size;H['Content-Length']=en-st+1;return new Response(b.slice(st,en+1),{status:206,headers:H})}));return}
+  if(u.pathname==='/1-tuhfa_guide_v11.mp4'){e.respondWith(caches.open(C).then(c=>c.match('/1-tuhfa_guide_v11.mp4')).then(async m=>{if(!m)return fetch(rq);const b=await m.blob(),h=rq.headers.get('range'),H={'Content-Type':'video/mp4','Accept-Ranges':'bytes'};if(!h){H['Content-Length']=b.size;return new Response(b,{status:200,headers:H})}const mm=/bytes=(\d*)-(\d*)/.exec(h)||[],st=mm[1]?+mm[1]:0;let en=mm[2]?+mm[2]:b.size-1;en=Math.min(en,b.size-1);H['Content-Range']='bytes '+st+'-'+en+'/'+b.size;H['Content-Length']=en-st+1;return new Response(b.slice(st,en+1),{status:206,headers:H})}));return}
   if(rq.mode==='navigate'){e.respondWith((async()=>{
     const c=await caches.open(C);
     const m=await c.match(rq,{ignoreSearch:true})||await c.match('/index.html');
