@@ -1,4 +1,4 @@
-const C='tuhfa-v100m1';
+const C='tuhfa-v101m1';
 const CORE=['/','/index.html','/tashkeel.html','/manifest.webmanifest','/3-kids-192.png','/4-kids-512.png'];
 const MEDIA=['/audio/1-sheikh.m4a','/1-tuhfa_guide_v11.mp4'].concat(Array.from({length:61},(_,i)=>'/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
@@ -37,5 +37,5 @@ self.addEventListener('fetch',e=>{
   const timeout=new Promise(res=>setTimeout(()=>res(null),3000));
   e.respondWith(Promise.race([net.catch(()=>null),timeout]).then(r=>r||cached().then(m=>m||net)).then(r=>r||cached()))
 });
-self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('تسميع التحفة',{body:'وقت المراجعة اليومية',icon:'/4-kids-192.png'}))});
+self.addEventListener('push',e=>{e.waitUntil(self.registration.showNotification('تسميع التحفة',{body:'وقت المراجعة اليومية',icon:'/3-kids-192.png'}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{var m=cs.find(c=>c.url.indexOf(self.location.origin+'/')===0);return m?m.focus():clients.openWindow('/')}))});
