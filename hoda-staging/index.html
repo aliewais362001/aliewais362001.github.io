@@ -166,6 +166,15 @@ details.simp>summary{cursor:pointer;font-weight:700;color:#8a2b43;padding:8px 2p
 .dua .q{font-size:20px}
 .rep{border-radius:20px;padding:0 10px;font-size:12.5px;background:var(--soft);color:var(--p);white-space:nowrap}
 </style>
+<script>
+// Anonymous install count: one ping, no personal data. STAGING build.
+(function(){
+  var APP = "hoda", STAGING = true, PING = "https://install-counter.aliewais362001.workers.dev/";
+  window.addEventListener("appinstalled", function(){
+    try { fetch(PING, {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({app: APP, staging: STAGING}), keepalive:true}).catch(function(){}); } catch(e){}
+  });
+})();
+</script>
 </head>
 <body><div id="splash"><div class="bs">بسم الله الرحمن الرحيم</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250">
 <defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#f6dfc3"/></linearGradient></defs>
