@@ -576,7 +576,7 @@ function render(){
  if(tab==="adh"){h+=adhHTML()}
  if(tab==="lib"){h+=libHTML()}
  if(tab==="sun"){h+=sunHTML()}
- h+=`<div class="foot">نسخة تجريبية · المراجعة النهائية لعالم<br><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`;
+ h+=`<div class="foot">كل النصوص موثقة من مصادرها، وبجانب كل نص مصدره ورقمه<br><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`;
  a.innerHTML=h;
  const nv=[["today","sun","اليوم"],["sections","home","البيت"],["adh","dhk","الأذكار"],["lib","book","المصادر"],["more","check","المزيد"]];
  $("#nav").innerHTML=nv.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?"on":""}">${I[x[1]]}${x[2]}</button>`).join("");
