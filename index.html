@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="author" content="علي عويس"><meta name="copyright" content="جميع الحقوق محفوظة، علي عويس">
+<script>
+// Anonymous install count: one ping, no personal data.
+(function(){
+  var APP = "tuhfa", STAGING = false, PING = "https://install-counter.aliewais362001.workers.dev/";
+  window.addEventListener("appinstalled", function(){
+    try { fetch(PING, {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({app: APP, staging: STAGING}), keepalive:true}).catch(function(){}); } catch(e){}
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تسميع تحفة الأطفال والجزرية | تدريب بالصوت مع شرح الشيخ فارس عنتر</title>
 <meta name="description" content="سمّع تحفة الأطفال والجزرية بالصوت: التطبيق يتابع تلاوتك كلمة كلمة، مع شرح صوتي للشيخ فارس عنتر وتلاوة نموذجية واختبارات للمراجعة. مجاني ويعمل على الجوال.">
