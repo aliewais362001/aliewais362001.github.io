@@ -671,8 +671,8 @@ const NV=()=>({tab:tab,sec:sec,off:off,adh:adh,hch:hch,lf:lf,lq:lq,lsec:lsec,sf:
 const NSET=s=>{tab=s.tab;sec=s.sec;off=s.off;adh=s.adh;hch=s.hch;lf=s.lf;lq=s.lq;lsec=s.lsec;sf=s.sf;Object.keys(PG).forEach(k=>delete PG[k]);Object.assign(PG,s.PG||{})};
 let NLAST="",NREST=false;
 function nsave(){try{if(document.getElementById("splash"))return;const s=NV();s.y=scrollY;s.t=Date.now();s.s=1;localStorage.setItem("hoda_nav",JSON.stringify(s))}catch(e){}}
-{const _r2=render;render=function(){_r2.apply(this,arguments);try{NLAST=JSON.stringify(NV());nsave()}catch(e){}}}try{history.replaceState({app:1},"")}catch(e){}
-addEventListener("popstate",e=>{try{if(tab!=="today"){tab="today";sec=null;render();scrollTo(0,0);try{history.pushState({app:1},"")}catch(x){}}}catch(x){}});
+{const _r2=render;render=function(){_r2.apply(this,arguments);try{NLAST=JSON.stringify(NV());nsave()}catch(e){}try{const st=history.state||{};if(tab!=="today"&&!st.sub)history.pushState({app:1,sub:1},"");else if(tab==="today"&&st.sub)history.back()}catch(e){}}}try{history.replaceState({app:1},"")}catch(e){}
+addEventListener("popstate",e=>{try{if(tab!=="today"){tab="today";sec=null;render();scrollTo(0,0)}}catch(x){}});
 addEventListener("pagehide",nsave);document.addEventListener("visibilitychange",()=>{if(document.hidden)nsave()});let NST=0;addEventListener("scroll",()=>{clearTimeout(NST);NST=setTimeout(nsave,400)},{passive:true});
 try{const sv=JSON.parse(localStorage.getItem("hoda_nav")||"null");if(false&&sv&&sv.s&&sv.tab){NSET(sv);const sp=document.getElementById("splash");if(sp)sp.style.display="none";window.__resume=sv.y||0}}catch(e){}
 try{history.scrollRestoration="manual"}catch(e){}const TOP=()=>{scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};TOP();addEventListener("pageshow",TOP);addEventListener("load",()=>{TOP();setTimeout(TOP,150)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById("splash"))TOP()});window.__TOP=TOP;
