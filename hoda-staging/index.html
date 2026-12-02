@@ -319,10 +319,10 @@ function fjrHTML(){const st=fjStats(),i=dayN()%FJR.h.length,h=FJR.h[i];
 function ptHTML(){const T=ptGet();const P=place();
  const names=[["fajr","الفجر"],["sunrise","الشروق"],["duha","الضحى"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">${I.sun} مواقيت الصلاة: ${P.label}</span>${P.lat?'<span class="chip ok">تلقائي</span>':''}</div>
- ${P.lat?'<small style="color:var(--mut);display:block;margin-top:4px">يتحدث المكان والمواقيت تلقائيا من موقع جهازك عند فتح التطبيق وعند عودة الاتصال، من غير تتبع في الخلفية.</small>':'<small style="color:var(--mut);display:block;margin-top:4px">تعذّر تحديد موقع الجهاز تلقائيا (الإذن مرفوض أو الموقع غير متاح)، فنعرض آخر مدينة محفوظة. اسمح بالموقع من إعدادات المتصفح ليتحدث تلقائيا عند فتح التطبيق.</small>'}
+ ${P.lat?'':'<small style="color:var(--mut);display:block;margin-top:4px">تعذّر تحديد موقع الجهاز تلقائيا (الإذن مرفوض أو الموقع غير متاح)، فنعرض آخر مدينة محفوظة. اسمح بالموقع من إعدادات المتصفح ليتحدث تلقائيا عند فتح التطبيق.</small>'}
  <div class="pt">${names.map(n=>`<div><b>${fmtT(T[n[0]])}</b>${n[1]}</div>`).join("")}</div>
- <div class="pts">${ptSrc()} · أذكار الصباح بعد الفجر، أذكار المساء بعد العصر بساعتين (${fmtT(T.asr+2)})، أذكار النوم 10:30 م · صوت الأذان: الشيخ ناصر القطامي (tvquran.com).</div>
- <div class="pts" style="margin-top:4px">وقت الضحى المعروض: يبدأ بعد الشروق بنحو ١٥ دقيقة (ارتفاع الشمس قيد رمح) ويمتد إلى ما قبل أذان الظهر. <a href="https://islamqa.info/ar/answers/22389" target="_blank" rel="noopener">الإسلام سؤال وجواب: وقت صلاة الضحى</a></div></div>`}
+ 
+ </div>`}
 /* ===== adhkar tab ===== */
 let adh=null;
 const ADHT=[["am","أذكار الصباح"],["pm","أذكار المساء"],["sl","أذكار النوم"],["wk","أذكار الاستيقاظ"],["husn","حصن المسلم كاملا"]];
