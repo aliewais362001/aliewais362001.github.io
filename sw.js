@@ -1,4 +1,4 @@
-const C='tuhfa-v99m14';
+const C='tuhfa-v99m15';
 const CORE=['/','/index.html','/tashkeel.html','/manifest.webmanifest','/3-kids-192.png','/4-kids-512.png'];
 const MEDIA=['/audio/1-sheikh.m4a','/1-tuhfa_guide_v11.mp4'].concat(Array.from({length:61},(_,i)=>'/sharhaudio/'+(i+1)+'-'+String(i+1).padStart(2,'0')+'.opus'));
 const OK=u=>u.origin===location.origin||u.hostname==='cdn.jsdelivr.net';
