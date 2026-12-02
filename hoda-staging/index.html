@@ -12,7 +12,7 @@
 :root{--bg:#fbf3e8;--bg2:#f4e4d0;--card:#fffaf3;--ink:#3a2230;--mut:#85707a;--p:#8a2b43;--p2:#b6465d;--acc:#cf6a3c;--gold:#d8a13e;--line:#ecd9c3;--soft:#f6e6d6;--shadow:0 6px 18px #7a233822;--ok:#2f7d5b;--okbg:#e3f3ea;--wn:#9a6a14;--wnbg:#fff1cf}
 :root.dark{--bg:#1c1118;--bg2:#251720;--card:#2a1a24;--ink:#f6e8df;--mut:#b99ea9;--p:#f08ea4;--p2:#e0728b;--acc:#f0a070;--gold:#e8bb5a;--line:#40283a;--soft:#34212d;--shadow:0 6px 18px #00000055;--ok:#7fd3a8;--okbg:#17352a;--wn:#f0c872;--wnbg:#3b2e12}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}html,body{overscroll-behavior-y:none}
+html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px;padding-bottom:calc(100px + env(safe-area-inset-bottom));transition:background .3s}
 .hero{position:relative;background:linear-gradient(165deg,#7a2338 0%,#a63a52 55%,#cf6a3c 120%);color:#fff;padding:20px 18px 0;overflow:hidden;border-radius:0 0 34px 34px}
@@ -675,7 +675,7 @@ function nsave(){try{if(document.getElementById("splash"))return;const s=NV();s.
 addEventListener("popstate",e=>{try{if(tab!=="today"){tab="today";sec=null;render();scrollTo(0,0)}}catch(x){}});
 addEventListener("pagehide",nsave);document.addEventListener("visibilitychange",()=>{if(document.hidden)nsave()});let NST=0;addEventListener("scroll",()=>{clearTimeout(NST);NST=setTimeout(nsave,400)},{passive:true});
 try{const sv=JSON.parse(localStorage.getItem("hoda_nav")||"null");if(false&&sv&&sv.s&&sv.tab){NSET(sv);const sp=document.getElementById("splash");if(sp)sp.style.display="none";window.__resume=sv.y||0}}catch(e){}
-try{history.scrollRestoration="manual"}catch(e){}const TOP=()=>{scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};TOP();addEventListener("pageshow",TOP);addEventListener("load",()=>{TOP();setTimeout(TOP,150)});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById("splash"))TOP()});window.__TOP=TOP;
+try{history.scrollRestoration="manual"}catch(e){}const TOP=()=>{scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};TOP();addEventListener("load",()=>{TOP();setTimeout(TOP,150)});window.__TOP=TOP;
 hero();render();if(window.__resume)setTimeout(()=>scrollTo(0,window.__resume),60);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
