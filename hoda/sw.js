@@ -9,7 +9,7 @@ self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener("fetch",e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
 self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.openWindow(NEW_URL))});
 }else{
-const C="hoda-v20";
+const C="hoda-v21";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(["./","index.html","manifest.webmanifest","evidence.html","adhkar.js","1-icon-192.png","2-icon-512.png","3-icon-maskable-512.png","icon.svg"].map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("hoda-")&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener("fetch",e=>{if(/\/audio\/|\.mp3/.test(e.request.url))return;e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(C).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==="navigate"?caches.match("index.html"):undefined))))});
