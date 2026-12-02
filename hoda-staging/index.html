@@ -570,8 +570,8 @@ function render(){
  if(tab==="habits"){
   const wk=weekKey();let hb=ld("habits",{});if(hb.wk!==wk)hb={wk,c:{}};
   const n=Object.keys(hb.c).filter(k=>hb.c[k]).length;
-  const p=pgBar("hab","عادة",H.length);const i=p.i;const o=typeof H[i]==="string"?{t:H[i]}:H[i];
-  h+=`<h3>عادات البيت هذا الأسبوع</h3><div class="card" style="text-align:center"><div class="facade-w">${facade(n,H.length)}</div><small style="color:var(--mut)">أضأتَ ${n} من ${H.length} نوافذ. تنطفئ كل أسبوع لتبدأ من جديد.</small></div>`+p.bar+`<div class="card"><label class="habit ${hb.c[i]?"done":""}" style="font-size:17px"><input type="checkbox" data-h="${i}" ${hb.c[i]?"checked":""}><span class="t">${o.t}${o.s?`<small>${o.s} · <a href="${o.u}" target="_blank" rel="noopener">المصدر</a></small>`:""}</span></label></div>`+p.nav;
+  
+  h+=`<h3>عادات البيت هذا الأسبوع</h3><div class="card" style="text-align:center"><div class="facade-w">${facade(n,H.length)}</div><small style="color:var(--mut)">أضأتَ ${n} من ${H.length} نوافذ. تنطفئ كل أسبوع لتبدأ من جديد.</small></div>`+H.map((hh,idx)=>{const o=typeof hh==="string"?{t:hh}:hh;return `<div class="card"><label class="habit ${hb.c[idx]?"done":""}" style="font-size:17px"><input type="checkbox" data-h="${idx}" ${hb.c[idx]?"checked":""}><span class="t">${o.t}${o.s?`<small>${o.s} · <a href="${o.u}" target="_blank" rel="noopener">المصدر</a></small>`:""}</span></label></div>`}).join("");
  }
  if(tab==="rem"){
   const rm=ld("rem",{am:1,pm:1,qr:1,qy:1,sl:1,du:1});if(rm.du===undefined)rm.du=1;const T=ptGet();
