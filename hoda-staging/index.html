@@ -437,6 +437,17 @@ document.addEventListener("input",e=>{if(e.target.id==="lq"){lq=e.target.value.t
   const a=$("#app");a.innerHTML=out;const gi=document.getElementById("gq");gi.focus();gi.setSelectionRange(gi.value.length,gi.value.length)}});
 function icon(k){return I[k]}
 function gradeChip(l){const m={sahihayn:["ok","صحيح: متفق عليه"],sahih:["ok","صحيح"],quran:["ok","قرآن كريم"],mix:["wn","درجته مختلف فيها"]}[l.gk];return `<span class="chip ${m[0]}">${I.ok}${m[1]}</span>`}
+function sadHTML(){
+ const pool=[156,157,158,159,45,47];const x=LIB[pool[dayN()%pool.length]];
+ const today=new Date().toISOString().slice(0,10);const g=ld("sadaqa",{});const doneToday=g.d===today;
+ const src=(x.ref||"").split(". الدرس")[0];
+ return `<div class="card lesson"><div class="row" style="justify-content:space-between;align-items:center"><span class="chip">صدقة اليوم</span></div>
+ <div class="quote" style="font-size:19px">${x.t}</div>
+ <div class="src">${src}</div>
+ ${x.sim?`<div class="siml"><b>ببساطة:</b> ${x.sim}</div>`:""}
+ <div class="row" style="justify-content:center;margin-top:6px"><button class="btn" id="sdn">${doneToday?"تم، تقبل الله منك ✓":"تصدقت، الحمد لله"}</button></div>
+ ${doneToday&&(g.c||0)>1?`<small style="display:block;text-align:center;color:var(--mut)">دا ${g.c} ${g.c===2?"يومين":g.c<=10?"أيام":"يوما"} ورا بعض، بارك الله فيك</small>`:""}
+ <small style="display:block;text-align:center;color:var(--mut);margin-top:4px">صدقتك سر بينك وبين ربنا؛ الزرار ده ليك إنت بس، يفتكرك كل يوم.</small></div>`}
 function lessonCard(l){
  const S=SECS[l.s-1];
  return `<div class="card lesson"><div class="art">${ART[l.s]}</div>
@@ -547,7 +558,7 @@ function render(){
   const now=new Date();const nh=now.getHours()+now.getMinutes()/60;const rm=ld("rem",{am:1,pm:1,qr:1,qy:1,sl:1,du:1,kh:1});if(rm.du===undefined)rm.du=1;if(rm.kh===undefined)rm.kh=1;const T=ptGet();
   const due={am:nh>=T.fajr&&nh<T.fajr+2,pm:nh>=T.asr+2&&nh<T.asr+4,du:nh>=T.duha&&nh<T.duha+2,qr:false,qy:nh>=22&&nh<22.5,sl:nh>=22.5&&nh<23.9,kh:new Date().getDay()===5};
   R.filter(r=>rm[r.k]&&due[r.k]).forEach(r=>h+=`<div class="card due"><span class="chip">${I.bellc}تذكير</span> ${r.t}${r.k==="qy"?'<div class="src" style="margin-top:6px">﴿وَٱلَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًۭا وَقِيَٰمًۭا﴾، سورة الفرقان، الآية ٦٤ · قُم فصلِّ ما تيسّر قبل النوم</div>':""}${r.k==="kh"?'<div class="src" style="margin-top:6px">«من قرأ سورة الكهف في يوم الجمعة أضاء له من النور ما بين الجمعتين»، رواه الحاكم والبيهقي وصححه الألباني (صحيح الجامع 6470) · <a href="https://islamqa.info/ar/answers/10700" target="_blank" rel="noopener">التخريج (islamqa.info)</a></div>':""}</div>`);
-  {const j=(dayN()+off)%LIB.length;const pages=[["معلومات اليوم",hjHTML()+ptHTML()],["موقف النهارده",mawHTML()],["يومنا على هديه",yawmHTML()],["درس اليوم",`<h3>درس اليوم</h3>`+lessonCard(L[i])+`<div class="row"><button class="btn" id="dn">${done[key]?"تم، جزاك الله خيرا ✓":"قرأت الدرس"}</button><button class="btn alt" id="nx">درس آخر</button></div>`],["مبادرة الأربعين",fjrHTML()],["من المصادر اليوم",cardHTML(j)]];const tp=pgBar("today","صفحة",pages.length);h+=`<h3 style="text-align:center;margin-bottom:0">${pages[tp.i][0]}</h3>`+tp.bar+pages[tp.i][1]+tp.nav}
+  {const j=(dayN()+off)%LIB.length;const pages=[["معلومات اليوم",hjHTML()+ptHTML()],["موقف النهارده",mawHTML()],["هل تصدقت اليوم؟",sadHTML()],["يومنا على هديه",yawmHTML()],["درس اليوم",`<h3>درس اليوم</h3>`+lessonCard(L[i])+`<div class="row"><button class="btn" id="dn">${done[key]?"تم، جزاك الله خيرا ✓":"قرأت الدرس"}</button><button class="btn alt" id="nx">درس آخر</button></div>`],["مبادرة الأربعين",fjrHTML()],["من المصادر اليوم",cardHTML(j)]];const tp=pgBar("today","صفحة",pages.length);h+=`<h3 style="text-align:center;margin-bottom:0">${pages[tp.i][0]}</h3>`+tp.bar+pages[tp.i][1]+tp.nav}
  }
  if(tab==="sections"){
   if(sec==null){h+=`<h3>بيتك ستّ غرف</h3><div class="card house-c"><small style="color:var(--mut)">البيت هنا ست غرف فيها الدروس مرتبة، وكل بطاقات الأحاديث في تبويب المصادر. اضغط على أي غرفة تفتح دروسها</small>${houseSVG()}</div><h3>الدروس حسب الغرفة</h3>`+tileGrid(SECS.map(s=>[String(s.id),s.t,ART[s.id],"#8a2b43",((ld("onb",{}).rec||[]).includes(s.id)?"مقترح لك · ":"")+L.filter(l=>l.s===s.id).length.toLocaleString("ar-EG")+" دروس"]))+`<p class="simnote">سطرا «ببساطة» و«طبّق النهارده» في البطاقات: شرح مبسّط من التطبيق بلغة قريبة، وليسا من نص الحديث.</p>`}
@@ -594,6 +605,7 @@ document.addEventListener("click",e=>{
  const s=e.target.closest("[data-s]");if(s){sec=+s.dataset.s;render();scrollTo(0,0);return}
  if(e.target.closest("#bk")){sec=null;render();return}
  if(e.target.id==="dn"){const d=ld("done",{});d[new Date().toISOString().slice(0,10)]=1;sv("done",d);render();}
+ if(e.target.id==="sdn"){const today=new Date().toISOString().slice(0,10);const g=ld("sadaqa",{});if(g.d!==today){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);g.c=(g.d===y?(g.c||0):0)+1;g.d=today;sv("sadaqa",g);render();}}
  if(e.target.id==="nx"){off++;render();}
 });
 document.addEventListener("change",e=>{
