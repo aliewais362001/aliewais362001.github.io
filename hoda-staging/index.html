@@ -576,7 +576,7 @@ function render(){
  if(tab==="adh"){h+=adhHTML()}
  if(tab==="lib"){h+=libHTML()}
  if(tab==="sun"){h+=sunHTML()}
- h+=tab==="today"?`<div class="foot">كل بطاقة منقولة من كتاب مع ذكر المصدر. وفي المسائل الفقهية ارجع لأهل العلم.<br><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`:`<div class="foot"><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`;
+ h+=tab==="today"?`<div class="foot">كل بطاقة بمصدرها، وفي المسائل الفقهية ارجع لأهل العلم.<br><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`:`<div class="foot"><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`;
  a.innerHTML=h;
  const nv=[["today","sun","اليوم"],["sections","home","البيت"],["adh","dhk","الأذكار"],["lib","book","المصادر"],["more","check","المزيد"]];
  $("#nav").innerHTML=nv.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?"on":""}">${I[x[1]]}${x[2]}</button>`).join("");
