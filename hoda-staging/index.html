@@ -4937,8 +4937,9 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{if(e.target.id==="lq"){lq=e.target.value.trim();render();const gi=document.getElementById("lq");if(gi){gi.focus();gi.setSelectionRange(gi.value.length,gi.value.length)}return}
  if(e.target.id==="gq"){if(e.isComposing)return;const v=e.target.value;clearTimeout(window.GQT);window.GQT=setTimeout(()=>gqRun(v),220);return}});
 function gqRun(v){v=(v||"").trim();const res=document.getElementById("gqres");if(!res)return;if(!v){res.innerHTML="";return}const nq=nrm(v);let out="";let n=0;
-L.forEach(l=>{if(nrm(l.title+" "+l.nass+" "+l.note+" "+(l.kw||"")+" "+(l.sim||"")+" "+(l.act||"")).includes(nq)){out+=lessonCard(l);n++}});
-const _qm=[];LIB.forEach((x,i)=>{if(nrm(x.t+" "+x.ref+" "+x.room+" "+x.book+" "+(x.sim||"")+" "+(x.act||"")).includes(nq)){_qm.push(i);n++}});_qm.sort((a,b)=>(LIB[a].kind==="quran"?0:1)-(LIB[b].kind==="quran"?0:1));_qm.forEach(i=>out+=cardHTML(i));
+const _ql=[],_hl=[];L.forEach(l=>{if(nrm(l.title+" "+l.nass+" "+l.note+" "+(l.kw||"")+" "+(l.sim||"")+" "+(l.act||"")).includes(nq)){(l.gk==="quran"?_ql:_hl).push(l);n++}});
+const _qm=[],_hm=[];LIB.forEach((x,i)=>{if(nrm(x.t+" "+x.ref+" "+x.room+" "+x.book+" "+(x.sim||"")+" "+(x.act||"")).includes(nq)){(x.kind==="quran"?_qm:_hm).push(i);n++}});
+_ql.forEach(l=>out+=lessonCard(l));_qm.forEach(i=>out+=cardHTML(i));_hl.forEach(l=>out+=lessonCard(l));_hm.forEach(i=>out+=cardHTML(i));
 SUN.forEach((x,si)=>{if(nrm(x.t+" "+x.ref+" "+x.cat+" "+(x.sim||"")).includes(nq)){out+=`<div class="lib dua"><div class="lh"><span class="tg${x.kind==="mixed"?" h":""}">${x.g}</span></div><div class="orn"></div><div class="q" style="font-size:18px">${x.t}</div>${grHTML("S"+si)}<div class="m">${x.ref} · <a href="${x.url}" target="_blank" rel="noopener">${shortUrl(x.url)}</a><br>${x.book}</div><div class="siml"><b>ببساطة:</b> ${x.sim}</div><div class="siml act"><b>طبّق النهارده:</b> ${x.act}</div></div>`;n++}});
 out+=n?`<p class="simnote">${n.toLocaleString("ar-EG")} نتيجة · امسح البحث للرجوع للصفحة الرئيسية</p>`:`<div class="card"><p>لا توجد نتيجة مطابقة. جرّب كلاما آخر، مثلا: «صلاة»، «ولادي»، «جاري»، «نوم».</p></div>`;
 res.innerHTML=out}
@@ -4956,7 +4957,7 @@ function sadHTML(){
  ${doneToday&&(g.c||0)>1?`<small style="display:block;text-align:center;color:var(--mut)">دا ${g.c} ${g.c===2?"يومين":g.c<=10?"أيام":"يوما"} ورا بعض، بارك الله فيك</small>`:""}
  </div>`}
 const HM={1:["أساس البيت","تيسير الزواج","المولود"],2:["حقوق الزوجين","لباس المرأة والحجاب","بيت النبي ﷺ مع أزواجه","النفقة على الأهل"],3:["تربية الأولاد","النبي ﷺ مع الأولاد","الأحفاد"],4:["عبادة البيت"],5:["آداب السلام في البيت","دخول البيوت والاستئذان","الطعام والشراب","سلامة البيت","الجيران","الضيوف"],6:["حل المشاكل","الأقارب وصلة الرحم","بر الوالدين"]};
-function hrItems(s){const o=[];L.forEach(l=>{if(l.s===s)o.push(["l",l])});const c=[];HM[s].forEach(r=>{LIB.forEach((x,j)=>{if(x.room===r)c.push(j)})});c.sort((a,b)=>(LIB[a].kind==="quran"?0:1)-(LIB[b].kind==="quran"?0:1));c.forEach(j=>o.push(["c",j]));return o}
+function hrItems(s){const ql=[],hl=[];L.forEach(l=>{if(l.s===s)(l.gk==="quran"?ql:hl).push(["l",l])});const c=[];HM[s].forEach(r=>{LIB.forEach((x,j)=>{if(x.room===r)c.push(j)})});const qc=[],hc=[];c.forEach(j=>(LIB[j].kind==="quran"?qc:hc).push(["c",j]));return ql.concat(qc).concat(hl).concat(hc)}
 function lessonCard(l){
  const S=SECS[l.s-1];
  return `<div class="card lesson"><div class="art">${ART[l.s]}</div>
