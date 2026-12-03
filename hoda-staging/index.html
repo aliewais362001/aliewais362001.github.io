@@ -4950,6 +4950,8 @@ function sadHTML(){
  <div class="row" style="justify-content:center;margin-top:6px"><button class="btn" id="sdn">${doneToday?"تم، تقبل الله منك ✓":"تصدقت، الحمد لله"}</button></div>
  ${doneToday&&(g.c||0)>1?`<small style="display:block;text-align:center;color:var(--mut)">دا ${g.c} ${g.c===2?"يومين":g.c<=10?"أيام":"يوما"} ورا بعض، بارك الله فيك</small>`:""}
  </div>`}
+const HM={1:["أساس البيت","تيسير الزواج","المولود"],2:["حقوق الزوجين","لباس المرأة والحجاب","بيت النبي ﷺ مع أزواجه","النفقة على الأهل"],3:["تربية الأولاد","النبي ﷺ مع الأولاد","الأحفاد"],4:["عبادة البيت"],5:["آداب السلام في البيت","دخول البيوت والاستئذان","الطعام والشراب","سلامة البيت","الجيران","الضيوف"],6:["حل المشاكل","الأقارب وصلة الرحم","بر الوالدين"]};
+function hrItems(s){const o=[];L.forEach(l=>{if(l.s===s)o.push(["l",l])});const c=[];HM[s].forEach(r=>{LIB.forEach((x,j)=>{if(x.room===r)c.push(j)})});c.sort((a,b)=>(LIB[a].kind==="quran"?0:1)-(LIB[b].kind==="quran"?0:1));c.forEach(j=>o.push(["c",j]));return o}
 function lessonCard(l){
  const S=SECS[l.s-1];
  return `<div class="card lesson"><div class="art">${ART[l.s]}</div>
@@ -5076,8 +5078,8 @@ function render(){
   {const j=(dayN()+off)%LIB.length;h+=`<h3>حديث اليوم</h3>`;if(window.DC){h+='<button class="btn alt" data-dc="1" style="margin:0 0 8px">‹ إقفل البطاقة</button><div class="giftpop">'+cardHTML(j)+'</div>'}else{h+='<button class="tile gift" data-dc="1" style="width:100%;min-height:150px"><span class="ic" style="background:#8a2b4316;color:#8a2b43">'+I.gift+'</span>هدية اليوم<small>تتغير كل يوم</small></button>'}const items=[["معلومات اليوم",I.cal,hjHTML()+infoHTML()],["يومنا على هديه",I.clock,yawmHTML()],["موقف النهارده",I.star,mawHTML()],["درس اليوم",I.book,lessonCard(L[i])+`<div class="row"><button class="btn" id="dn">${done[key]?"تم، جزاك الله خيرا ✓":"قرأت الدرس"}</button><button class="btn alt" id="nx">درس آخر</button></div>`],["مبادرة الأربعين",I.flag,fjrHTML()],["هل تصدقت اليوم؟",I.ok,sadHTML()]];if(tds>=items.length||tds<0)tds=0;h+='<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+items.map((g,gi)=>'<button class="tile" data-td="'+gi+'" style="min-height:96px;font-size:15px'+(gi===tds?';'+'border-color:var(--p);outline:2px solid var(--p);outline-offset:-2px':'')+'"><span class="ic" style="background:#8a2b431a;color:#8a2b43">'+g[1]+'</span>'+g[0]+'</button>').join("")+'</div>';h+=`<h3 id="tdsec" style="text-align:center;margin-bottom:0;scroll-margin-top:70px">${items[tds][0]}</h3>`+items[tds][2]}
  }
  if(tab==="sections"){
-  if(sec==null){h+=`<h3>بيتك ستّ غرف</h3><div class="card house-c">${houseSVG()}</div><h3>الدروس حسب الغرفة</h3>`+tileGrid(SECS.map(s=>[String(s.id),s.t,ART[s.id],"#8a2b43",((ld("onb",{}).rec||[]).includes(s.id)?"مقترح لك · ":"")+L.filter(l=>l.s===s.id).length.toLocaleString("ar-EG")+" دروس"]))+`<p class="simnote">سطرا «ببساطة» و«طبّق النهارده» في البطاقات: شرح مبسّط من التطبيق بلغة قريبة، وليسا من نص الحديث.</p>`}
-  else{const S=SECS[sec-1];const ls=L.filter(l=>l.s===sec);const p=pgBar("sec:"+sec,"درس",ls.length);h+=`<button class="back" id="bk">‹ الأقسام</button><h3>${S.t}</h3>`+p.bar+lessonCard(ls[p.i])+p.nav}
+  if(sec==null){h+=`<h3>بيتك ستّ غرف</h3><div class="card house-c">${houseSVG()}</div><h3>الدروس حسب الغرفة</h3>`+tileGrid(SECS.map(s=>[String(s.id),s.t,ART[s.id],"#8a2b43",((ld("onb",{}).rec||[]).includes(s.id)?"مقترح لك · ":"")+hrItems(s.id).length.toLocaleString("ar-EG")+" بطاقة"]))+`<p class="simnote">سطرا «ببساطة» و«طبّق النهارده» في البطاقات: شرح مبسّط من التطبيق بلغة قريبة، وليسا من نص الحديث.</p>`}
+  else{const S=SECS[sec-1];const ls=hrItems(sec);const p=pgBar("sec:"+sec,"بطاقة",ls.length);const it=ls[p.i];h+=`<button class="back" id="bk">‹ الأقسام</button><h3>${S.t}</h3>`+p.bar+(it[0]==="l"?lessonCard(it[1]):cardHTML(it[1]))+p.nav}
  }
  if(tab==="habits"){
   const wk=weekKey();let hb=ld("habits",{});if(hb.wk!==wk)hb={wk,c:{}};
