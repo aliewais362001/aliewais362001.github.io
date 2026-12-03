@@ -169,9 +169,18 @@ details.simp>summary{cursor:pointer;font-weight:700;color:#8a2b43;padding:8px 2p
 .fjg b.w{border-color:var(--p);box-shadow:inset 0 0 0 3px var(--p2)}
 .dua .q{font-size:20px}
 .rep{border-radius:20px;padding:0 10px;font-size:12.5px;background:var(--soft);color:var(--p);white-space:nowrap}
+.epl{margin:10px 0 2px}
+.epl summary{cursor:pointer;font-weight:700;font-size:15px;padding:9px 12px;background:var(--bg2);border-radius:12px;list-style:none;text-align:center}
+.epl summary::-webkit-details-marker{display:none}
+.epl[open] summary{margin-bottom:8px}
+.shl{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding-left:4px}
+.ep2{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-size:14.5px;cursor:pointer;text-align:right}
+.ep2 .epn{min-width:26px;height:26px;border-radius:50%;background:var(--bg2);color:var(--p);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.ep2.on{border-color:var(--p);background:var(--bg2);font-weight:700}
+#aud3p iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:10px}
 </style>
 <script>
-// Anonymous install count: one ping, no personal data. STAGING build.
+// Anonymous install count: one ping, no personal data.
 (function(){
   var APP = "hoda", STAGING = true, PING = "https://install-counter.aliewais362001.workers.dev/";
   window.addEventListener("appinstalled", function(){
@@ -478,9 +487,9 @@ function lessonCard(l){
  ${SRCL}
  </div>`}
 function courseCard(ci){const c=COURSES[ci];let o='<div class="lib"><div class="lh"><span class="tg h">'+c.badge+'</span></div><div class="orn"></div><div class="q" style="font-size:18px">'+c.t+'</div><div class="m"><b>'+c.by+'</b> · '+c.ch+'<br>'+c.n+(c.what?'<br>يغطي: '+c.what:'')+(c.note?'<br>تنبيه: '+c.note:'')+'</div>';
- if(c.kind==="eps")o+='<div class="shl">'+SHA.map((e,k)=>'<button class="ep2" data-ep2="'+k+'">'+e[0]+'</button>').join("")+'</div><div id="aud3p"></div>';
+ if(c.kind==="eps")o+='<details class="epl"><summary>الحلقات بالترتيب ('+SHA.length.toLocaleString("ar-EG")+' حلقة) ‹</summary><div class="shl">'+SHA.map((e,k)=>'<button class="ep2" data-ep2="'+k+'"><span class="epn">'+(k+1).toLocaleString("ar-EG")+'</span><span>'+e[0]+'</span></button>').join("")+'</div></details><div id="aud3p"></div>';
  else if(c.kind==="plist")o+='<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.id+'&rel=0" title="'+c.t+'" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
- else if(c.kind==="audio")o+='<audio controls preload="none" src="'+c.src+'" style="width:100%;margin:10px 0 2px"></audio>';
+ else if(c.kind==="audio")o+='<audio controls preload="metadata" src="'+c.src+'" style="width:100%;margin:10px 0 2px"></audio>';
  o+='<div class="as" style="margin-top:8px"><a href="'+c.url+'" target="_blank" rel="noopener">'+c.linkt+'</a></div>';
  return o+'</div>'}
 const SUNA=["c7acaabd7", "c5363a052", "c5a4af2d2", "cde4c162e", "cb34da281", "c68ddc2aa", "c4df75105", "c1c36467f", "c6346e601", "cfa114942"],MAWA=["c24f2baa1", "cdb39c766", "cb5100c8c", "c5e07772b", "ce6918b08", "c1484d4e3", "cdea5c5e3", "c67d95ed7", "cd5638b68", "c63818bc1", "c161bb494", "cbaa2c36c", "c0c2625a7", "c881b61b9"];function sunCard(si){const x=SUN[si];return '<div class="lib dua" data-k="sun" data-a="'+SUNA[si]+'"><div class="lh"><span class="tg'+(x.kind==="mixed"?" h":"")+'">'+x.g+'</span></div><div class="orn"></div><div class="q" style="font-size:18px">'+x.t+'</div>'+grHTML("S"+si)+'<div class="m">'+x.ref+' · <a href="'+x.url+'" target="_blank" rel="noopener">'+shortUrl(x.url)+'</a><br>'+x.book+'</div>'+(x.sim?'<div class="siml"><b>ببساطة:</b> '+x.sim+'</div><div class="siml act"><b>طبّق النهارده:</b> '+x.act+'</div>':'')+SRCL+'</div>'}
