@@ -355,7 +355,7 @@ function adhList(k){if(k==="pm")return ADHKAR.am.filter(x=>x.only!=="am").map(x=
  if(k==="am")return ADHKAR.am.filter(x=>x.only!=="pm");return ADHKAR[k]}
 function adhHint(){const T=ptGet();return{am:"وقتها: بعد أذان الفجر ("+fmtT(T.fajr)+")",pm:"وقتها: بعد العصر بساعتين ("+fmtT(T.asr+2)+")",sl:"وقتها: ١٠:٣٠ مساء",wk:"عند الاستيقاظ من النوم",sw:"بعد الصلاة مباشرة",husn:"١٣٢ بابا من كتاب حصن المسلم"}[adh]}
 function adhHTML(){
- if(!adh){let o=ptHTML();o+=tileGrid([["am","أذكار الصباح",I.sunrise,"#cf6a3c","بعد أذان الفجر"],["pm","أذكار المساء",I.sunset,"#cf6a3c","بعد العصر بساعتين"],["sl","أذكار النوم",I.bed,"#7a2338","قبل النوم"],["wk","أذكار الاستيقاظ",I.alarm,"#2f7d5b","عند الاستيقاظ"],["sw","أذكار الصلاة",I.mosque,"#2f7d5b","بعد الصلاة مباشرة"],["husn","حصن المسلم كاملا",I.fort,"#b98a14","١٣٢ بابا"]]);return o}
+ if(!adh){let o=ptHTML();o+=tileGrid([["wk","أذكار الاستيقاظ",I.alarm,"#2f7d5b","عند الاستيقاظ"],["am","أذكار الصباح",I.sunrise,"#cf6a3c","بعد أذان الفجر"],["sw","أذكار الصلاة",I.mosque,"#2f7d5b","بعد الصلاة مباشرة"],["pm","أذكار المساء",I.sunset,"#cf6a3c","بعد العصر بساعتين"],["sl","أذكار النوم",I.bed,"#7a2338","قبل النوم"],["husn","حصن المسلم كاملا",I.fort,"#b98a14","١٣٢ بابا"]]);return o}
  if(adh==="husn"){
   if(!hch)hch=ld("hch",1);
   const ch=HUSN.find(c=>c.i===hch)||HUSN[0];
