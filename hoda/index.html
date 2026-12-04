@@ -5150,7 +5150,7 @@ function render(){
  if(tab==="sun"){h+=sunHTML()}
  h+=tab==="more"?`<div class="foot">كل بطاقة بمصدرها، وفي المسائل الفقهية ارجع لأهل العلم.<br><small>تصميم وتطوير: علي عويس، جميع الحقوق محفوظة</small></div>`:"";
  a.innerHTML=h;
- const nv=[["today","sun","اليوم"],["sections","home","البيت"],["adh","dhk","الأذكار"],["lib","book","الكتب"],["more","dots","المزيد"]];
+ const nv=[["today","sun","اليوم"],["sections","home","البيت"],["adh","dhk","المواقيت والأذكار"],["lib","book","الكتب"],["more","dots","المزيد"]];
  $("#nav").innerHTML=nv.map(x=>`<button data-t="${x[0]}" class="${(window.FROMH&&tab==="lib"?x[0]==="sections":tab===x[0])?"on":""}">${I[x[1]]}${x[2]}</button>`).join("");
 }
 const SUNI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';const TH=[["light","فاتح","#fbf3e8","#7a2338"],["dark","داكن","#1c1118","#1c1118"],["black","أسود","#000","#000"],["warm","دافئ","#17120e","#17120e"]];
