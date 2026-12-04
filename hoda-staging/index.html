@@ -2350,7 +2350,7 @@ const LIB=[
   "ref": "رياض الصالحين ٢٨٠ · البخاري ٣٣٣١، مسلم ١٤٦٨",
   "url": "https://sunnah.com/riyadussalihin:280",
   "book": "رياض الصالحين للنووي، دار المنهاج ٢٠١٥، ص ١٤٢-١٤٣",
-  "sim": "استوصوا بالنساء خيرا؛ المرأة خلقت من ضلع، ومن ذهب يقيمه كسرها",
+  "sim": "استوصوا بالنساء خيرا؛ المرأة خلقت من ضلع، ومن ذهب يقيمه كسره",
   "act": "كلّم زوجتك النهارده بلطف حتى لو في حاجة مضايقاك.",
   "a": "c4c7d4398"
  },
@@ -4916,7 +4916,7 @@ function libHTML(){
   if(typeof lcrs==="number"&&COURSES[lcrs]){const pos=ORD.indexOf(lcrs),pv=pos>0?ORD[pos-1]:null,nx=pos<ORD.length-1?ORD[pos+1]:null;
    const nb=(k,t)=>'<button class="btn alt" data-crs="'+k+'" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 10px;font-size:14px">'+t+'</button>';
    return '<button class="back" data-cback="1">‹ دورات البيت</button>'+courseCard(lcrs)+'<div style="display:flex;gap:8px;margin:12px 0">'+(nx!==null?nb(nx,"التالي ›"):"")+(pv!==null?nb(pv,"‹ السابق"):"")+'</div>'}
-  const ct=ci=>{const c=COURSES[ci],aud=c.kind==="audio"||c.kind==="audioeps",col=aud?"#2f7d5b":"#cf6a3c";return '<button class="tile" data-crs="'+ci+'"><span class="ic" style="background:'+tn(col)+'1a;color:'+tn(col)+'">'+(aud?I.dhk:I.screen)+'</span>'+c.t+'<small>'+c.n+'</small></button>'};
+  const ct=ci=>{const c=COURSES[ci],aud=c.kind==="audio"||c.kind==="audioeps",col=aud?"#2f7d5b":"#cf6a3c";return '<button class="tile" data-crs="'+ci+'"><span class="ic" style="background:'+tn(col)+'1a;color:'+tn(col)+'">'+(aud?I.dhk:I.screen)+'</span><small style="margin:0 0 2px;opacity:.8;font-weight:700">'+c.by+'</small>'+c.t+'<small>'+c.n+'</small></button>'};
   return '<button class="back" data-tback="1">‹ '+(window.FROMH?"البيت":"الكتب اللي رجعنا لها")+'</button><h3>دورات البيت</h3><div class="as" style="margin:0 2px 10px">اختر الدورة. الصوت جوّه التطبيق والفيديو من يوتيوب.</div><div class="tg h" style="margin:12px 2px 6px">اسمعها في التطبيق</div><div class="grid">'+A2.map(ct).join("")+'</div><div class="tg h" style="margin:14px 2px 6px">شاهدها على يوتيوب</div><div class="grid">'+V2.map(ct).join("")+'</div>'}
  if(lf===WR&&!lq&&lsub===null){return '<button class="back" data-tback="1">‹ '+(window.FROMH?"البيت":"الكتب اللي رجعنا لها")+'</button><h3>مع أزواجه ﷺ</h3><div class="as" style="margin:0 2px 10px">اختر الباب، وكل بطاقة بمصدرها.</div><div class="grid">'+WSN.map((n,ni)=>'<button class="tile" data-wsub="'+ni+'"><span class="ic" style="background:#8a2b431a;color:#8a2b43">'+[I.gift,I.shelf,I.shield,I.doc][ni]+'</span>'+n+'<small>'+RDT("lib:"+WR+"#"+ni+":",WSUB[ni].length)+'</small></button>').join("")+'</div>'}
  if(lf!==null||lq){const idxs=libFilter();const ttl=lq?"بحث: «"+lq+"»":(lf==="fav"?"★ محفوظاتي":(lf||"").indexOf("sit:")===0?SITN[+lf.slice(4)]:lf==="mixed"?"مختلف في درجته":lf==="sahih"?"صحيح فقط":lf);
