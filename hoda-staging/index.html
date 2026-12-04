@@ -4925,10 +4925,10 @@ function libHTML(){
   const it=items[p.i];const card=it.k==="c"?cardHTML(it.i):it.k==="l"?lessonCard(L[it.i]):it.k==="q"?miniCard("قرآن كريم",QYT,QYR,"QY"):miniCard("صحيح",KHT,KHR,"KH");
   return o+p.bar+card+p.nav}
  const favn=Object.keys(ld("fav",{})).length;
- const tiles=[["fav","★ المحفوظة",I.star,"#2f7d5b",favn.toLocaleString("ar-EG")+" محفوظة"]].concat(rooms.map(r=>[r,r,RIC(r)||I.book,RC[r]||"#8a2b43",LIB.filter(x=>x.room===r).length.toLocaleString("ar-EG")+" بطاقة"]));
+ const tiles=[["fav","★ المحفوظة",I.star,"#2f7d5b",favn.toLocaleString("ar-EG")+" محفوظة"]].concat(rooms.filter(r=>["بيت النبي ﷺ مع أزواجه","النبي ﷺ مع الأولاد","الأحفاد"].indexOf(r)<0).map(r=>[r,r,RIC(r)||I.book,RC[r]||"#8a2b43",LIB.filter(x=>x.room===r).length.toLocaleString("ar-EG")+" بطاقة"]));
  tiles.push(["sahih","صحيح فقط",I.ok,"#2f7d5b",LIB.filter(x=>x.kind==="sahih").length.toLocaleString("ar-EG")+" بطاقة"]);
  tiles.push(["mixed","مختلف في درجته",I.shield,"#b98a14",LIB.filter(x=>x.kind==="mixed"||x.kind==="hasan").length.toLocaleString("ar-EG")+" بطاقة"]);
- tiles.push(["crs","دورات البيت",I.screen,"#cf6a3c",COURSES.length.toLocaleString("ar-EG")+" دورات"]);
+ 
  return '<h3>الكتب اللي رجعنا لها</h3><input id="lq" type="search" placeholder="ابحث في البطاقات..." aria-label="بحث" value="'+lq.replace(/"/g,"&quot;")+'">'+tileGrid(tiles)}
 document.addEventListener("change",e=>{if(e.target.id==="hchsel"){hch=parseInt(e.target.value,10)||1;sv("hch",hch);render();scrollTo(0,0)}});
 document.addEventListener("click",e=>{const pg=e.target.closest("[data-pg]");if(pg){const pp=pg.dataset.pg.split("|");let pi=(PG[pp[0]]||0)+ +pp[1];const mx=(window.PGLEN[pp[0]]||1)-1;PG[pp[0]]=Math.max(0,Math.min(mx,pi));render();return}
