@@ -5242,5 +5242,9 @@ try{history.scrollRestoration="manual"}catch(e){}const TOP=()=>{scrollTo(0,0);do
 hero();render();if(window.__resume)setTimeout(()=>scrollTo(0,window.__resume),60);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
 </script>
-<script>(function(){var s=document.getElementById("splash");if(/nosplash/.test(location.search)){s.remove();return}s.addEventListener("click",function(e){if(e.target.closest("#sgo")){s.classList.add("out");try{window.__TOP&&window.__TOP();setTimeout(window.__TOP,50);setTimeout(window.__TOP,300)}catch(x){}setTimeout(function(){s.remove()},600)}})})()</script></body>
+<script>(function(){var s=document.getElementById("splash");if(/nosplash/.test(location.search)){s.remove();return}s.addEventListener("click",function(e){if(e.target.closest("#sgo")){s.classList.add("out");try{window.__TOP&&window.__TOP();setTimeout(window.__TOP,50);setTimeout(window.__TOP,300)}catch(x){}setTimeout(function(){s.remove()},600)}})})()</script><script>(function(){var y0=0,x0=0,ok=false;function se(){return document.scrollingElement||document.documentElement}
+document.addEventListener("touchstart",function(e){if(e.touches.length!==1){ok=false;return}var t=e.touches[0];y0=t.clientY;x0=t.clientX;ok=!(e.target.closest&&e.target.closest("input,textarea,select,audio,video,iframe,[contenteditable]"))},{passive:true});
+document.addEventListener("touchmove",function(e){if(!ok||e.touches.length!==1||!e.cancelable)return;var t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(dy>6&&Math.abs(dy)>Math.abs(dx)&&se().scrollTop<=0&&window.scrollY<=0)e.preventDefault()},{passive:false});
+document.addEventListener("touchend",function(){ok=false},{passive:true});document.addEventListener("touchcancel",function(){ok=false},{passive:true})})()</script>
+</body>
 </html>
