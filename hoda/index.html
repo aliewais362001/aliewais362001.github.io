@@ -188,7 +188,7 @@ body{overflow-x:hidden}.lib{max-width:100%;min-width:0;overflow-wrap:anywhere}.r
 <script>
 // Anonymous install count: one ping, no personal data.
 (function(){
-  var APP = "hoda", STAGING = true, PING = "https://install-counter.aliewais362001.workers.dev/";
+  var APP = "hoda", STAGING = false, PING = "https://install-counter.aliewais362001.workers.dev/";
   window.addEventListener("appinstalled", function(){
     try { fetch(PING, {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({app: APP, staging: STAGING}), keepalive:true}).catch(function(){}); } catch(e){}
   });
