@@ -4890,9 +4890,9 @@ async function fcmSetup(){try{
  const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
  if(!tok)return;
  let h=0;for(let i=0;i<tok.length;i++)h=(h*31+tok.charCodeAt(i))>>>0;
- const id="t"+h.toString(16);
+ const oldId="t"+h.toString(16);let dv=null;try{dv=localStorage.getItem("hdev")}catch(e){}if(!dv){dv="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("hdev",dv)}catch(e){}}const id=dv;
  const rm=ld("rem",{});const city=ld("city","بريدة");const latlon=ld("latlon",null);
- await fetch(RTDB+"/tokens/"+id+".json",{method:"PUT",body:JSON.stringify({token:tok,city:city,latlon:latlon,rem:rm,ua:navigator.userAgent.slice(0,80),ts:Date.now()})});
+ await fetch(RTDB+"/tokens/"+id+".json",{method:"PUT",body:JSON.stringify({token:tok,city:city,latlon:latlon,rem:rm,ua:navigator.userAgent.slice(0,80),ts:Date.now()})}); if(oldId!==id)try{await fetch(RTDB+"/tokens/"+oldId+".json",{method:"DELETE"})}catch(e){}
  firebase.messaging().onMessage(p=>{const n=(p&&p.notification)||{};notify(n.title||"بيتنا",n.body||"",("fcm"+(p&&p.messageId))||"fcm")});
 }catch(e){if(window.console)console.log("fcm",e)}}
 const H=[{"t": "أصلّي نافلة في بيتي", "s": "خرّجه البخاري ٤٣٢", "u": "https://sunnah.com/bukhari:432"}, "نقرأ معا صفحة من القرآن كل يوم", "أقول أذكار الصباح والمساء مع أهلي", {"t": "أقول «بسم الله» عند دخول البيت والأكل", "s": "مسلم ٢٠١٨", "u": "https://sunnah.com/muslim:2018"}, "أجلس مع زوجتي عشر دقائق بلا جوال", "أمدح زوجتي أو أشكرها على شيء محدد", "ألاعب أولادي أو أسمعهم عشر دقائق", {"t": "نتشاور في قرار واحد من قرارات البيت", "s": "الشورى ٣٨", "u": "https://quran.com/42/38"}, {"t": "أعين أهلي في عمل من أعمال البيت", "s": "البخاري ٦٧٦: كان ﷺ في مهنة أهله", "u": "https://sunnah.com/bukhari:676"}, {"t": "أسلّم على أهلي عند دخول البيت", "s": "النور ٦١", "u": "https://quran.com/24/61"}, {"t": "أتوضأ وأنام على الشق الأيمن وأقول ذكر النوم", "s": "البخاري ٢٤٧", "u": "https://sunnah.com/bukhari:247"}, "أصلح بين من اختلفوا في البيت قبل أن ينام الجميع"];
