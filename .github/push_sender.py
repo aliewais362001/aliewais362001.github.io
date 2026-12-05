@@ -35,6 +35,16 @@ def main():
     tokens = http("GET", RTDB + "/tokens.json") or {}
     if not tokens:
         print("no tokens"); return
+    # one send per token: drop entries that share a token with a newer entry
+    best = {}
+    for tid, t in tokens.items():
+        tk = t.get("token")
+        if not tk:
+            continue
+        if tk not in best or (t.get("ts") or 0) > (tokens[best[tk]].get("ts") or 0):
+            best[tk] = tid
+    keep = set(best.values())
+    tokens = {k: v for k, v in tokens.items() if k in keep}
     tok = access_token()
     sent_log = http("GET", RTDB + "/sent.json") or {}
     for tid, t in tokens.items():
@@ -67,6 +77,11 @@ def main():
                 print("sent", tid, k)
             except Exception as e:
                 print("send failed", tid, k, e)
+                if "404" in str(e) or "UNREGISTERED" in str(e).upper():
+                    try:
+                        http("DELETE", RTDB + f"/tokens/{tid}.json")
+                    except Exception:
+                        pass
                 continue
             http("PUT", RTDB + f"/sent/{tid}/{today}/{k}.json", True)
 
