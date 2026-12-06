@@ -35,5 +35,20 @@
    "type": "image/svg+xml",
    "purpose": "any"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "المسبحة",
+   "short_name": "المسبحة",
+   "description": "عدّاد الأذكار",
+   "url": "./?go=msb",
+   "icons": [
+    {
+     "src": "1-baytuna-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }
