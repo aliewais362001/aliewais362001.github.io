@@ -5694,7 +5694,7 @@ const SW=[
 ];
 function sawmHTML(){return '<h3>صيام النبي ﷺ ورمضان</h3>'+sawmRemind()+SW.map(s=>'<div class="card"><b>'+s[0]+'</b>'+s[1].map(frEntry).join("")+'</div>').join("")}
 
-hero();render();if(window.__resume)setTimeout(()=>scrollTo(0,window.__resume),60);
+hero();render();if(window.__resume)setTimeout(()=>scrollTo(0,window.__resume),60);try{srcTidy()}catch(e){window.__stErr=String(e)}
 if("serviceWorker"in navigator){var _hadCtl=!!navigator.serviceWorker.controller;
 function _updBanner(){var d=document.createElement("div");d.style.cssText="position:fixed;bottom:90px;right:14px;left:14px;z-index:99999;background:#fffdf8;border:1px solid #e2d4bd;border-radius:12px;padding:12px 14px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08);font-size:15px;color:#5b4636";d.textContent="تم تحديث التطبيق إلى آخر إصدار ✓";document.body.appendChild(d);setTimeout(function(){location.reload()},1400)}
 navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){});
