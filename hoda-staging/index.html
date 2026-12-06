@@ -4878,7 +4878,7 @@ const LIB=[
    "by": "زاد المؤمن",
    "ch": "قناة «زاد المؤمن» على يوتيوب",
    "n": "مقطع واحد",
-   "kind": "eps",
+   "kind": "yta",
    "eps": [
      [
        "المقطع كامل",
@@ -4950,7 +4950,7 @@ const LIB=[
    "by": "للإمام أبي حامد الغزالي",
    "ch": "قناة «مكتبة ماضي الأدبية» على يوتيوب",
    "n": "مقطع صوتي واحد",
-   "kind": "eps",
+   "kind": "yta",
    "eps": [
      [
        "الكتاب كامل",
@@ -5202,11 +5202,11 @@ function libHTML(){
  const _RO="أساس البيت|عبادة البيت|حقوق الزوجين|تيسير الزواج|المولود|تربية الأولاد|بر الوالدين|الأقارب وصلة الرحم|الجيران|الضيوف|دخول البيوت والاستئذان|آداب السلام في البيت|لباس المرأة والحجاب|النفقة على الأهل|الطعام والشراب|سلامة البيت|حل المشاكل|المرضى والمصابون|الخدم والعمالة|الفقراء|الأغنياء وأهل المال|ذوو العاهات|أخلاق المسلم|بيت النبي ﷺ مع أزواجه|النبي ﷺ مع الأولاد|الأحفاد".split("|");
  const rooms=[...new Set(LIB.map(x=>x.room))].sort((a,b)=>{const ia=_RO.indexOf(a),ib=_RO.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
  const RC={"أساس البيت":"#8a2b43","الأحفاد":"#cf6a3c","الأغنياء وأهل المال":"#b98a14","الأقارب وصلة الرحم":"#b6465d","الجيران":"#2f7d5b","الخدم والعمالة":"#7a2338","الضيوف":"#cf6a3c","الفقراء":"#2f7d5b","المرضى والمصابون":"#b6465d","تربية الأولاد":"#cf6a3c","حقوق الزوجين":"#b6465d","حل المشاكل":"#7a2338","ذوو العاهات":"#b98a14","عبادة البيت":"#2f7d5b","النبي ﷺ مع الأولاد":"#cf6a3c","بر الوالدين":"#2f7d5b","أخلاق المسلم":"#b6465d","لباس المرأة والحجاب":"#b6465d"};
- if(lsec==="courses"){const A2=COURSES.map((c,ci)=>ci).filter(ci=>COURSES[ci].kind==="audio"||COURSES[ci].kind==="audioeps"),V2=COURSES.map((c,ci)=>ci).filter(ci=>COURSES[ci].kind!=="audio"&&COURSES[ci].kind!=="audioeps"),ORD=A2.concat(V2);
+ if(lsec==="courses"){const A2=COURSES.map((c,ci)=>ci).filter(ci=>COURSES[ci].kind==="audio"||COURSES[ci].kind==="audioeps"||COURSES[ci].kind==="yta"),V2=COURSES.map((c,ci)=>ci).filter(ci=>COURSES[ci].kind!=="audio"&&COURSES[ci].kind!=="audioeps"&&COURSES[ci].kind!=="yta"),ORD=A2.concat(V2);
   if(typeof lcrs==="number"&&COURSES[lcrs]){const pos=ORD.indexOf(lcrs),pv=pos>0?ORD[pos-1]:null,nx=pos<ORD.length-1?ORD[pos+1]:null;
    const nb=(k,t)=>'<button class="btn alt" data-crs="'+k+'" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 10px;font-size:14px">'+t+'</button>';
    return '<button class="back" data-cback="1">‹ دورات البيت</button>'+courseCard(lcrs)+'<div style="display:flex;gap:8px;margin:12px 0">'+(nx!==null?nb(nx,"التالي ›"):"")+(pv!==null?nb(pv,"‹ السابق"):"")+'</div>'}
-  const ct=ci=>{const c=COURSES[ci],aud=c.kind==="audio"||c.kind==="audioeps",col=aud?"#2f7d5b":"#cf6a3c";return '<button class="tile" data-crs="'+ci+'"><span class="ic" style="background:'+tn(col)+'1a;color:'+tn(col)+'">'+(aud?I.dhk:I.screen)+'</span><small style="margin:0 0 2px;opacity:.8;font-weight:700">'+c.by+'</small>'+c.t+'<small>'+c.n+'</small></button>'};
+  const ct=ci=>{const c=COURSES[ci],aud=c.kind==="audio"||c.kind==="audioeps"||c.kind==="yta",col=aud?"#2f7d5b":"#cf6a3c";return '<button class="tile" data-crs="'+ci+'"><span class="ic" style="background:'+tn(col)+'1a;color:'+tn(col)+'">'+(aud?I.dhk:I.screen)+'</span><small style="margin:0 0 2px;opacity:.8;font-weight:700">'+c.by+'</small>'+c.t+'<small>'+c.n+'</small></button>'};
   return '<button class="back" data-tback="1">‹ '+(window.FROMH?"البيت":"الكتب اللي رجعنا لها")+'</button><h3>دورات البيت</h3><div class="as" style="margin:0 2px 10px">اختر الدورة. الصوت جوّه التطبيق والفيديو من يوتيوب.</div><div class="tg h" style="margin:12px 2px 6px">اسمعها في التطبيق</div><div class="grid">'+A2.map(ct).join("")+'</div><div class="tg h" style="margin:14px 2px 6px">شاهدها على يوتيوب</div><div class="grid">'+V2.map(ct).join("")+'</div>'}
  if(lf===WR&&!lq&&lsub===null){return '<button class="back" data-tback="1">‹ '+(window.FROMH?"البيت":"الكتب اللي رجعنا لها")+'</button><h3>مع أزواجه ﷺ</h3><div class="as" style="margin:0 2px 10px">اختر الباب، وكل بطاقة بمصدرها.</div><div class="grid">'+WSN.map((n,ni)=>'<button class="tile" data-wsub="'+ni+'"><span class="ic" style="background:#8a2b431a;color:#8a2b43">'+[I.gift,I.shelf,I.shield,I.doc][ni]+'</span>'+n+'<small>'+RDT("lib:"+WR+"#"+ni+":",WSUB[ni].length)+'</small></button>').join("")+'</div>'}
  if(lf!==null||lq){const idxs=libFilter();const ttl=lq?"بحث: «"+lq+"»":(lf==="fav"?"★ محفوظاتي":(lf||"").indexOf("sit:")===0?SITN[+lf.slice(4)]:lf==="mixed"?"مختلف في درجته":lf==="sahih"?"صحيح فقط":lf);
@@ -5282,7 +5282,7 @@ function regYT(id){ytAPI(function(){try{if(!window.__YTP)window.__YTP={};if(!__Y
 function regAllYT(){document.querySelectorAll('#app iframe[id^="yt"][src*="enablejsapi=1"]').forEach(f=>regYT(f.id))}
 function courseCard(ci){const c=COURSES[ci];let o='<div class="lib"><div class="lh"><span class="tg h">'+c.badge+'</span></div><div class="orn"></div><div class="q" style="font-size:18px">'+c.t+'</div><div class="m"><b>'+c.by+'</b> · '+c.ch+'<br>'+c.n+(c.what?'<br>يغطي: '+c.what:'')+(c.note?'<br>تنبيه: '+c.note:'')+'</div>';
  if(c.kind==="audioeps"){const EP=c.eps||SHA;o+='<div id="aud3p'+ci+'"></div><details class="epl" open><summary>الحلقات بالترتيب ('+EP.length.toLocaleString("ar-EG")+' حلقة) ‹</summary><div class="shl">'+EP.map((e,k)=>'<button class="epa" data-ci="'+ci+'" data-epa="'+k+'"><span class="epn">'+(k+1).toLocaleString("ar-EG")+'</span><span>'+e[0]+'</span></button>').join("")+'</div></details>'}
- else if(c.kind==="eps"){const EP=c.eps||SHA;o+='<div id="aud3p'+ci+'"></div><details class="epl" open><summary>الحلقات بالترتيب ('+EP.length.toLocaleString("ar-EG")+' حلقة) ‹</summary><div class="shl">'+EP.map((e,k)=>'<button class="ep2" data-ci="'+ci+'" data-ep2="'+k+'"><span class="epn">'+(k+1).toLocaleString("ar-EG")+'</span><span>'+e[0]+'</span></button>').join("")+'</div></details>'}
+ else if(c.kind==="eps"||c.kind==="yta"){const EP=c.eps||SHA;o+='<div id="aud3p'+ci+'"></div><details class="epl" open><summary>الحلقات بالترتيب ('+EP.length.toLocaleString("ar-EG")+' حلقة) ‹</summary><div class="shl">'+EP.map((e,k)=>'<button class="ep2" data-ci="'+ci+'" data-ep2="'+k+'"><span class="epn">'+(k+1).toLocaleString("ar-EG")+'</span><span>'+e[0]+'</span></button>').join("")+'</div></details>'}
  else if(c.kind==="plist")o+='<div class="vid pbox"><iframe id="ytpl'+ci+'" src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.id+'&rel=0&enablejsapi=1&origin='+location.origin+'" title="'+c.t+'" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'+spdRow()+'</div>';
  else if(c.kind==="audio")o+='<div class="pbox"><audio controls preload="metadata" src="'+c.src+'" style="width:100%;margin:10px 0 2px"></audio>'+spdRow()+'</div>';
  o+='<div class="as" style="margin-top:8px"><a href="'+c.url+'" target="_blank" rel="noopener">'+c.linkt+'</a></div>';
