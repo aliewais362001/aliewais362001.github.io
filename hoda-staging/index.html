@@ -5692,7 +5692,11 @@ const SW=[
 function sawmHTML(){return '<h3>صيام النبي ﷺ ورمضان</h3>'+sawmRemind()+SW.map(s=>'<div class="card"><b>'+s[0]+'</b>'+s[1].map(frEntry).join("")+'</div>').join("")}
 
 hero();render();if(window.__resume)setTimeout(()=>scrollTo(0,window.__resume),60);
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
+if("serviceWorker"in navigator){var _hadCtl=!!navigator.serviceWorker.controller;
+function _updBanner(){var d=document.createElement("div");d.style.cssText="position:fixed;bottom:90px;right:14px;left:14px;z-index:99999;background:#fffdf8;border:1px solid #e2d4bd;border-radius:12px;padding:12px 14px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.08);font-size:15px;color:#5b4636";d.textContent="تم تحديث التطبيق إلى آخر إصدار ✓";document.body.appendChild(d);setTimeout(function(){location.reload()},1400)}
+navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){});
+navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hadCtl&&!window.__updDone){window.__updDone=1;_updBanner()}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){})})}
 </script>
 <script>/*apos: audio/video position memory + listened-from-to*/(function(){var K="apos",S={},lastSave=0,DG="٠١٢٣٤٥٦٧٨٩";try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function save(f){var n=Date.now();if(!f&&n-lastSave<2000)return;lastSave=n;try{var ks=Object.keys(S);if(ks.length>300)ks.sort(function(a,b){return (S[a].u||0)-(S[b].u||0)}).slice(0,ks.length-300).forEach(function(k){delete S[k]});localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
