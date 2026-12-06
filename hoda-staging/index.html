@@ -5651,6 +5651,7 @@ m.addEventListener("pause",function(){save(1)});
 m.addEventListener("ended",function(){var k=key(m),r=S[k];if(r){r.t=m.duration||r.t;r.p=0;r.u=Date.now();save(1);show(m,k,"استمعت")}})}
 document.addEventListener("loadedmetadata",function(e){if(e.target&&e.target.tagName==="AUDIO")att(e.target)},true);
 document.addEventListener("play",function(e){if(e.target&&e.target.tagName==="AUDIO"){att(e.target)}},true);
+(function(){var v=window.TFA;try{Object.defineProperty(window,"TFA",{configurable:true,get:function(){return v},set:function(x){v=x;att(x)}})}catch(e){}})();try{if(typeof RAU!=="undefined")att(RAU)}catch(e){}
 setInterval(function(){try{if(window.TFA)att(window.TFA)}catch(e){}try{if(typeof RAU!=="undefined")att(RAU)}catch(e){}},700);
 /* YouTube */
 var YS={};function yk(f){var m=/embed\/([^?]+)\?(?:.*list=([^&]+))?/.exec(f.src||"");return m?("yt:"+(m[2]||m[1])):""}
