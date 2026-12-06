@@ -5539,15 +5539,17 @@ document.addEventListener("click",e=>{const b=e.target.closest(".sxb");if(b){e.s
 
 function srcLbl(g,k){if(/^قرآن/.test(g))return g;if(k==="mixed"||/خلاف|مختلف/.test(g))return"مختلف في درجته";if(/حسن/.test(g)&&/صحيح/.test(g))return"حسن صحيح";if(/حسن/.test(g))return"حسن";if(/ضعيف/.test(g))return"ضعيف";if(/صحيح|متفق/.test(g))return"صحيح";return g}
 var SRCC=null,srcQ="";
-function srcEnt(t,g,ref,url,book,note,xtra){return{t:t||"",g:g||"",ref:ref||"",url:url||"",book:book||"",note:note||"",xtra:xtra||""}}
+function srcEnt(t,g,ref,url,book,note,xtra,links){return{t:t||"",g:g||"",ref:ref||"",url:url||"",book:book||"",note:note||"",xtra:xtra||"",links:links||[]}}
 function srcData(){if(SRCC)return SRCC;var G=[];function grp(l){var g={l:l,e:[]};G.push(g);return g}
  var qg=grp("القرآن الكريم");
  LIB.forEach(function(x,i){if(x.hide)return;if(x.kind==="quran")qg.e.push(srcEnt(x.t,x.g,x.ref,x.url,x.book,"","بطاقة رقم "+(i+1)))});
- L.forEach(function(l){if(l.hide)return;if(l.gk==="quran")qg.e.push(srcEnt(l.nass,l.grade,l.src,"","",l.note||"","الدرس: "+l.title))});
+ L.forEach(function(l){if(l.hide)return;if(l.gk==="quran")qg.e.push(srcEnt(l.nass,l.grade,l.src,"","",l.note||"","الدرس: "+l.title,l.links||[]))});
  var done={};
- SECS.forEach(function(S){(S.rooms||[]).forEach(function(r){done[r]=1;var g=grp(S.t+" · "+r);
-  LIB.forEach(function(x,i){if(x.hide||x.room!==r||x.kind==="quran")return;g.e.push(srcEnt(x.t,x.g,x.ref,x.url,x.book,"","بطاقة رقم "+(i+1)))});
-  L.forEach(function(l){if(l.hide||l.gk==="quran")return;if(SECS[l.s-1]===S)g.e.push(srcEnt(l.nass,l.grade,l.src,"","",l.note||"","الدرس: "+l.title))})})});
+ Object.keys(HM).sort(function(a,b){return a-b}).forEach(function(sid){var S=SECS[sid-1];if(!S)return;
+  HM[sid].forEach(function(r){done[r]=1;var g=grp(S.t+" · "+r);
+   LIB.forEach(function(x,i){if(x.hide||x.room!==r||x.kind==="quran")return;g.e.push(srcEnt(x.t,x.g,x.ref,x.url,x.book,"","بطاقة رقم "+(i+1)))})});
+  var lg=grp(S.t+" · الدروس");
+  L.forEach(function(l){if(l.hide||l.gk==="quran"||l.s!=sid)return;lg.e.push(srcEnt(l.nass,l.grade,l.src,"","",l.note||"","الدرس: "+l.title,l.links||[]))})});
  LIB.forEach(function(x,i){if(x.hide||done[x.room]||x.kind==="quran")return;var g=null;G.forEach(function(gg){if(gg.l===x.room)g=gg});if(!g)g=grp(x.room);g.e.push(srcEnt(x.t,x.g,x.ref,x.url,x.book,"","بطاقة رقم "+(i+1)))});
  var sg=grp("سنن النبي ﷺ");SUN.forEach(function(x,i){sg.e.push(srcEnt(x.t,x.g,x.ref,x.url,"","",x.cat))});
  var AK={am:"أذكار الصباح",pm:"أذكار المساء",wk:"أذكار الاستيقاظ",sw:"أذكار الصلاة",sl:"أذكار النوم"};
@@ -5564,6 +5566,7 @@ function srcEntHTML(e){var lb=srcLbl(e.g)||e.g||"مصدر";var d='<details class
  if(e.book)d+='<div><b>الكتاب:</b> '+e.book+'</div>';
  if(e.note)d+='<div><b>تنبيه:</b> '+e.note+'</div>';
  if(e.url)d+='<a href="'+e.url+'" target="_blank" rel="noopener" style="display:inline-block;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;margin-top:4px">'+shortUrl(e.url)+' ‹</a>';
+ e.links.forEach(function(x){d+='<a href="'+x.u+'" target="_blank" rel="noopener" style="display:block;overflow-wrap:anywhere;margin-top:4px">'+x.l+' ‹</a>'});
  return d+'</div></details>'}
 function srcGrpHTML(i){return srcData()[i].e.map(srcEntHTML).join("")}
 function srcPageHTML(){return '<input id="srcq" type="search" placeholder="ابحث بنص الحديث أو الموضوع أو رقم البطاقة…" value="'+(srcQ||"").replace(/"/g,"&quot;")+'" style="width:100%;padding:10px 14px;border-radius:14px;border:1px solid #ecd9c3;font:inherit;background:#fffaf3;color:inherit;margin:8px 0">'}
@@ -5575,7 +5578,7 @@ var ms=[].filter.call(c.querySelectorAll(".m,.src"),function(e){return e.closest
 if(!c.querySelector("[data-sh]")){var lh=c.querySelector(".lh"),qe=c.querySelector(".q,.quote");if(lh&&qe){window.CX=window.CX||{};window.CXN=(window.CXN||0)+1;var id="X"+window.CXN,ce=lh.querySelector(".tg"),ul=null;ms.forEach(function(m){var a=m.querySelector("a[href]");if(a&&!ul)ul=a.href});window.CX[id]={t:qe.textContent.trim(),g:ce?ce.textContent.trim():"",ref:ms.map(function(m){return m.innerText.replace(/\s+/g," ").trim()}).join(" · "),url:ul||""};var ab=lh.querySelector(".ab");if(!ab){ab=document.createElement("span");ab.className="ab";lh.appendChild(ab)}ab.insertAdjacentHTML("beforeend",'<button class="lb" data-sh="'+id+'" aria-label="مشاركة">مشاركة</button><button class="lb" data-img="'+id+'" aria-label="مشاركة كصورة">صورة</button>')}}
 var ch=c.querySelector(".lh .tg");if(ch){var g=ch.textContent.trim(),n=srcLbl(g,c.dataset.k);if(n&&n!==g)ch.textContent=n}
 c.querySelectorAll("details.srd").forEach(function(d){d.remove()});
-if(c.classList.contains("lesson")){var ex=c.querySelector("details:not(.srd)");if(ex)ex.remove()}
+c.querySelectorAll("details").forEach(function(d){var sm=d.querySelector("summary");var tx=sm?sm.textContent:"";if(/التوثيق|المصادر والتوثيق/.test(tx)||(d.querySelector('a[href^="http"]')&&!d.querySelector('audio,button,[data-cv]')))d.remove()});
 ms.forEach(function(m){m.remove()})});
 document.querySelectorAll("#app .card").forEach(function(c){c.querySelectorAll(".src").forEach(function(x){x.remove()})})}
 function acIx(){try{return JSON.parse(localStorage.getItem("acidx")||"{}")}catch(e){return{}}}
