@@ -5580,7 +5580,8 @@ var ch=c.querySelector(".lh .tg");if(ch){var g=ch.textContent.trim(),n=srcLbl(g,
 c.querySelectorAll("details.srd").forEach(function(d){d.remove()});
 c.querySelectorAll("details").forEach(function(d){var sm=d.querySelector("summary");var tx=sm?sm.textContent:"";if(/التوثيق|المصادر والتوثيق/.test(tx)||(d.querySelector('a[href^="http"]')&&!d.querySelector('audio,button,[data-cv]')))d.remove()});
 ms.forEach(function(m){m.remove()})});
-document.querySelectorAll("#app .card").forEach(function(c){c.querySelectorAll(".src").forEach(function(x){x.remove()})})}
+document.querySelectorAll("#app .card").forEach(function(c){c.querySelectorAll(".src").forEach(function(x){x.remove()})});
+var ap=document.getElementById("app");if(ap&&!window.__stObs){window.__stObs=1;var _t=0;new MutationObserver(function(){clearTimeout(_t);_t=setTimeout(function(){try{srcTidy()}catch(e){window.__stErr=String(e)}},30)}).observe(ap,{childList:true,subtree:true})}}
 function acIx(){try{return JSON.parse(localStorage.getItem("acidx")||"{}")}catch(e){return{}}}
 function acSv(x){try{localStorage.setItem("acidx",JSON.stringify(x))}catch(e){}}
 async function acGet(u){if(!("caches"in window))return null;try{const c=await caches.open(ACN),ix=acIx(),hit=await c.match(u);if(hit){ix[u]={t:Date.now(),s:(ix[u]&&ix[u].s)||0};acSv(ix);return hit}const r=await fetch(u);if(!r||!r.ok)return null;const b=await r.blob();try{await c.put(u,new Response(b,{headers:{"Content-Type":r.headers.get("Content-Type")||"audio/mpeg"}}))}catch(e){}ix[u]={t:Date.now(),s:b.size};let tb=0;Object.keys(ix).forEach(k=>{tb+=ix[k].s||0});if(tb>ACMB*1048576||Object.keys(ix).length>ACMX){const ks=Object.keys(ix).sort((k1,k2)=>(ix[k1].t||0)-(ix[k2].t||0));for(const k of ks){if(tb<=ACMB*1048576&&Object.keys(ix).length<=ACMX)break;try{await c.delete(k)}catch(e){}tb-=ix[k].s||0;delete ix[k]}}acSv(ix);return new Response(b)}catch(e){return null}}
