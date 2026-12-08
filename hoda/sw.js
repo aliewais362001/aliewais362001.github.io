@@ -1,11 +1,11 @@
-const C="hoda-v136";
+const C="hoda-v137";
 try{importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 firebase.initializeApp({apiKey:"AIzaSyAmdXhBAXsVJHf4wV2UYXRQNcU5R4AC8FE",authDomain:"hoda-baytuna.firebaseapp.com",projectId:"hoda-baytuna",storageBucket:"hoda-baytuna.firebasestorage.app",messagingSenderId:"332147594290",appId:"1:332147594290:web:0621fe69e28c7529d8182b"});
 firebase.messaging().onBackgroundMessage(p=>{const n=(p&&p.notification)||{};self.registration.showNotification(n.title||"بيتنا",{body:n.body||"",icon:"1-baytuna-192.png",dir:"rtl",lang:"ar",data:{url:"./"}})})}catch(e){}
 const PRE=["./","index.html","manifest.webmanifest","evidence.html","adhkar.js","1-baytuna-192.png","2-baytuna-512.png","3-baytuna-maskable-512.png","3-icon.svg","icon.svg","fonts/AmiriQuran.ttf"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^hoda-v\d+$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-const AC="hoda-audio-v1",AMAX=120;
+const AC="hoda-audio-v2",AMAX=120;
 function trimA(c){c.keys().then(ks=>{const ex=ks.length-AMAX;for(let i=0;i<ex;i++)c.delete(ks[i])}).catch(()=>{})}
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
 if(/\.mp3(\?.*)?$/.test(u.pathname)||/\/audio\//.test(u.pathname)){
