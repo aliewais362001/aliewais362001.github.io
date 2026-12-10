@@ -2435,9 +2435,9 @@ if(i<0)i=1;i+=+b.getAttribute('data-d');if(i<0)i=0;if(i>=F.length)i=F.length-1;a
 </script>
 <button id="installPwa" type="button" aria-label="تثبيت التطبيق"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>تثبيت</span></button><div id="pwaGuide" hidden role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle"><div class="pwg"><button class="pwgx" id="pwaGuideClose" type="button" aria-label="إغلاق">×</button><h2 id="pwaGuideTitle">تثبيت تطبيق تسميع التحفة والجزرية</h2><p id="pwaGuideText">اضغط «تثبيت» في القائمة أعلى المتصفح، أو اختر «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح.</p><button id="pwaGuideDone" type="button">حسنًا</button></div></div><div id="appStatus" hidden role="status" aria-live="polite"></div>
 <script>
-var deferred=null,btn=document.getElementById('installPwa'),dlg=document.getElementById('pwaGuide'),msg=document.getElementById('pwaGuideText'),status=document.getElementById('appStatus');
-function showStatus(text){status.textContent=text;status.hidden=false;if(text.indexOf('تم تحديث')===0)setTimeout(function(){status.hidden=true},4500)}
-function offline(){if(navigator.onLine===false)showStatus('أنت غير متصل بالإنترنت. المحتوى المحفوظ متاح، والتسميع بالصوت يحتاج اتصالًا.');else if(status.textContent.indexOf('غير متصل')===0)status.hidden=true}
+var deferred=null,btn=document.getElementById('installPwa'),dlg=document.getElementById('pwaGuide'),msg=document.getElementById('pwaGuideText'),stEl=document.getElementById('appStatus');
+function showStatus(text){stEl.textContent=text;stEl.hidden=false;if(text.indexOf('تم تحديث')===0)setTimeout(function(){stEl.hidden=true},4500)}
+function offline(){if(navigator.onLine===false)showStatus('أنت غير متصل بالإنترنت. المحتوى المحفوظ متاح، والتسميع بالصوت يحتاج اتصالًا.');else if(stEl.textContent.indexOf('غير متصل')===0)stEl.hidden=true}
 addEventListener('online',offline);addEventListener('offline',offline);offline();
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});document.querySelectorAll('#inst').forEach(function(b){b.addEventListener('click',function(e){if(!deferred)return;e.preventDefault();e.stopImmediatePropagation();deferred.prompt();deferred.userChoice.then(function(){deferred=null}).catch(function(){deferred=null})},true)});
 addEventListener('appinstalled',function(){deferred=null;showStatus('تم تثبيت التطبيق على الشاشة الرئيسية.')});
