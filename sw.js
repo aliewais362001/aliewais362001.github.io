@@ -1,4 +1,4 @@
-const VERSION='tuhfa-pwa-v4';
+const VERSION='tuhfa-pwa-v5';
 const AUDIO='tuhfa-audio';
 const LEGACY=['tuhfa-v106m5-stg'];
 const CORE=['/','/index.html','/manifest.webmanifest','/tashkeel.html','/3-kids-192.png','/4-kids-512.png','/jazariyya/','/jazariyya/index.html','/jazariyya/1-ghamdi.mp3','/jazariyya/jaz_sharh.js'];
